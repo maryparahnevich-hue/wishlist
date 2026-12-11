@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мой виш-лист</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Mountains+of+Christmas:wght@700&family=Manrope:wght@400;500;600;700;800&family=Marck+Script&family=Unbounded:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый, игривый, личный — как страничка скетчбука, а не магазин
+   IDEA: коллаж-мудборд: глянцевые 3D-стикеры, скотч, бирки, рукописные пометки
+   PICTURE: хромовая капля, стеклянный лотос, бантик и штамп вокруг заголовка «МОЙ виш-лист»
+   COLOUR and TYPE: пастель лаванда + пудрово-розовый, сливовые чернила, фиолетовый акцент; Unbounded, Marck Script, Caveat, Manrope
+   LAYOUT: шапка-коллаж → лента «мелочи» → лента «покупки» → список «онлайн» с оплатой → подпись */
+:root{color-scheme:light;--ink:#3A2350;--muted:#5E4A70;--pink:#D9558F;--violet:#5E3FD9;--pad:max(4vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#F3E8F4;color:var(--ink);font:16px/1.55 'Manrope',system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:none}
+button{font:inherit}
+:focus-visible{outline:3px solid #7A5CEB;outline-offset:3px;border-radius:12px}
+.page{position:relative;overflow:hidden;overflow:clip;padding:36px var(--pad) 72px;background:radial-gradient(760px 620px at 86% 3%,rgba(190,160,255,.62),transparent 64%),radial-gradient(700px 640px at 6% 12%,rgba(255,180,212,.7),transparent 62%),radial-gradient(820px 620px at 70% 32%,rgba(255,196,226,.55),transparent 62%),radial-gradient(760px 600px at 12% 55%,rgba(186,170,255,.55),transparent 62%),radial-gradient(700px 520px at 82% 78%,rgba(170,226,240,.5),transparent 62%),radial-gradient(700px 520px at 20% 96%,rgba(255,190,220,.5),transparent 62%),linear-gradient(180deg,#F8EBF3,#EEE4F8)}
+.page::before{content:"";position:absolute;inset:0;background:url(img/grain.png);opacity:.55;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1320px;margin:0 auto}
+h1,h2,h3{margin:0;font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.script{font-family:'Marck Script',cursive;color:var(--pink);font-weight:400;line-height:1}
+.hand{font-family:'Caveat',cursive;font-weight:600;color:#5A3A72;line-height:1.1}
+.muted{color:var(--muted)}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.74),rgba(255,255,255,.3));backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px #fff,0 30px 60px -28px rgba(90,50,130,.5)}
+.sticker{filter:drop-shadow(0 22px 26px rgba(90,50,130,.32));pointer-events:none;user-select:none}
+.orb{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 28%,#fff 0,rgba(255,255,255,.5) 22%,rgba(214,190,255,.4) 58%,rgba(255,170,210,.6) 90%);box-shadow:inset -5px -7px 14px rgba(150,100,210,.3),0 18px 30px -14px rgba(110,70,150,.45)}
+.tape{position:absolute;height:30px;width:116px;z-index:4;background:repeating-linear-gradient(-45deg,rgba(255,170,206,.82) 0 9px,rgba(255,224,238,.82) 9px 18px);box-shadow:0 4px 8px -4px rgba(90,50,130,.4)}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.num{position:absolute;left:-12px;top:-12px;z-index:3;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font:600 17px 'Unbounded',sans-serif;color:var(--ink);background:radial-gradient(circle at 32% 28%,#fff 0,#FFD2E6 35%,#F59AC2 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.8),0 10px 18px -8px rgba(217,85,143,.8)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.love{background:#FFD9E8;color:#9E2A61}.prac{background:#E3DAFF;color:#4A2E9E}
+.btn,.ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:999px;padding:12px 20px;font:700 15px/1 'Manrope',sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn{border:0;color:#fff;background:linear-gradient(180deg,#7A5CEB,#5E3FD9);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 14px 26px -12px rgba(94,63,217,.75)}
+.btn:hover{color:#fff;filter:brightness(1.06)}
+.btn.off{background:#CFC4EA;color:#3A2350;box-shadow:none;cursor:default}
+.ghost{border:1px solid #D9CCF2;background:rgba(255,255,255,.9);color:var(--ink)}
+.ghost:hover{background:#fff}
+.check{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid #B9A4E0;background:rgba(255,255,255,.7);color:#fff}
+.check.on{background:#6E4EE8;border-color:#6E4EE8}
+
+/* hero */
+.hero{position:relative}
+.h-title{font-size:clamp(88px,12.2vw,176px);line-height:.86;margin-top:0}
+.h-script{white-space:nowrap;font-size:clamp(84px,13.9vw,200px);margin:-.32em 0 0 .35em;rotate:-7deg;transform-origin:left center;width:fit-content}
+.h-band{display:inline-block;margin-top:18px;padding:.42em .76em;background:linear-gradient(90deg,#B98BEA,#D99BD8);rotate:-1.5deg;font:700 clamp(19px,2.4vw,34px)/1 'Unbounded',sans-serif;color:#2E1640;box-shadow:0 14px 26px -16px rgba(90,50,130,.8)}
+.h-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:24px 0 0;padding:0;list-style:none}
+.h-links a{color:var(--ink);font-size:clamp(12px,1.2vw,17px);font-weight:800;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;padding:6px 0}
+.h-links a:hover{color:var(--pink)}
+.h-hand.w-hand{margin-top:clamp(10px,1.6vw,22px)}
+.h-hand{position:relative;margin:28px 0 0 24px;width:fit-content;rotate:-5deg}
+.h-hand .hand{font-size:clamp(27px,2.8vw,40px)}
+.h-hand b{display:block;font:800 clamp(22px,2.8vw,40px)/1.1 'Unbounded',sans-serif;color:var(--pink);margin-top:4px;letter-spacing:-.02em}
+.h-arrow{position:absolute;right:-120px;top:-10px;width:110px;height:110px;fill:none;stroke:#5A3A72;stroke-width:2.2;stroke-linecap:round}
+.s{position:absolute}
+.s-blob{right:-3%;top:-20px;width:clamp(170px,31vw,430px);rotate:-10deg}
+.s-lotus{right:19%;top:200px;width:clamp(150px,25vw,340px);rotate:9deg}
+.s-bow{left:45%;top:470px;width:clamp(86px,11vw,150px);rotate:16deg}
+.s-star1{left:42%;top:-24px;width:clamp(46px,9vw,120px)}
+.s-star2{right:35%;top:40px;width:64px;rotate:12deg}
+.s-star3{right:9%;top:330px;width:clamp(44px,7vw,90px);rotate:-8deg}
+.spark{position:absolute;fill:#fff;filter:drop-shadow(0 4px 10px rgba(217,85,143,.55));pointer-events:none}
+
+/* section heads */
+.sec{margin-top:clamp(48px,5.5vw,80px)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ttl{position:relative;width:fit-content}
+.ttl h2{font-size:clamp(46px,7vw,96px);line-height:.9}
+.ttl .script{display:block;width:fit-content;font-size:clamp(40px,4.4vw,62px);rotate:-4deg;margin:0 0 8px 2px;white-space:nowrap}
+.lead{font-size:clamp(22px,2.2vw,30px);margin:12px 0 0 2px}
+.nav{display:flex;align-items:center;gap:12px}
+.arrow{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);cursor:pointer;box-shadow:0 12px 24px -12px rgba(90,50,130,.55)}
+.arrow:hover{background:#fff}
+
+/* rails */
+.rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:44px var(--pad) 64px 10px;margin:-12px calc(-1 * var(--pad)) 0 -10px;scroll-padding-left:10px}
+.rail::-webkit-scrollbar{display:none}
+.dots{display:flex;gap:4px;justify-content:center;margin-top:-34px}
+.dots button{width:26px;height:26px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::after{content:"";width:10px;height:10px;border-radius:99px;background:rgba(90,58,114,.28);transition:width .2s}
+.dots button[aria-current=true]::after{width:30px;background:#6E4EE8}
+.card{flex:0 0 280px;scroll-snap-align:start;position:relative;border-radius:30px;padding:18px 20px 20px}
+.card .pic{position:relative;height:158px;margin:4px -8px 0;display:grid;place-items:center}
+.card .pic img{width:165px}
+.card h3{font-size:26px;margin-top:6px;line-height:1.05}
+.card p{font-size:16px;line-height:1.45;margin:8px 0 0}
+.courier{background:linear-gradient(160deg,#4E2670,#7E44A0);color:#fff;box-shadow:0 30px 50px -26px rgba(78,38,112,.9),inset 0 1px 1px rgba(255,255,255,.35)}
+.courier h3{color:#fff;font-size:28px}
+.courier .hand{font-size:26px;color:#FFD2E6;margin:10px 0 0}
+.courier .lock{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4)}
+.blur{margin-top:18px;filter:blur(6px);user-select:none;font-weight:700;font-size:15px;line-height:1.7}
+.show{margin-top:16px;border:0;border-radius:999px;min-height:44px;padding:12px 18px;background:#fff;color:var(--ink);font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.addr{margin-top:16px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.14);font-size:15px;line-height:1.45}
+.addr dt{font-size:12px;font-weight:800;letter-spacing:.08em;color:#FFD2E6;text-transform:uppercase}
+.addr dt+dd{margin:0 0 8px}
+.addr dd{margin:0;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px}
+.addr dd>span{flex:1 1 150px}
+#phoneText{white-space:nowrap}
+.mini{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;min-height:36px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.linkish{border:0;background:none;padding:10px 0;color:#fff;font-weight:700;font-size:14px;text-decoration:underline;cursor:pointer}
+
+.ptag{flex:0 0 270px;scroll-snap-align:start;position:relative;border-radius:28px;padding:40px 18px 18px;box-shadow:0 26px 40px -22px rgba(90,50,130,.55),inset 0 1px 0 rgba(255,255,255,.8)}
+.ptag-more{display:flex;align-items:center;justify-content:center;text-align:center;min-height:260px;background:rgba(255,255,255,.3);border:2px dashed rgba(90,58,114,.45);box-shadow:none;padding:30px 24px}
+.ptag-more .hand{font-size:30px;margin:0}
+.ptag .hole{position:absolute;left:50%;top:16px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#F1E4F3;box-shadow:inset 0 2px 4px rgba(70,30,100,.4)}
+.ptag .string{position:absolute;left:50%;top:-66px;width:60px;height:90px;fill:none;stroke:#7A5A90;stroke-width:1.6;stroke-linecap:round}
+.ptag .pic{height:150px;display:grid;place-items:center}
+.ptag .pic{position:relative}
+.ptag .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ptag .pic.tall{height:200px}
+.ptag h3{font-size:20px;line-height:1.2;margin-top:6px;font-weight:600;letter-spacing:-.02em}
+.ptag .hand{font-size:24px;margin-top:4px}
+.ptag .foot{display:flex;align-items:center;gap:10px;margin-top:12px}
+.ptag .ghost{padding:10px 16px;font-size:14px}
+.ptag.bought .pic{opacity:.55}
+.ptag.bought h3{text-decoration:line-through}
+.stampbought{position:absolute;left:34px;top:110px;rotate:-16deg;border:3px solid #C2407A;color:#C2407A;border-radius:12px;padding:8px 16px;font:800 24px/1 'Unbounded',sans-serif;letter-spacing:.06em;background:rgba(255,255,255,.55)}
+.c-pink{background:linear-gradient(170deg,#FFE6F1,#FFC9DF)}.c-lilac{background:linear-gradient(170deg,#EEE8FF,#D9CCFF)}.c-mint{background:linear-gradient(170deg,#E4F7EF,#C9EBDD)}.c-butter{background:linear-gradient(170deg,#FFF6DC,#FFE7AE)}.c-peach{background:linear-gradient(170deg,#FFEADF,#FFD0BC)}.c-sky{background:linear-gradient(170deg,#E6EFFF,#CCDDFF)}
+
+/* online list */
+.online{position:relative;display:flex;margin-top:32px;align-items:flex-start}
+.online .note{flex:1 1 auto;max-width:900px;position:relative;z-index:2}
+.peek{width:110px;bottom:-58px}.peek-l{left:5%}.peek-r{left:min(840px,86%);width:92px;bottom:-50px}
+.note{flex:2 1 640px;position:relative;border-radius:30px;padding:26px 40px 22px;rotate:-.8deg}
+.item+.item{border-top:1px dashed rgba(90,58,114,.3)}
+.row{display:flex;align-items:center;gap:16px;width:100%;padding:18px 4px;border:0;background:none;cursor:pointer;text-align:left;color:inherit;border-radius:16px}
+.row img{width:60px;height:60px;flex:none}
+.row .t{display:block;font:700 21px/1.2 'Unbounded',sans-serif;letter-spacing:-.02em}
+.row .s2{display:block;font-size:15px;margin-top:4px;color:var(--muted)}
+.chev{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.8);flex:none;transition:rotate .2s}
+.row[aria-expanded=true] .chev{rotate:180deg}
+.det{margin:0 0 22px 76px;padding:22px 24px;border-radius:22px;background:rgba(255,255,255,.72);border:1px solid #fff}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}
+.facts dt{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.facts dd{margin:4px 0 0;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.det ol{margin:18px 0 0;padding-left:20px;font-size:15px;line-height:1.75}
+.det .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.side{flex:1 1 300px;position:relative;display:flex;flex-direction:column;align-items:flex-start;padding-bottom:20px}
+.side .h1s{width:200px;rotate:-8deg;margin-left:6px}.side .h2s{width:170px;rotate:9deg;align-self:flex-end;margin:-70px 10px 0 0}
+.pinknote{position:relative;margin:-6px 0 0 18px;width:280px;padding:28px 26px 30px;background:linear-gradient(160deg,#FFE0EE,#FFC9E0);border-radius:6px;rotate:3deg;box-shadow:0 26px 40px -20px rgba(150,60,110,.55)}
+.pinknote p{font-size:30px;margin:0;color:#4A2660}
+
+footer{text-align:center;margin-top:clamp(44px,4.5vw,64px)}
+footer .script{font-size:clamp(38px,5.2vw,76px);line-height:1.08;rotate:-3deg}
+#view-dreams .goals{max-width:980px;margin:clamp(40px,5vw,64px) auto 0;padding:0 4px}
+.goals-lead{font-size:clamp(24px,2.6vw,34px);line-height:1.2;margin:0 auto 24px;max-width:640px;color:#4A2660;text-wrap:balance;text-align:center}
+#goalsList{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;text-align:left}#goalsList li{flex:0 1 280px}#goalsList{max-width:900px;margin-inline:auto}
+#goalsList li{position:relative;padding:44px 18px 18px;border-radius:22px;font-weight:700;font-size:16px;line-height:1.35;color:#3A2350;min-height:120px;box-shadow:0 18px 30px -20px rgba(90,50,130,.55)}
+#goalsList li::before{content:"";position:absolute;left:18px;top:16px;width:20px;height:20px;background:linear-gradient(135deg,#FF8CBF,#8F6FE0);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.8 6.5 5 11 12 12-7 1-11.2 5.5-12 12-.8-6.5-5-11-12-12 7-1 11.2-5.5 12-12z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.8 6.5 5 11 12 12-7 1-11.2 5.5-12 12-.8-6.5-5-11-12-12 7-1 11.2-5.5 12-12z'/%3E%3C/svg%3E") center/contain no-repeat}
+#goalsList li{background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.42)),var(--bg) center/cover;overflow:hidden}
+@media(max-width:600px){#goalsList{gap:12px}#goalsList li{flex-basis:calc(50% - 6px)}#goalsList li{font-size:14px;padding:38px 14px 14px;min-height:104px}#goalsList li::before{left:14px;top:13px;width:18px;height:18px}}
+footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+
+.jl-cap{display:block;font-family:'Caveat',cursive;font-weight:600;font-size:22px;line-height:1;color:#5A3A72;margin-top:10px}
+.ptag:not(.ptag-more){display:flex;flex-direction:column}.ptag .pbot{margin-top:auto;padding-top:12px}.ptag .pbot .jl-cap{margin-top:0}.ptag .jlinks{flex-wrap:nowrap;gap:6px}.ptag .jl{font-size:12px;padding:7px 11px;min-height:32px}.ptag .jl svg{display:none}
+.jlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.jl{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:7px 12px;border-radius:999px;font:800 13px/1 'Manrope',sans-serif;white-space:nowrap;text-decoration:none;transition:transform .15s}
+.jl:hover{transform:translateY(-1px)}
+.jl-1{color:#fff;background:linear-gradient(90deg,#C2407A,#6E4EE8);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 10px 20px -10px rgba(110,78,232,.85)}
+.jl-1:hover{color:#fff}
+.jl-2{color:var(--ink);background:rgba(255,255,255,.78);border:1px solid #fff;box-shadow:0 8px 16px -10px rgba(90,50,130,.55)}
+.sec,footer{position:relative}
+.deco{position:absolute;z-index:1}
+[data-px]{will-change:translate}
+.ttl{position:relative}.ttl>*:not(.deco){position:relative;z-index:2}
+.ttl-deco{left:calc(100% + 18px);bottom:-4px}
+.hero>.s,.hero>.spark{z-index:1}
+.hero>*:not(.s):not(.deco):not(.spark),.sec>*:not(.deco),footer>*:not(.deco){position:relative;z-index:2}
+/* tabs */
+.topbar{position:sticky;top:14px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 34px}
+.tabs{display:flex;width:fit-content;gap:4px;padding:6px;border-radius:999px}
+.lang{display:flex;gap:2px;padding:6px;border-radius:999px;flex:none}
+.lb{min-width:48px;min-height:44px;border:0;border-radius:999px;background:none;font:800 14px/1 'Manrope',sans-serif;letter-spacing:.04em;color:var(--ink);cursor:pointer}
+.lb:hover{background:rgba(255,255,255,.6)}
+.lb[aria-pressed=true]{color:#fff;background:linear-gradient(180deg,#7A5CEB,#5E3FD9);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 10px 20px -10px rgba(94,63,217,.8)}
+.tab .ts{display:none}
+.tab{display:inline-flex;align-items:center;min-height:44px;padding:12px 22px;border-radius:999px;font:800 15px/1 'Manrope',sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.tab:hover{background:rgba(255,255,255,.6)}
+.tab[aria-current=page]{color:#fff;background:linear-gradient(180deg,#7A5CEB,#5E3FD9);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 10px 20px -10px rgba(94,63,217,.8)}
+
+/* dreams */
+.dhero{min-height:0;padding-bottom:0}
+.d-lead{margin:14px 0 0;max-width:640px;position:relative;z-index:2}
+.s-vinyl{right:0;top:-40px;width:clamp(150px,28vw,390px);rotate:-12deg}
+.dhero+section{margin-top:8px}
+.board{display:flex;gap:30px;align-items:flex-start;margin-top:32px}
+.bcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:40px}
+.bcol>*{position:relative}
+.dt-cover{border-radius:30px;overflow:hidden;box-shadow:0 30px 50px -26px rgba(70,30,100,.6)}
+.dt-cover img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.dt-cover .ov{position:absolute;left:0;right:0;bottom:0;padding:80px 22px 22px;background:linear-gradient(rgba(46,22,64,0),rgba(46,22,64,.82));color:#fff}
+.dt-cover h3{color:#fff;font-size:24px;line-height:1.15;margin-top:10px}
+.dt-cover p{margin:8px 0 0;font-size:15px;color:#FBE8F3}
+.dt-cover.sq img{aspect-ratio:1}
+.dt-cover.big.bwrap h3{white-space:normal;font-size:min(40px,calc((100cqw - 44px) / 9.2))}
+.dt-cover.fit{container-type:inline-size}.dt-cover.fit h3{font-size:min(24px,calc((100cqw - 44px) / 12.5))}
+.dt-cover.big{container-type:inline-size}.dt-cover.big .ov{padding-top:140px}.dt-cover.big h3{font-size:min(44px,calc((100cqw - 48px) / 6.8));white-space:nowrap;line-height:1;text-transform:uppercase;letter-spacing:-.03em}
+.dt-pol{background:#fff;padding:12px 12px 20px;border-radius:6px;box-shadow:0 26px 40px -18px rgba(70,30,100,.5)}
+.dt-pol img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+.dt-pol .hand{font-size:30px;margin-top:12px;color:#4A2660}
+.dt-pol h3{font-size:17px;line-height:1.25;margin-top:12px;font-weight:600;letter-spacing:-.02em}
+.dt-note{padding:38px 26px 32px;background:linear-gradient(160deg,#FFE0EE,#FFC9E0);border-radius:6px;box-shadow:0 26px 40px -20px rgba(150,60,110,.55)}
+.dt-note .hand{font-size:36px;color:#4A2660}
+.dt-note.one{container-type:inline-size}.dt-note.one .hand{white-space:nowrap;font-size:min(36px,calc(100cqw / 10.5)) !important}
+.dt-note small{display:block;font-size:27px;color:#9E2A61;margin-top:8px}
+.dt-circle{padding:26px 22px;border-radius:34px;text-align:center}
+.dt-circle img{width:80%;aspect-ratio:1;object-fit:cover;border-radius:50%;margin:0 auto;border:8px solid #fff;box-shadow:0 18px 30px -14px rgba(70,30,100,.5)}
+.dt-circle h3{font-size:21px;line-height:1.2;margin-top:18px}
+.dt-circle p{margin:8px 0 0;color:var(--muted)}
+.dt-tw{filter:drop-shadow(0 24px 26px rgba(70,30,100,.35))}
+.dt-ticket{background:#fff;border-radius:24px;overflow:hidden;--n:radial-gradient(circle 12px at 0 202px,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 202px,#0000 97%,#000) right/51% 100% no-repeat;-webkit-mask:var(--n);mask:var(--n)}
+.dt-ticket img{width:100%;height:190px;object-fit:cover}
+.dt-ticket .perf{height:24px;position:relative}
+.dt-ticket .perf::after{content:"";position:absolute;left:20px;right:20px;top:50%;border-top:2px dashed #D9CCF2}
+.dt-ticket .tk{padding:2px 22px 22px}
+.dt-ticket.v2{background:linear-gradient(170deg,#FFF8EE,#FFE9DC);--n:radial-gradient(circle 12px at 0 242px,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 242px,#0000 97%,#000) right/51% 100% no-repeat}
+.v2 .tk-top{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:800 11px/1 'Unbounded',sans-serif;letter-spacing:.16em;color:#C2407A}
+.v2 .tk-top .i{width:22px;height:22px;color:#C2407A;stroke-width:1.8}
+.v2 .tk-pic{position:relative;margin:0 12px}
+.v2 .tk-pic img{display:block;width:100%;height:190px;object-fit:cover;border-radius:14px}
+.v2 .route{font-size:18px}
+.v2 .tk{position:relative}.v2 .car.surfer{width:38px;height:34px;bottom:36px;rotate:-6deg}.v2 .map{display:block;width:100%;height:44px;margin-top:12px}
+.v2 .car{position:absolute;left:calc(22px + 42%);bottom:38px;width:40px;height:24px;rotate:-8deg;filter:drop-shadow(0 3px 3px rgba(70,30,100,.3))}
+.route{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font:800 17px/1.2 'Unbounded',sans-serif;letter-spacing:-.02em}
+.route .i{width:18px;height:18px;color:var(--pink)}
+.dt-ticket p{margin:8px 0 0;color:var(--muted)}
+.fields{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;margin:14px 0 0}
+.fields dt{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.fields dd{margin:2px 0 0;font-weight:500;font-size:12.5px;white-space:nowrap}
+.dt-obj{padding:24px;border-radius:34px;background:linear-gradient(160deg,#4E2670,#7E44A0);color:#fff;box-shadow:0 30px 50px -26px rgba(78,38,112,.9)}
+.dt-obj img,.dt-objl img{width:86%;aspect-ratio:1;margin:0 auto 6px}
+.dt-obj h3{color:#fff;font-size:22px;line-height:1.2}
+.dt-obj p{color:#FFD2E6;margin:8px 0 0}
+.dt-arch img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 26px 26px;box-shadow:0 26px 40px -20px rgba(70,30,100,.55);border:6px solid rgba(255,255,255,.85)}
+.dt-arch .script{font-size:46px;margin:14px 0 0 6px;rotate:-3deg;width:fit-content}
+.dt-arch .hand{font-size:26px;margin:6px 0 0 8px}
+.dt-objl{padding:24px;border-radius:34px;text-align:center}
+.dt-objl h3{font-size:20px;line-height:1.2}
+.n-pink{background:linear-gradient(160deg,#FFE0EE,#FFC9E0)}.n-mint{background:linear-gradient(160deg,#E4F7EF,#C6EBDB)}.n-butter{background:linear-gradient(160deg,#FFF6DC,#FFE7AE)}.n-peach{background:linear-gradient(160deg,#FFEADF,#FFD0BC)}.n-lilac{background:linear-gradient(160deg,#EEE8FF,#D9CCFF)}
+.dt-rules{padding:34px 26px 26px;background:linear-gradient(160deg,#EEE8FF,#DCCFFF);border-radius:6px;box-shadow:0 26px 40px -20px rgba(90,50,150,.5)}
+.dt-rules h3{font-size:22px;line-height:1.15}
+.dt-rules ul{margin:14px 0 0;padding:0 0 0 18px;font-family:'Caveat',cursive;font-weight:600;font-size:25px;line-height:1.15;color:#4A2660}
+.dt-rules li+li{margin-top:8px}
+.dt-man{padding:28px 26px;border-radius:34px;background:linear-gradient(160deg,#4E2670,#7E44A0);color:#fff;box-shadow:0 30px 50px -26px rgba(78,38,112,.9)}
+.dt-man h3{color:#fff;font-size:26px;line-height:1.1;margin-top:14px}
+.dt-man ul{list-style:none;margin:14px 0 0;padding:0}
+.dt-man li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(255,255,255,.22);font-weight:600;line-height:1.35}
+.spk{width:16px;height:16px;flex:none;fill:#FFB3D3;margin-top:3px}
+.dt-word{padding:36px 20px;border-radius:30px;text-align:center}
+.dt-word .script{font-size:52px;line-height:1.05;rotate:-4deg}
+.dt-word .spk{position:absolute;right:20px;top:16px;width:22px;height:22px}
+.dt-chip{padding:18px 22px;border-radius:999px;border:2px dashed #B9A4E0;background:rgba(255,255,255,.6);font:800 16px/1.25 'Unbounded',sans-serif;letter-spacing:-.02em;text-align:center}
+.dt-home{container-type:inline-size;padding:26px;border-radius:30px;overflow:hidden;background:linear-gradient(160deg,rgba(228,247,239,.72),rgba(201,235,221,.35) 60%,rgba(201,235,221,0)),url(img/tbilisi-bg.jpg) center bottom/cover #C9EBDD;box-shadow:0 26px 40px -22px rgba(60,110,90,.5)}
+.dt-home .hi{width:44px;height:44px;color:#3A2350;stroke-width:1.6}
+.dt-home h3{font-size:21px;line-height:1.15;margin-top:10px}
+.dt-home .big{font:800 min(26px,calc(100cqw / 9.5))/1.1 'Unbounded',sans-serif;white-space:nowrap;color:var(--pink);margin-top:8px;letter-spacing:-.03em}
+.dt-fr{padding:24px;border-radius:30px;text-align:center}
+.av{display:flex;justify-content:center;margin-bottom:14px}
+.av span{width:54px;height:54px;border-radius:50%;border:4px solid #fff;margin-left:-14px;display:grid;place-items:center;font:700 20px 'Unbounded',sans-serif;color:var(--ink)}
+.av span:nth-child(1){margin-left:0;background:radial-gradient(circle at 30% 30%,#fff,#F59AC2)}.av span:nth-child(2){background:radial-gradient(circle at 30% 30%,#fff,#B9A3F5)}.av span:nth-child(3){background:radial-gradient(circle at 30% 30%,#fff,#9EDCCB)}.av span:nth-child(4){background:#fff}
+.dt-fr h3{font-size:20px;line-height:1.2}
+.dt-app{padding:20px;border-radius:30px;display:flex;align-items:center;gap:16px}
+.appicon{width:72px;height:72px;flex:none;border-radius:20px;display:grid;place-items:center;background:linear-gradient(140deg,#F59AC2,#7A5CEB);color:#fff;box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 12px 20px -10px rgba(94,63,217,.8)}
+.appicon .i{width:36px;height:36px;stroke-width:2.2}
+.dt-app h3{font-size:17px;line-height:1.2}
+.dt-app .hand{display:block;font-size:22px;margin-top:4px}
+.dt-plus{border:2px dashed rgba(90,58,114,.45);border-radius:30px;padding:44px 20px;text-align:center;background:rgba(255,255,255,.25)}
+.dt-plus .hand{font-size:32px}
+
+/* our date (coming soon) */
+.date-scene{position:relative;min-height:clamp(320px,42vh,440px);display:grid;place-items:center;padding:20px 0 10px}
+.date-center{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center}
+.date-center .script{font-size:clamp(48px,6vw,88px);rotate:-5deg;margin-bottom:-.12em}
+.date-title{font-size:clamp(58px,11vw,160px);line-height:.9;font-weight:800;letter-spacing:-.04em}
+.date-center .h-band{margin-top:22px}
+.date-note{font-size:clamp(24px,2.6vw,34px);margin:22px 0 0}
+.date-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;font-weight:800;font-size:15px}
+.pulse{width:10px;height:10px;border-radius:50%;background:#E0679B;box-shadow:0 0 0 0 rgba(224,103,155,.6);animation:pulse 1.8s ease-out infinite}
+.dates-sec{position:relative;z-index:2;margin-top:clamp(8px,1.5vw,20px)}.dates-sec .dates{margin-top:0}
+.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 30px;margin-top:32px}
+.dcard{position:relative;border-radius:30px;padding:30px 26px 28px;box-shadow:0 26px 44px -24px rgba(90,50,130,.5),inset 0 1px 0 rgba(255,255,255,.8)}
+.dcard .num{left:-12px;top:-12px}
+.dcard{padding-bottom:130px !important}
+.dcard h3,.dcard p{position:relative;z-index:2}
+.dp{position:absolute;z-index:1;width:120px;aspect-ratio:1;object-fit:contain;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(90,50,130,.25))}
+.dz-0{left:-10px;bottom:-22px;width:118px}.dz-1{left:24%;bottom:-8px;width:104px}.dz-2{left:50%;bottom:-26px;width:122px}.dz-3{right:-16px;bottom:-14px;width:110px}
+.dcard h3{font-size:26px;line-height:1.12;margin:6px 0 0;text-wrap:balance}
+.dcard p.dnote{margin:12px 0 0;font:500 18px/1.45 'Manrope',sans-serif;color:#5A3A72}
+.date-more{display:flex;justify-content:center;margin-top:36px}
+@keyframes pulse{to{box-shadow:0 0 0 12px rgba(224,103,155,0)}}
+@keyframes bob{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
+.bob{animation:bob 3.2s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.bob,.pulse{animation:none}}
+
+@media (max-width:1000px){
+  .dates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .s-lotus{right:1%;top:240px}.s-star2,.h-arrow{display:none}
+  .note{padding:22px 26px}
+  .side{flex-basis:100%;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px}
+  .side .h2s{margin:0;align-self:center}.pinknote{margin:0}
+}
+@media (max-width:600px){
+  .date-scene{min-height:300px}.dates{grid-template-columns:minmax(0,1fr);gap:28px}.dcard{padding-bottom:110px !important}.dcard h3{font-size:23px}.dcard p.dnote{font-size:17px}.dp{width:96px}.dz-0{width:100px}.dz-1{width:88px}.dz-2{width:100px}.dz-3{width:92px}.date-scene .deco.keep{width:64px !important}
+  .deco{display:none}.deco.keep{display:block}.peek{width:64px;bottom:-34px}.peek-r{left:auto;right:6%;width:54px;bottom:-30px}.ttl-deco{width:64px !important;left:calc(100% + 8px)}.st-foot{left:0 !important;top:-78px !important;width:72px !important}
+  .topbar{margin-bottom:26px;gap:8px}.tabs{flex:1;width:auto;padding:5px;gap:2px}.tab{flex:1;justify-content:center;padding:12px 4px;font-size:12.5px}.tab .tl{display:none}.tab .ts{display:inline}.lang{padding:5px}.lb{min-width:42px;font-size:13px}
+  .board{gap:14px}.bcol{gap:22px}
+  .bcol .hand{font-size:21px}.dt-note .hand{font-size:24px}.dt-note small{font-size:20px}.dt-note{padding:30px 16px 22px}
+  .bcol h3{font-size:15px !important}.dt-man{padding:20px 16px}.dt-man li{font-size:13px}.dt-rules{padding:28px 16px 18px}.dt-rules ul{font-size:20px}
+  .dt-word .script{font-size:30px;overflow-wrap:anywhere}.dt-pol .sticker{width:58px !important;right:-12px !important;top:-20px !important;bottom:auto !important}.dt-word{padding:28px 12px}.dt-chip{font-size:13px;padding:14px 12px;border-radius:24px}.dt-home .big{font-size:min(26px,calc(100cqw / 9.5))}.dt-home{padding:18px}
+  .dt-cover .ov{padding:50px 14px 14px}.dt-cover.fit h3{font-size:min(18px,calc((100cqw - 28px) / 12.5))}.dt-cover.big h3{font-size:min(26px,calc((100cqw - 32px) / 6.8)) !important}.dt-cover.big.bwrap h3{font-size:min(22px,calc((100cqw - 28px) / 9.2)) !important}.dt-home .big{font-size:min(20px,calc(100cqw / 9.5))}.dt-cover p{font-size:13px}.dt-arch .script{font-size:30px}.dt-pol{padding:8px 8px 14px}
+  .dt-circle{padding:16px 12px}.dt-objl,.dt-obj{padding:16px}.dt-app{flex-direction:column;align-items:flex-start;padding:16px}.appicon{width:56px;height:56px;border-radius:16px}
+  .dt-ticket{--n:radial-gradient(circle 10px at 0 132px,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 132px,#0000 97%,#000) right/51% 100% no-repeat}.dt-ticket.v2{--n:radial-gradient(circle 10px at 0 172px,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 172px,#0000 97%,#000) right/51% 100% no-repeat}.v2 .tk-pic img{height:120px}.v2 .tk-top{padding:0 14px;font-size:9px}.v2 .tk-pic{margin:0 8px}.dt-ticket img{height:120px}.dt-ticket .tk{padding:2px 14px 16px}.route{font-size:13px}.fields{grid-template-columns:minmax(0,1fr)}
+  .av span{width:40px;height:40px;margin-left:-12px;font-size:15px}
+  .hero.dhero{padding-top:24px;padding-bottom:0}.s-vinyl{right:-50px;top:-30px;width:170px}
+  .hero{padding-top:52px;padding-bottom:70px}.hero:has(.w-hand){padding-bottom:24px}
+  .h-script{margin-left:.24em}
+  .h-hand{margin:28px 0 0 10px}
+  .s-blob{right:-46px;top:-22px;width:140px}.s-star1{left:58%;top:150px;width:46px}
+  .s-lotus{right:-30px;top:auto;bottom:-14px;width:170px}.s-star3,.sp{display:none}
+  .head .nav .arrow{display:none}
+  .ttl .script{font-size:38px}
+  .rail{gap:18px;padding:36px 20px 50px;margin:-8px -20px 0;scroll-padding-left:20px}
+  .card{flex-basis:250px;padding:16px 18px 18px}.card .pic{height:140px}.card .pic img{width:150px}.card h3{font-size:23px}
+  .num{width:46px;height:46px;font-size:15px;left:-10px;top:-10px}
+  .ptag{flex-basis:220px;padding:38px 14px 16px}.ptag .pic{height:130px}.ptag .pic.tall{height:170px}.ptag .jl{font-size:11px;padding:6px 9px}.stampbought{left:22px;top:96px;font-size:20px}
+  .note{padding:12px 18px}
+  .row{gap:12px;padding:16px 0}.row img{width:46px;height:46px}.row .t{font-size:16px}.row .s2{font-size:13px}.row .tag{display:none}
+  .det{margin:0 0 16px;padding:16px}
+  .facts{grid-template-columns:minmax(0,1fr);gap:10px}
+  .det .acts{flex-direction:column}
+  .side .h1s{width:130px}.side .h2s{width:120px}
+  .pinknote{width:100%;max-width:250px;padding:22px 18px}.pinknote p{font-size:23px}
+}
+
+/* ===== type audit: headings = Unbounded, text = Manrope, Marck Script only for decorative accent words ===== */
+.hand,.jl-cap,.dt-rules ul{font-family:'Manrope',system-ui,sans-serif !important;font-style:normal;font-weight:500;line-height:1.45}
+.hand{font-size:16px !important;color:#5A3A72}
+.lead{font-size:clamp(17px,1.5vw,20px) !important;font-weight:600 !important;line-height:1.4 !important}
+.h-hand .hand{font-size:clamp(17px,1.6vw,22px) !important;font-weight:600;line-height:1.3}
+.ptag .hand{font-size:15px !important;margin-top:6px}
+.ptag-more .hand{font-size:17px !important;font-weight:600}
+.courier .hand{font-size:16px !important;color:#FFD2E6 !important}
+.jl-cap{font-size:13px !important;font-weight:700 !important;line-height:1.2 !important}
+.date-note{font-size:clamp(17px,1.6vw,21px) !important;font-weight:600 !important}
+#onlineList .hand{font-size:17px !important}
+.dt-pol .hand,.dt-arch .hand,.dt-app .hand,.dt-plus .hand{font-size:16px !important}
+.dt-rules ul{font-size:16px !important}
+.dt-note .hand{font:800 22px/1.15 'Unbounded',sans-serif !important;letter-spacing:-.02em;color:#4A2660}
+.goals-lead{font:700 clamp(19px,2vw,24px)/1.25 'Unbounded',sans-serif !important;letter-spacing:-.02em;color:#4A2660 !important}
+@media(max-width:600px){.dt-note .hand{font-size:16px !important}.hand{font-size:15px !important}.goals-lead{font-size:18px !important}}
+
+/* unified card descriptions */
+.card p,.card .muted,.ptag .hand,.ptag-more .hand,.dcard p.dnote,.dt-cover p,.dt-circle p,.courier .hand,#onlineList .hand{font:500 16px/1.5 'Manrope',system-ui,sans-serif !important;letter-spacing:0 !important}
+.card p,.card .muted,.ptag .hand,.ptag-more .hand,.dcard p.dnote,.dt-circle p,#onlineList .hand{color:#5A3A72 !important}
+@media(max-width:600px){.card p,.card .muted,.ptag .hand,.ptag-more .hand,.dcard p.dnote,.dt-cover p,.dt-circle p,.courier .hand,#onlineList .hand{font-size:15px !important}}
+
+/* surprise button */
+.surprise-wrap{display:flex;justify-content:center;margin:clamp(40px,5vw,64px) 0 0;position:relative;z-index:3}
+.surprise-wrap.in-grid{grid-column:1/-1;margin:6px 0}
+.surprise{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:12px 26px 12px 14px;border-radius:999px;text-decoration:none;color:#fff;font:800 17px/1.1 'Unbounded',sans-serif;letter-spacing:-.01em;background:linear-gradient(90deg,#C2407A,#8F4FE0,#6E4EE8);background-size:200% 100%;box-shadow:0 18px 34px -14px rgba(110,78,232,.8),inset 0 1px 1px rgba(255,255,255,.5);transition:transform .2s,background-position .6s;animation:spBob 3.2s ease-in-out infinite}
+.surprise:hover{transform:translateY(-2px) scale(1.03);background-position:100% 0;color:#fff}
+.surprise:focus-visible{outline:3px solid #FF8CBF;outline-offset:4px}
+.sp-gift{width:34px;height:34px;flex:none;background:url(img/gift.png) center/contain no-repeat;filter:drop-shadow(0 4px 6px rgba(40,10,60,.35))}
+@keyframes spBob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+/* advent page */
+.adv{position:relative;padding:clamp(20px,3vw,40px) 0 10px}
+.adv-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink);font-weight:800;text-decoration:none}
+.adv-back .i{width:20px;height:20px}
+.adv-head{text-align:center;margin-top:10px}
+.adv-head .script{font-size:clamp(54px,8vw,110px);display:block;rotate:-5deg;margin-bottom:-.28em}
+.adv-title{font-size:clamp(46px,8.6vw,124px);line-height:.95}
+.adv-timer{max-width:720px;margin:clamp(24px,3vw,40px) auto 0;padding:26px 22px 24px;border-radius:32px;text-align:center}
+.adv-label{font-weight:700;color:#5A3A72}
+.adv-digits{display:flex;justify-content:center;align-items:flex-start;gap:clamp(6px,1.4vw,16px);margin-top:12px}
+.adv-digits div{display:flex;flex-direction:column;align-items:center;min-width:clamp(62px,11vw,110px)}
+.adv-digits b{font:800 clamp(38px,7vw,76px)/1 'Unbounded',sans-serif;color:#3A2350;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.adv-digits span{margin-top:6px;font-size:13px;font-weight:700;color:#7A5A90}
+.adv-digits i{font:800 clamp(30px,5vw,56px)/1 'Unbounded',sans-serif;color:#C2407A;font-style:normal;padding-top:4px}
+.adv-msg{height:0;overflow:hidden;opacity:0;font:800 clamp(18px,2.4vw,26px)/1.2 'Unbounded',sans-serif;color:#C2407A;transition:height .3s,opacity .3s,margin .3s}
+.adv-timer.warn .adv-msg{height:1.3em;opacity:1;margin-top:14px}
+.adv-timer.shake{animation:advShake .7s cubic-bezier(.36,.07,.19,.97) 2}
+@keyframes advShake{10%,90%{transform:translateX(-2px) rotate(-.5deg)}20%,80%{transform:translateX(5px) rotate(1deg)}30%,50%,70%{transform:translateX(-9px) rotate(-1.4deg)}40%,60%{transform:translateX(9px) rotate(1.4deg)}}
+.gifts{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:clamp(44px,5vw,64px) clamp(12px,2vw,26px);max-width:1100px;margin:clamp(36px,5vw,60px) auto 0}
+.gift{position:relative;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;--w:120px;width:var(--w);transition:transform .2s}
+.gift:hover{transform:translateY(-4px)}
+.gift:focus-visible{outline:3px solid #6E4EE8;outline-offset:6px;border-radius:12px}
+.g-s{--w:96px}.g-m{--w:124px}.g-l{--w:156px}
+.gift .box{position:relative;width:100%;height:calc(var(--w) * .78);border-radius:10px 10px 14px 14px;background:var(--gc);box-shadow:inset -10px -12px 0 rgba(0,0,0,.08),inset 8px 8px 0 rgba(255,255,255,.35),0 18px 26px -14px rgba(90,50,130,.6)}
+.gift .box::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:18%;translate:-50% 0;background:var(--rc);box-shadow:inset 3px 0 0 rgba(255,255,255,.4)}
+.gift .lid{position:relative;z-index:2;width:112%;height:calc(var(--w) * .24);margin-bottom:-4px;border-radius:10px;background:var(--gc);box-shadow:inset 0 -6px 0 rgba(0,0,0,.1),inset 6px 6px 0 rgba(255,255,255,.4),0 6px 10px -6px rgba(90,50,130,.5);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.gift .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:17%;translate:-50% 0;background:var(--rc)}
+.gift .bow{position:absolute;left:50%;bottom:92%;width:56%;height:calc(var(--w) * .26);translate:-50% 0}
+.gift .bow::before,.gift .bow::after{content:"";position:absolute;bottom:0;width:50%;height:100%;border:calc(var(--w) * .05) solid var(--rc);border-radius:50% 50% 10% 50%;box-sizing:border-box}
+.gift .bow::before{left:0;rotate:-20deg}.gift .bow::after{right:0;rotate:20deg;border-radius:50% 50% 50% 10%}
+.gift .num{position:absolute;left:50%;top:50%;translate:-50% -40%;z-index:1;min-width:44%;padding:4px 8px;border-radius:10px;background:#fff;color:#3A2350;font:800 calc(var(--w) * .2)/1 'Unbounded',sans-serif;box-shadow:0 4px 10px -4px rgba(90,50,130,.5)}
+.gift.c-pink{--gc:linear-gradient(160deg,#FFB3D1,#F17AA8);--rc:#8F4FE0}
+.gift.c-lilac{--gc:linear-gradient(160deg,#D6C2FF,#9A7AE0);--rc:#FF8CBF}
+.gift.c-mint{--gc:linear-gradient(160deg,#C8F2E6,#6FC4B0);--rc:#F17AA8}
+.gift.c-butter{--gc:linear-gradient(160deg,#FFF0A6,#F2C23E);--rc:#8F4FE0}
+.gift.c-sky{--gc:linear-gradient(160deg,#CFEAFF,#7FB8F0);--rc:#FF8CBF}
+.gift.c-peach{--gc:linear-gradient(160deg,#FFD6C2,#FF9A7A);--rc:#6E4EE8}
+.gift:not(.ready){filter:saturate(.85)}
+.gift.opened .lid{transform:translateY(-36%) rotate(-14deg)}
+@media(max-width:600px){.g-s{--w:78px}.g-m{--w:96px}.g-l{--w:118px}.surprise{font-size:15px;padding:10px 20px 10px 12px}.adv-digits div{min-width:56px}}
+@media(prefers-reduced-motion:reduce){.surprise{animation:none}.adv-timer.shake{animation:none}}
+
+/* christmas decor */
+#view-advent{position:relative}
+.adv .xd{position:absolute;z-index:0;pointer-events:none}
+.adv-head,.adv-timer,.gifts,.adv-back{position:relative;z-index:2}
+.garland{position:absolute;left:-2%;right:-2%;top:84px;width:104%;height:70px;z-index:1;filter:drop-shadow(0 6px 8px rgba(90,50,130,.25))}
+.garland circle{animation:twinkle 2.4s ease-in-out infinite}.garland circle:nth-of-type(2n){animation-delay:-1.2s}.garland circle:nth-of-type(3n){animation-delay:-.6s}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.45}}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(4px 4px at 20px 30px,#fff,#0000),radial-gradient(3px 3px at 120px 80px,#fff,#0000),radial-gradient(5px 5px at 200px 160px,#fff,#0000),radial-gradient(3px 3px at 60px 210px,#fff,#0000),radial-gradient(4px 4px at 260px 260px,#fff,#0000),radial-gradient(2px 2px at 160px 300px,#fff,#0000);background-size:300px 320px;opacity:.9;animation:snow 14s linear infinite}
+.snow::after{content:"";position:absolute;inset:0;background:inherit;background-size:420px 460px;opacity:.6;animation:snow 22s linear infinite reverse;animation-direction:normal}
+@keyframes snow{from{background-position:0 0}to{background-position:60px 640px}}
+.adv-head .script{color:#C2407A}
+.adv-title{white-space:normal;text-wrap:balance;font-size:clamp(34px,7vw,104px) !important}
+.adv-first{font:800 clamp(16px,2vw,22px)/1.25 'Unbounded',sans-serif;color:#C2407A;margin-bottom:10px}
+.adv-timer{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,240,246,.6)) !important;border:2px dashed rgba(241,122,168,.5)}
+@media(max-width:600px){.adv .xd{display:block !important;max-width:54px;z-index:1}.garland{top:66px}.adv-head{margin-top:34px}.adv-head .script{margin-bottom:-.12em}}
+@media(prefers-reduced-motion:reduce){.snow,.snow::after,.garland circle{animation:none}}
+
+.adv-head .xmas{display:block;font:700 clamp(72px,14vw,200px)/.9 'Mountains of Christmas',cursive;letter-spacing:.01em;background:linear-gradient(180deg,#ff7eb8 0%,#e0457a 55%,#b8285e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.85);filter:drop-shadow(0 4px 0 #f6c453) drop-shadow(0 14px 18px rgba(150,40,90,.35));rotate:-4deg;margin:0 0 .02em}
+.adv-title{font-size:clamp(26px,5vw,72px) !important}
+@media(max-width:600px){.adv-head .xmas{font-size:clamp(64px,19vw,90px)}}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="orb" aria-hidden="true" style="width:58px;height:58px;left:46%;top:90px"></span>
+<span class="orb" aria-hidden="true" style="width:30px;height:30px;left:3%;top:1480px"></span>
+<span class="orb" aria-hidden="true" style="width:84px;height:84px;left:94%;top:2140px"></span>
+<span class="orb" aria-hidden="true" style="width:70px;height:70px;left:-20px;top:3200px"></span>
+
+<div class="wrap">
+<div class="topbar">
+<nav class="tabs glass" aria-label="Разделы" data-i18n-aria="aria.sections">
+  <a class="tab" href="#wishlist" data-view="wishlist"><span class="tl" data-i18n="tab.wish">Мой виш-лист</span><span class="ts" data-i18n="tab.wish.s">Виш-лист</span></a>
+  <a class="tab" href="#dreams" data-view="dreams"><span class="tl" data-i18n="tab.dreams">Мои мечты</span><span class="ts" data-i18n="tab.dreams.s">Мечты</span></a>
+  <a class="tab" href="#date" data-view="date"><span class="tl" data-i18n="tab.date">Наше свидание</span><span class="ts" data-i18n="tab.date.s">Свидание</span></a>
+</nav>
+<div class="lang glass" role="group" aria-label="Язык" data-i18n-aria="aria.lang">
+  <button type="button" class="lb" data-lang="ru" aria-pressed="true" lang="ru">RU</button>
+  <button type="button" class="lb" data-lang="en" aria-pressed="false" lang="en">EN</button>
+</div>
+</div>
+<div id="view-wishlist">
+<header class="hero">
+  <h1 class="h-title" data-i18n="h.my">МОЙ</h1>
+  <div class="script h-script" aria-hidden="true" data-i18n="h.wishlist">виш-лист</div>
+  <div class="h-hand w-hand">
+    <div class="hand" data-i18n="h.hand1">маленькие мелочи</div>
+    <div class="hand" style="margin-left:30px" data-i18n="h.hand2">приносят</div>
+    <b data-i18n="h.hand3">БОЛЬШУЮ РАДОСТЬ!</b>
+    <svg class="h-arrow" viewBox="0 0 120 120" aria-hidden="true"><path d="M10 20c40-10 80 10 88 52"/><path d="M84 62l14 12 8-18"/></svg>
+  </div>
+  <img class="s sticker s-blob" src="img/chrome-blob.png" alt="">
+  <img class="s sticker s-lotus" src="img/glass-lotus.png" alt="">
+  <img class="s sticker s-star1" src="img/chrome-star.png" alt="">
+  <img class="s sticker s-star2" src="img/chrome-star.png" alt="">
+  <img class="s sticker s-star3" src="img/chrome-star.png" alt="">
+  <img class="deco sticker" src="img/st-heart.png" alt="" style="left:46%;top:250px;width:84px;rotate:-12deg">
+  <img class="deco sticker" src="img/st-bubble.png" alt="" style="right:2%;top:380px;width:110px">
+  <svg class="spark sp" viewBox="0 0 24 24" aria-hidden="true" style="left:48%;top:110px;width:30px;height:30px"><path d="M12 0c.8 6.5 5 11 12 12-7 1-11.2 5.5-12 12-.8-6.5-5-11-12-12 7-1 11.2-5.5 12-12z"/></svg>
+  <svg class="spark sp" viewBox="0 0 24 24" aria-hidden="true" style="right:3%;top:290px;width:22px;height:22px;fill:#FFC4DD"><path d="M12 0c.8 6.5 5 11 12 12-7 1-11.2 5.5-12 12-.8-6.5-5-11-12-12 7-1 11.2-5.5 12-12z"/></svg>
+</header>
+
+<section class="sec" id="joys" aria-labelledby="joysTitle">
+  <div class="head">
+    <div class="ttl"><span class="script" aria-hidden="true" data-i18n="joys.script">приятные</span><h2 id="joysTitle" data-i18n="joys.title">МЕЛОЧИ</h2><img class="deco sticker ttl-deco" src="img/st-daisy.png" alt="" style="width:100px;rotate:-10deg"></div>
+    <div class="nav"><span class="hand" style="font-size:30px;margin-right:8px" data-i18n="swipe">листай</span>
+      <button type="button" class="arrow" data-rail="joysRail" data-dir="-1" aria-label="Назад" data-i18n-aria="prev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="arrow" data-rail="joysRail" data-dir="1" aria-label="Вперёд" data-i18n-aria="next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="rail" id="joysRail" tabindex="0" aria-label="Приятные мелочи, листай вбок" data-i18n-aria="joys.rail">
+    <article class="card courier" style="rotate:-2deg">
+      <span class="lock"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+      <h3 style="margin-top:20px" data-i18n-html="courier.title">ДЛЯ<br>КУРЬЕРА</h3>
+      <p class="hand" data-i18n="courier.note">цветы, подарки, сертификаты — всё везите сюда</p>
+      <div id="addrHidden">
+        <div class="blur" aria-hidden="true">г. Город, ул. Улица, 00<br>+000 000 00 00</div>
+        <button type="button" class="show" id="showAddr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="show.addr">Показать адрес</span></button>
+      </div>
+      <div id="addrShown" hidden>
+        <dl class="addr">
+          <dt data-i18n="addr">Адрес</dt><dd><span id="addrText"></span><button type="button" class="mini" data-copy="address" data-i18n="copy">Копировать</button></dd>
+          <dt data-i18n="phone">Телефон</dt><dd><span id="phoneText"></span><button type="button" class="mini" data-copy="phone" data-i18n="copy">Копировать</button></dd>
+        </dl>
+        <button type="button" class="linkish" id="hideAddr" data-i18n="hide">спрятать</button>
+      </div>
+      <img class="sticker" src="img/chrome-star.png" alt="" style="position:absolute;right:-26px;top:-34px;width:84px;rotate:14deg">
+    </article>
+  </div>
+  <div class="dots" data-for="joysRail"></div>
+</section>
+
+<div class="surprise-wrap"><a class="surprise" href="#advent"><span class="sp-gift" aria-hidden="true"></span><span data-i18n="sur.btn">Это кнопка сюрприз</span></a></div>
+<section class="sec" id="shopping" aria-labelledby="shopTitle">
+  <div class="head">
+    <div class="ttl"><span class="script" aria-hidden="true" data-i18n="shop.script">руки не дошли</span><h2 id="shopTitle" data-i18n-html="shop.title">СПИСОК<br>ПОКУПОК</h2><img class="deco sticker keep ttl-deco" src="img/st-starfish.png" alt="" style="width:110px;rotate:14deg"></div>
+    <div class="nav">
+      <button type="button" class="arrow" data-rail="shopRail" data-dir="-1" aria-label="Назад" data-i18n-aria="prev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="arrow" data-rail="shopRail" data-dir="1" aria-label="Вперёд" data-i18n-aria="next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <p class="hand lead" data-i18n="shop.lead">штучки, которые мне нужны, но я всё никак не закажу их себе сама</p>
+  <div class="rail" id="shopRail" tabindex="0" aria-label="Список покупок, листай вбок" data-i18n-aria="shop.rail" style="gap:30px;padding-top:80px"></div>
+  <div class="dots" data-for="shopRail"></div>
+</section>
+
+<section class="sec" id="online" aria-labelledby="onlineTitle">
+  <div class="ttl"><span class="script" aria-hidden="true" data-i18n="online.script">полезные штучки</span><h2 id="onlineTitle" data-i18n="online.title">ОНЛАЙН</h2><img class="deco sticker ttl-deco" src="img/st-butterfly.png" alt="" style="width:110px;rotate:-8deg"></div>
+  <p class="hand lead" data-i18n="online.lead">нажми на строчку — там всё, чтобы оплатить за минуту</p>
+  <div class="online">
+    <div class="glass note">
+      <span class="tape" style="left:44%;top:-16px;rotate:-3deg"></span>
+      <img class="sticker" src="img/bow.png" alt="" style="position:absolute;left:-52px;top:-58px;width:124px;rotate:-20deg">
+      <div id="onlineList"></div>
+    </div>
+    <img class="deco sticker keep peek peek-l" src="img/st-cherries.png" alt="" style="rotate:-12deg">
+    <img class="deco sticker keep peek peek-r" src="img/st-lipstick.png" alt="" style="rotate:22deg">
+  </div>
+</section>
+
+</div>
+
+<div id="view-dreams" hidden>
+<header class="hero dhero">
+  <h1 class="h-title" data-i18n="d.my">МОИ</h1>
+  <div class="script h-script" aria-hidden="true" data-i18n="d.dreams">мечты</div>
+  <p class="hand lead d-lead" data-i18n="d.lead">коллекционирую мечты, чтобы однажды поставить галочку на каждой</p>
+  <img class="s sticker s-vinyl" src="img/chrome-blob.png" alt="">
+  <img class="deco sticker" src="img/st-butterfly.png" alt="" style="left:54%;top:160px;width:110px;rotate:10deg">
+  <img class="deco sticker" src="img/st-jellyfish.png" alt="" style="right:22%;top:200px;width:96px;rotate:-6deg">
+  <img class="s sticker s-star1" src="img/chrome-star.png" alt="">
+  <img class="s sticker s-star3" src="img/chrome-star.png" alt="">
+  <svg class="spark sp" viewBox="0 0 24 24" aria-hidden="true" style="left:48%;top:110px;width:30px;height:30px"><path d="M12 0c.8 6.5 5 11 12 12-7 1-11.2 5.5-12 12-.8-6.5-5-11-12-12 7-1 11.2-5.5 12-12z"/></svg>
+</header>
+<section aria-label="Доска мечт" data-i18n-aria="d.board">
+  <div class="board" id="board"></div>
+</section>
+  <div class="surprise-wrap"><a class="surprise" href="#advent"><span class="sp-gift" aria-hidden="true"></span><span data-i18n="sur.btn">Это кнопка сюрприз</span></a></div>
+  <section class="goals dgoals" aria-labelledby="goalsLead">
+    <div class="hand goals-lead" id="goalsLead"></div>
+    <ul id="goalsList"></ul>
+  </section>
+</div>
+
+<div id="view-date" hidden>
+<section class="date-scene" aria-labelledby="dateTitle">
+  <img class="deco sticker bob" src="img/st-heart.png" alt="" data-px="0.35" data-mouse style="left:5%;top:6%;width:120px;rotate:-14deg;filter:hue-rotate(0deg) drop-shadow(0 18px 22px rgba(90,50,130,.3));animation-delay:-5s">
+  <img class="deco sticker bob" src="img/st-heart.png" alt="" data-px="0.55" data-mouse style="left:17%;top:64%;width:72px;rotate:10deg;filter:hue-rotate(-35deg) drop-shadow(0 18px 22px rgba(90,50,130,.3));animation-delay:-3s">
+  <img class="deco sticker bob" src="img/st-heart.png" alt="" data-px="0.45" data-mouse style="left:81%;top:8%;width:92px;rotate:12deg;filter:hue-rotate(-60deg) drop-shadow(0 18px 22px rgba(90,50,130,.3));animation-delay:-5s">
+  <img class="deco sticker bob keep" src="img/st-heart.png" alt="" data-px="0.25" data-mouse style="left:87%;top:58%;width:150px;rotate:-8deg;filter:hue-rotate(0deg) drop-shadow(0 18px 22px rgba(90,50,130,.3));animation-delay:-1s">
+  <img class="deco sticker bob" src="img/st-heart.png" alt="" data-px="0.6" data-mouse style="left:63%;top:80%;width:58px;rotate:18deg;filter:hue-rotate(25deg) drop-shadow(0 18px 22px rgba(90,50,130,.3));animation-delay:-5s">
+  <img class="deco sticker bob" src="img/st-heart.png" alt="" data-px="0.7" data-mouse style="left:30%;top:3%;width:50px;rotate:-6deg;filter:hue-rotate(-35deg) drop-shadow(0 18px 22px rgba(90,50,130,.3));animation-delay:-3s">
+  <img class="deco sticker bob" src="img/st-heart.png" alt="" data-px="0.5" data-mouse style="left:2%;top:44%;width:64px;rotate:14deg;filter:hue-rotate(25deg) drop-shadow(0 18px 22px rgba(90,50,130,.3));animation-delay:-4s">
+  <img class="deco sticker bob" src="img/st-bubble.png" alt="" data-px="0.5" data-mouse style="left:70%;top:26%;width:110px;rotate:0deg;animation-delay:-4s">
+  <img class="deco sticker bob keep" src="img/st-bubble.png" alt="" data-px="0.6" data-mouse style="left:11%;top:34%;width:72px;rotate:0deg;animation-delay:-5s">
+  <img class="deco sticker bob" src="img/st-butterfly.png" alt="" data-px="0.3" data-mouse style="left:73%;top:62%;width:110px;rotate:10deg;animation-delay:-1s">
+  <img class="deco sticker bob" src="img/st-cherries.png" alt="" data-px="0.3" data-mouse style="left:22%;top:18%;width:86px;rotate:-12deg;animation-delay:-2s">
+  <img class="deco sticker bob" src="img/bow.png" alt="" data-px="0.5" data-mouse style="left:90%;top:34%;width:84px;rotate:16deg;animation-delay:-4s">
+  <img class="deco sticker bob" src="img/chrome-star.png" alt="" data-px="0.6" data-mouse style="left:52%;top:4%;width:62px;rotate:0deg;animation-delay:-0s">
+  <img class="deco sticker bob" src="img/chrome-star.png" alt="" data-px="0.4" data-mouse style="left:6%;top:80%;width:82px;rotate:-10deg;animation-delay:-2s">
+  <img class="deco sticker bob" src="img/chrome-star.png" alt="" data-px="0.65" data-mouse style="left:94%;top:84%;width:50px;rotate:8deg;animation-delay:-2s">
+  <div class="date-center">
+    <span class="script" aria-hidden="true" data-i18n="date.script">наше</span>
+    <h1 id="dateTitle" class="date-title" data-i18n="date.title">СВИДАНИЕ</h1>
+    <div class="h-band" data-i18n="date.band">ОНЛАЙН</div>
+  </div>
+</section>
+<section class="dates-sec" aria-label="Идеи для онлайн-свиданий">
+  <div class="dates" id="dates"></div>
+  <div class="date-more"><div class="date-pill glass"><span class="pulse" aria-hidden="true"></span><span data-i18n="date.status">скоро добавлю ещё</span></div></div>
+</section>
+</div>
+
+<div id="view-advent" hidden>
+<div class="snow" aria-hidden="true"></div>
+<section class="adv" aria-labelledby="advTitle">
+  <svg class="garland" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10C160 80 340 80 500 30S840 80 1000 10" fill="none" stroke="#3f7a62" stroke-width="4"/><circle cx="40" cy="30" r="9" fill="#ff8cbf"/><circle cx="86" cy="48" r="9" fill="#ffd45c"/><circle cx="132" cy="60" r="9" fill="#8f6fe0"/><circle cx="178" cy="62" r="9" fill="#7fd0ff"/><circle cx="224" cy="56" r="9" fill="#6fc4b0"/><circle cx="270" cy="44" r="9" fill="#ff8cbf"/><circle cx="316" cy="34" r="9" fill="#ffd45c"/><circle cx="362" cy="30" r="9" fill="#8f6fe0"/><circle cx="408" cy="36" r="9" fill="#7fd0ff"/><circle cx="454" cy="46" r="9" fill="#6fc4b0"/><circle cx="500" cy="54" r="9" fill="#ff8cbf"/><circle cx="546" cy="58" r="9" fill="#ffd45c"/><circle cx="592" cy="54" r="9" fill="#8f6fe0"/><circle cx="638" cy="44" r="9" fill="#7fd0ff"/><circle cx="684" cy="32" r="9" fill="#6fc4b0"/><circle cx="730" cy="22" r="9" fill="#ff8cbf"/><circle cx="776" cy="24" r="9" fill="#ffd45c"/><circle cx="822" cy="36" r="9" fill="#8f6fe0"/><circle cx="868" cy="50" r="9" fill="#7fd0ff"/><circle cx="914" cy="56" r="9" fill="#6fc4b0"/><circle cx="960" cy="50" r="9" fill="#ff8cbf"/></svg>
+  <img class="deco sticker bob xd" src="img/x-tree.png" alt="" data-px="0.33" data-mouse style="left:2%;top:6%;width:120px;rotate:-11deg;animation-delay:-3.0s">
+  <img class="deco sticker bob xd" src="img/x-ballp.png" alt="" data-px="0.22" data-mouse style="left:88%;top:4%;width:96px;rotate:14deg;animation-delay:-4.5s">
+  <img class="deco sticker bob xd" src="img/x-balll.png" alt="" data-px="0.43" data-mouse style="left:12%;top:22%;width:70px;rotate:12deg;animation-delay:-3.9s">
+  <img class="deco sticker bob xd" src="img/x-candy.png" alt="" data-px="0.23" data-mouse style="left:80%;top:20%;width:84px;rotate:6deg;animation-delay:-4.7s">
+  <img class="deco sticker bob xd" src="img/x-flake.png" alt="" data-px="0.24" data-mouse style="left:46%;top:1%;width:54px;rotate:7deg;animation-delay:-4.7s">
+  <img class="deco sticker bob xd" src="img/x-star.png" alt="" data-px="0.43" data-mouse style="left:93%;top:30%;width:64px;rotate:-6deg;animation-delay:-1.8s">
+  <img class="deco sticker bob xd" src="img/x-ginger.png" alt="" data-px="0.43" data-mouse style="left:1%;top:40%;width:90px;rotate:-17deg;animation-delay:-2.1s">
+  <img class="deco sticker bob xd" src="img/x-stocking.png" alt="" data-px="0.36" data-mouse style="left:90%;top:48%;width:100px;rotate:-6deg;animation-delay:-4.8s">
+  <img class="deco sticker bob xd" src="img/x-mitten.png" alt="" data-px="0.54" data-mouse style="left:4%;top:62%;width:80px;rotate:-2deg;animation-delay:-2.9s">
+  <img class="deco sticker bob xd" src="img/x-tree.png" alt="" data-px="0.42" data-mouse style="left:86%;top:66%;width:120px;rotate:16deg;animation-delay:-3.5s">
+  <img class="deco sticker bob xd" src="img/x-ballp.png" alt="" data-px="0.53" data-mouse style="left:3%;top:82%;width:92px;rotate:-9deg;animation-delay:-4.5s">
+  <img class="deco sticker bob xd" src="img/x-flake.png" alt="" data-px="0.43" data-mouse style="left:91%;top:86%;width:70px;rotate:-8deg;animation-delay:-3.1s">
+  <img class="deco sticker bob xd" src="img/x-star.png" alt="" data-px="0.42" data-mouse style="left:22%;top:10%;width:48px;rotate:-16deg;animation-delay:-2.2s">
+  <img class="deco sticker bob xd" src="img/x-candy.png" alt="" data-px="0.45" data-mouse style="left:70%;top:9%;width:50px;rotate:11deg;animation-delay:-1.6s">
+  <img class="deco sticker bob xd" src="img/x-balll.png" alt="" data-px="0.37" data-mouse style="left:8%;top:96%;width:66px;rotate:0deg;animation-delay:-2.7s">
+  <img class="deco sticker bob xd" src="img/x-flake.png" alt="" data-px="0.57" data-mouse style="left:94%;top:96%;width:60px;rotate:3deg;animation-delay:-3.5s">
+  <a class="adv-back" href="#wishlist" id="advBack"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span data-i18n="adv.back">назад</span></a>
+  <div class="adv-head">
+    <span class="xmas" aria-hidden="true">Christmas</span>
+    <h1 id="advTitle" class="adv-title" data-i18n="adv.title">АДВЕНТ-КАЛЕНДАРЬ</h1>
+  </div>
+  <div class="adv-timer glass" id="advTimer" aria-live="polite">
+    <div class="adv-first" id="advFirst" data-i18n="adv.first">Первое окошко будет доступно 15 декабря</div>
+    <div class="adv-label" id="advLabel"></div>
+    <div class="adv-digits">
+      <div><b id="tD">0</b><span data-i18n="adv.d">дней</span></div><i>:</i>
+      <div><b id="tH">00</b><span data-i18n="adv.h">часов</span></div><i>:</i>
+      <div><b id="tM">00</b><span data-i18n="adv.m">минут</span></div><i>:</i>
+      <div><b id="tS">00</b><span data-i18n="adv.s">секунд</span></div>
+    </div>
+    <div class="adv-msg" id="advMsg" data-i18n="adv.wait">Ещё не время, жди</div>
+  </div>
+  <div class="gifts" id="gifts"></div>
+</section>
+</div>
+
+<footer>
+  <div class="script" data-i18n-html="foot.thanks">спасибо, что ты рядом<br>и понимаешь мой язык любви</div>
+</footer>
+</div>
+</div>
+
+<script>
+{
+// ===== ВСЁ, ЧТО МЕНЯЕТСЯ, — ЗДЕСЬ (ru / en) =====
+const DATA = {
+  name: { ru: '[Твоё имя]', en: '[Your name]' },
+  address: { ru: 'Минск, ул. Жуковского 5/1, кв. 84', en: '5/1 Zhukovskogo St, apt 84, Minsk' },
+  phone: { ru: '+375 29 571-41-45', en: '+375 29 571-41-45' },
+  email: { ru: '[твой email]', en: '[your email]' },
+  joys: [
+    { title: { ru: 'Цветы', en: 'Flowers' }, note: { ru: 'простой знак внимания и что-то живое дома, пока за окном холод и снег', en: 'a simple way to show you care — and something alive at home while it’s cold and snowy outside' },
+      links: [{ label: 'Flowwow', url: 'https://flowwow.by/en/minsk/' }, { label: { ru: 'розы.бел', en: 'розы.бел' }, url: 'https://xn--g1anf0c.xn--90ais/' }], imgs: ['img/tulips.png', 'img/glass-lotus.png'], glow: 'pink' },
+    { title: { ru: 'Нижнее бельё', en: 'Lingerie' }, note: { ru: 'сертификат в моём любимом магазине нижнего белья Love Lace', en: 'a gift card for Love Lace, my favorite lingerie store' }, img: 'img/lingerie.png', glow: 'lilac', tiny: true, bowOver: true,
+      cap: { ru: 'быстрее всего — в Telegram:', en: 'quickest via Telegram:' }, links: [{ label: { ru: 'Love Lace бот', en: 'Love Lace bot' }, url: 'https://t.me/lovelace2021_bot' }] },
+    { title: { ru: 'Массаж', en: 'Massage' }, note: { ru: 'после массажа я расслабляюсь и становлюсь заметно счастливее', en: 'after a massage I’m relaxed and so much happier' }, img: 'img/spa-stones.png', glow: 'pink', bow: true },
+    { title: { ru: 'Сладенькое', en: 'Something sweet' }, note: { ru: 'сладкое спасает даже самый грустный день — особенно клубника в шоколаде', en: 'sweets can save even the gloomiest day — especially chocolate-covered strawberries' }, img: 'img/strawberries.png', glow: 'pink', small: true,
+      links: [{ label: 'Flowwow', url: 'https://flowwow.by/en/minsk/chocolate-covered-strawberries/' }] },
+    { title: { ru: 'Сюрприз', en: 'Surprise' }, note: { ru: 'любая милая мелочь на твой вкус', en: 'any sweet little thing you pick' }, img: 'img/gift.png', glow: 'lilac' }
+  ],
+  goals: {
+    lead: { ru: 'Это мои цели, о которых я не должна забывать', en: 'These are my goals — the ones I must never forget' },
+    items: [
+      { ru: 'Говорить на английском как нейтив', en: 'Speak English like a native', img: 'img/goal-english.jpg' },
+      { ru: 'Брать большие волны и не бояться', en: 'Ride big waves without fear', img: 'img/goal-waves.jpg' },
+      { ru: 'Хорошо кататься на сноуборде', en: 'Snowboard really well', img: 'img/goal-snow.jpg' },
+      { ru: 'Опубликовать приложение в App Store', en: 'Publish my app on the App Store', img: 'img/goal-app.jpg' },
+      { ru: 'Иметь свою домашнюю студию и выпускать музыку', en: 'Have my own home studio and release music', img: 'img/goal-studio.jpg' },
+      { ru: 'Быть стройной и спортивной', en: 'Be slim and athletic', img: 'img/goal-sport.jpg' }
+    ]
+  },
+  dreams: [
+    { type: 'cover', img: 'img/dream-afrikaburn.jpg', fit: true, title: { ru: 'Быть диджеем на AfrikaBurn', en: 'DJ at AfrikaBurn' } },
+    { type: 'object', img: 'img/surfboard.png', title: { ru: 'Новый сёрфборд 8′', en: 'A new 8′ surfboard' } },
+    { type: 'cover', sq: true, img: 'img/dream-gomis.jpg', tag: { ru: 'Грузия', en: 'Georgia' }, title: { ru: 'Гомис Мта летом', en: 'Gomis Mta in summer' } },
+    { type: 'note', color: 'butter', title: { ru: 'Новая татуировка', en: 'A new tattoo' } },
+    { type: 'cover', big: true, img: 'img/dream-diving.jpg', title: { ru: 'Дайвинг', en: 'Diving' } },
+    { type: 'objlight', img: 'img/penguin-us.png', title: { ru: 'Усыновить пингвина', en: 'Adopt a penguin' } },
+    { type: 'cover', img: 'img/dream-mermaid.jpg', title: { ru: 'Быть русалкой', en: 'Be a mermaid' }, note: { ru: 'много и хорошо сёрфить', en: 'surf a lot — and surf well' } },
+    { type: 'ticket', img: 'img/dream-kamchatka.jpg', title: { ru: 'Серфинг на Камчатке', en: 'Surfing in Kamchatka' }, kind: 'SURF TRIP', mover: 'surf', pos: 'center 22%' },
+    { type: 'cover', sq: true, img: 'img/dream-zipline.jpg', title: { ru: 'Покататься на зиплайне', en: 'Ride a zipline' } },
+    { type: 'ticket', img: 'img/dream-mozambique.jpg', title: { ru: 'Роуд-трип в Мозамбик', en: 'Road trip to Mozambique' }, kind: 'ROAD TRIP' },
+    { type: 'cover', img: 'img/dream-tanzania.jpg', title: { ru: 'Увидеть жирафа на сафари', en: 'See a giraffe on safari' } },
+    { type: 'polaroid', img: 'img/dream-bokaap.jpg', title: { ru: 'Фотосессия в Бо-Каап', en: 'Photo shoot in Bo-Kaap' } },
+    { type: 'home', title: { ru: 'Квартира в Тбилиси', en: 'An apartment in Tbilisi' }, big: { ru: '= создать базу', en: '= my home base' } },
+    { type: 'cover', sq: true, star: true, img: 'img/dream-plankton.jpg', title: { ru: 'Поплавать ночью с планктоном', en: 'Night swim with glowing plankton' } },
+    { type: 'note', color: 'lilac', title: { ru: 'Пройти новую GTA 6', en: 'Beat the new GTA 6' } },
+    { type: 'cover', img: 'img/dream-blyde.jpg', tag: { ru: 'ЮАР', en: 'South Africa' }, fit: true, title: { ru: 'Путешествие в Blyde\u00a0River\u00a0Canyon', en: 'Trip to Blyde\u00a0River\u00a0Canyon' } },
+    { type: 'cover', img: 'img/dream-maidens.jpg', tag: { ru: 'ЮАР', en: 'South Africa' }, fit: true, title: { ru: 'Встретить закат на Maiden’s\u00a0Cove', en: 'Watch the sunset at Maiden’s\u00a0Cove' } },
+    { type: 'cover', big: true, wrap: true, img: 'img/dream-horse.jpg', title: { ru: 'Покататься на лошади', en: 'Go horseback riding' } },
+    { type: 'polaroid', img: 'img/dream-projector.jpg', title: { ru: 'Фотосессия с проектором', en: 'Projector photo shoot' } },
+    { type: 'ticket', img: 'img/dream-surf.jpg', title: { ru: 'Сёрф-кэмп в Марокко', en: 'Surf camp in Morocco' }, kind: 'SURF TRIP', mover: 'surf' },
+    { type: 'cover', img: 'img/dream-treehouse.jpg', fit: true, title: { ru: 'Переночевать в домике на дереве', en: 'Spend a night in a treehouse' } },
+    { type: 'cover', img: 'img/dream-balloon.jpg', fit: true, title: { ru: 'Полетать на воздушном шаре на рассвете', en: 'Hot-air balloon ride at sunrise' } },
+    { type: 'cover', img: 'img/dream-campfire.jpg', fit: true, title: { ru: 'Приготовить ужин на диком пляже на костре', en: 'Cook dinner over a campfire on a wild beach' } }
+  ],
+  dates: [
+    { title: { ru: 'Кулинарное шоу онлайн', en: 'Online cooking show' }, note: { ru: 'Пробуем одновременно приготовить что-то похожее (несложное).', en: 'We try to cook something similar at the same time (nothing too fancy).' }, imgs: ['img/d-chef.png', 'img/d-pan.png', 'img/strawberries.png'], color: 'pink' },
+    { title: { ru: 'Спа-вечер', en: 'Spa night' }, note: { ru: 'Принимаем ванну с пеной и свечами вместе, но каждый у себя.', en: 'Bubble baths with candles — together, but each in our own tub.' }, imgs: ['img/d-candle.png', 'img/d-duck.png', 'img/st-bubble.png', 'img/spa-stones.png'], color: 'lilac' },
+    { title: { ru: 'Что же было дальше?', en: 'What happened next?' }, note: { ru: 'По очереди, предложение за предложением, придумываем историю. Первый говорит: «Я встречаю тебя у двери…», второй решает, что происходит дальше.', en: 'Sentence by sentence, we take turns making up a story. One starts: “I meet you at the door…” — the other decides what happens next.' }, imgs: ['img/d-door.png', 'img/d-dots.png', 'img/d-book.png'], color: 'sky' },
+    { title: { ru: 'This is fucking show', en: 'This is fucking show' }, note: { ru: 'Личный показ мод, где я показываю странные наряды из своего шкафа.', en: 'A private fashion show where I model the weirdest outfits from my closet.' }, imgs: ['img/d-hanger.png', 'img/d-heel.png', 'img/st-lipstick.png'], color: 'peach' },
+    { title: { ru: 'Экскурсия по своему району', en: 'A tour of my neighborhood' }, note: { ru: 'По видеосвязи показываем друг другу любимые места рядом с домом.', en: 'On a video call, we show each other our favorite spots around the corner.' }, imgs: ['img/d-pin.png', 'img/d-camera.png', 'img/st-daisy.png'], color: 'mint' },
+    { title: { ru: 'Коробка воспоминаний', en: 'Memory box' }, note: { ru: 'Приносим по три-пять личных вещей и рассказываем истории, которые за ними стоят.', en: 'We each bring three to five personal things and tell the stories behind them.' }, imgs: ['img/d-polaroid.png', 'img/d-letter.png', 'img/gift.png'], color: 'butter' }
+  ],
+  shopping: [
+    { title: { ru: 'Серёжки с жемчужинками', en: 'Little pearl earrings' }, note: { ru: 'нравятся обе пары', en: 'I love both pairs' }, img: 'img/earrings.png', color: 'pink',
+      cap: { ru: 'вот эти или какие-нибудь похожие:', en: 'these or something similar:' }, links: [{ label: { ru: 'Серебро', en: 'Silver' }, url: 'https://ziko.by/catalog/sergi/sergi-0310349/' }, { label: { ru: 'Розовое золото', en: 'Rose gold' }, url: 'https://ziko.by/catalog/sergi/sergi-310910-14k-r/' }] },
+    { title: { ru: 'AirTag × 2', en: 'AirTag × 2' }, note: { ru: 'чтобы не тревожиться, что мой багаж где-то потеряется', en: 'so I never have to worry about my luggage getting lost' }, img: 'img/airtags.png', color: 'mint', url: '' },
+    { title: { ru: 'Сёрфборд 8′', en: '8′ surfboard' }, note: { ru: 'чтобы осваивать новые волны и становиться ещё круче', en: 'to ride new waves and get even better' }, img: 'img/surfboard.png', color: 'sky', url: '' },
+    { title: { ru: 'Браслет на щиколотку', en: 'Anklet' }, note: { ru: 'тонкий и очень красивый', en: 'dainty and really pretty' }, img: 'img/anklet.png', color: 'butter', url: '' },
+    { title: { ru: 'Паяльник и всё для украшений', en: 'Soldering iron & jewelry-making kit' }, note: { ru: 'хочу делать украшения сама', en: 'I want to make my own jewelry' }, img: 'img/soldering.png', color: 'lilac', url: '' },
+    { title: { ru: 'MacBook Pro 14″', en: 'MacBook Pro 14″' }, note: { ru: 'на M5 Pro, от 24 ГБ — для диджеинга и кода', en: 'M5 Pro, 24GB+ — for DJing and coding' }, img: 'img/macbook.png', color: 'sky', url: '' },
+    { title: { ru: 'Оборудование для диджеинга', en: 'DJ gear' }, note: { ru: 'я наслаждаюсь, когда я в этом процессе', en: 'I’m truly in my element when I’m behind the decks' }, img: 'img/djgear.png', color: 'lilac', url: '' },
+    { type: 'more', note: { ru: 'я всё ещё придумываю, что мне надо, — иногда список пополняется', en: 'still figuring out what I need — this list grows every now and then' } }
+  ],
+  online: [
+  ]
+};
+
+const UI = {
+  ru: {
+    'doc.title': 'Мой виш-лист', 'aria.sections': 'Разделы', 'aria.lang': 'Язык', 'tab.wish': 'Мой виш-лист', 'tab.dreams': 'Мои мечты', 'tab.date': 'Наше свидание', 'tab.wish.s': 'Виш-лист', 'tab.dreams.s': 'Мечты', 'tab.date.s': 'Свидание',
+    'date.script': 'наше', 'date.title': 'СВИДАНИЕ', 'date.band': 'ОНЛАЙН', 'date.note': 'шесть идей, как побыть вместе на расстоянии', 'date.status': 'скоро добавлю ещё', 'dates.script': 'идеи для', 'dates.title': 'ОНЛАЙН-СВИДАНИЙ',
+    'h.my': 'МОЙ', 'h.wishlist': 'виш-лист', 'h.band': 'ЧТО МЕНЯ ПОРАДУЕТ', 'link.joys': 'Приятные мелочи', 'link.shop': 'Список покупок', 'link.online': 'Полезное онлайн',
+    'h.hand1': 'маленькие мелочи', 'h.hand2': 'приносят', 'h.hand3': 'БОЛЬШУЮ РАДОСТЬ!',
+    'joys.script': 'приятные', 'joys.title': 'МЕЛОЧИ', 'swipe': 'листай', 'prev': 'Назад', 'next': 'Вперёд', 'joys.rail': 'Приятные мелочи, листай вбок',
+    'courier.title': 'ДЛЯ<br>КУРЬЕРА', 'courier.note': 'цветы, подарки, сертификаты — всё везите сюда', 'show.addr': 'Показать адрес', 'addr': 'Адрес', 'phone': 'Телефон', 'copy': 'Копировать', 'copied': 'Скопировано', 'hide': 'спрятать',
+    'order.minsk': 'заказать в Минске:',
+    'shop.title': 'СПИСОК<br>ПОКУПОК', 'shop.script': 'руки не дошли', 'shop.lead': 'штучки, которые мне нужны, но я всё никак не закажу их себе сама', 'shop.rail': 'Список покупок, листай вбок',
+    'link': 'Ссылка', 'link.soon': 'ссылка скоро', 'bought': 'КУПЛЕНО', 'is.bought': 'куплено', 'not.bought': 'ещё не куплено',
+    'online.script': 'полезные штучки', 'online.title': 'ОНЛАЙН', 'online.lead': 'нажми на строчку — там всё, чтобы оплатить за минуту', 'online.note': 'оплачиваешь по ссылке → присылаешь скрин → я счастлива',
+    'f.what': 'Что', 'f.cost': 'Сколько', 'f.who': 'На кого', 'pay': 'Перейти к оплате', 'pay.soon': 'Ссылка скоро будет', 'copy.email': 'Скопировать мой email',
+    'steps': ['Нажми «Перейти к оплате»', 'Выбери подарочный сертификат или тариф', 'В поле получателя вставь мой email', 'Пришли мне скрин — и я счастлива'],
+    'd.my': 'МОИ', 'd.dreams': 'мечты', 'd.band': 'БОЛЬШИЕ И СМЕЛЫЕ', 'd.hand1': 'мечтать не вредно —', 'd.hand2': 'вредно', 'd.hand3': 'НЕ МЕЧТАТЬ!',
+    'd.lead': 'коллекционирую мечты, чтобы однажды поставить галочку на каждой', 'd.board': 'Доска мечт', 't.when': 'Когда', 't.seat': 'Место',
+    'foot.thanks': 'спасибо, что ты рядом<br>и понимаешь мой язык любви', 'sur.btn': 'Это кнопка сюрприз', 'adv.back': 'назад', 'adv.script': 'адвент', 'adv.title': 'АДВЕНТ-КАЛЕНДАРЬ', 'adv.first': 'Первое окошко будет доступно 15 декабря', 'adv.d': 'дней', 'adv.h': 'часов', 'adv.m': 'минут', 'adv.s': 'секунд', 'adv.wait': 'Ещё не время, жди', 'adv.until': 'до открытия календаря', 'adv.next': 'до следующего окошка', 'adv.done': 'все окошки уже открыты', 'adv.day': d => `${d} декабря`, 'foot.wl': 'виш-лист 2026', 'card.of': (i, n) => `Карточка ${i} из ${n}`
+  },
+  en: {
+    'doc.title': 'My wishlist', 'aria.sections': 'Sections', 'aria.lang': 'Language', 'tab.wish': 'My wishlist', 'tab.dreams': 'My dreams', 'tab.date': 'Our date', 'tab.wish.s': 'Wishlist', 'tab.dreams.s': 'Dreams', 'tab.date.s': 'Our date',
+    'date.script': 'our', 'date.title': 'DATE', 'date.band': 'ONLINE', 'date.note': 'six ways to be together from afar', 'date.status': 'more coming soon', 'dates.script': 'ideas for', 'dates.title': 'ONLINE DATES',
+    'h.my': 'MY', 'h.wishlist': 'wishlist', 'h.band': 'THINGS THAT MAKE ME HAPPY', 'link.joys': 'Little joys', 'link.shop': 'Shopping list', 'link.online': 'Online goodies',
+    'h.hand1': 'it’s the little things', 'h.hand2': 'that bring', 'h.hand3': 'THE BIGGEST JOY!',
+    'joys.script': 'little', 'joys.title': 'JOYS', 'swipe': 'swipe', 'prev': 'Previous', 'next': 'Next', 'joys.rail': 'Little joys, scroll sideways',
+    'courier.title': 'FOR THE<br>COURIER', 'courier.note': 'flowers, gifts, gift cards — send it all here', 'show.addr': 'Show address', 'addr': 'Address', 'phone': 'Phone', 'copy': 'Copy', 'copied': 'Copied', 'hide': 'hide',
+    'order.minsk': 'order in Minsk:',
+    'shop.title': 'SHOPPING<br>LIST', 'shop.script': 'never got around to it', 'shop.lead': 'things I actually need but somehow never get around to ordering', 'shop.rail': 'Shopping list, scroll sideways',
+    'link': 'Link', 'link.soon': 'link coming soon', 'bought': 'GOT IT', 'is.bought': 'already bought', 'not.bought': 'not bought yet',
+    'online.script': 'useful stuff', 'online.title': 'ONLINE', 'online.lead': 'tap a line — everything you need to pay in a minute is right there', 'online.note': 'pay via the link → send me a screenshot → I’m one happy girl',
+    'f.what': 'What', 'f.cost': 'How much', 'f.who': 'For', 'pay': 'Go to payment', 'pay.soon': 'Link coming soon', 'copy.email': 'Copy my email',
+    'steps': ['Tap “Go to payment”', 'Choose a gift card or a plan', 'Paste my email as the recipient', 'Send me a screenshot — and I’ll be over the moon'],
+    'd.my': 'MY', 'd.dreams': 'dreams', 'd.band': 'BIG & BOLD', 'd.hand1': 'dream big —', 'd.hand2': 'life’s too short', 'd.hand3': 'TO DREAM SMALL!',
+    'd.lead': 'collecting dreams so I can tick off every single one', 'd.board': 'Dream board', 't.when': 'When', 't.seat': 'Seat',
+    'foot.thanks': 'thank you for being here<br>and for speaking my love language', 'sur.btn': 'This is the surprise button', 'adv.back': 'back', 'adv.script': 'advent', 'adv.title': 'ADVENT CALENDAR', 'adv.first': 'The first window opens on December 15', 'adv.d': 'days', 'adv.h': 'hours', 'adv.m': 'minutes', 'adv.s': 'seconds', 'adv.wait': 'Not yet — wait for it', 'adv.until': 'until the calendar opens', 'adv.next': 'until the next window', 'adv.done': 'all windows are open', 'adv.day': d => `December ${d}`, 'foot.wl': 'wishlist 2026', 'card.of': (i, n) => `Card ${i} of ${n}`
+  }
+};
+// ================================================
+
+let lang = (() => {
+  try { const s = localStorage.getItem('wl-lang'); if (s === 'ru' || s === 'en') return s; } catch (e) {}
+  return (navigator.language || 'ru').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+})();
+const L = v => (v && typeof v === 'object' && !Array.isArray(v)) ? (v[lang] ?? v.ru) : v;
+const t = k => UI[lang][k] ?? UI.ru[k];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = id => document.getElementById(id);
+const GLOW = { pink: 'rgba(255,190,222,.9)', mint: 'rgba(190,240,222,.85)', peach: 'rgba(255,214,190,.85)', lilac: 'rgba(214,196,255,.95)' };
+const OUT = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M8 16L16 8M9 8h7v7"/></svg>';
+const TILT = [1.6, -1.4, 2.2, -2, 1.4, -1.8, 2];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- static texts ----------
+function applyStatic() {
+  document.documentElement.lang = lang;
+  document.title = t('doc.title');
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  document.querySelectorAll('.lb').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  $('addrText').textContent = L(DATA.address);
+  $('phoneText').textContent = L(DATA.phone);
+}
+
+// ---------- little joys ----------
+function renderJoys() {
+  const rail = $('joysRail');
+  rail.querySelectorAll('.gen').forEach(n => n.remove());
+  rail.insertAdjacentHTML('beforeend', DATA.joys.map((j, i) => {
+    const pic = j.imgs
+      ? `<img class="sticker" src="${esc(j.imgs[0])}" alt="" style="position:absolute;left:-6px;top:0;width:150px"><img class="sticker" src="${esc(j.imgs[1])}" alt="" style="position:absolute;right:-10px;top:40px;width:135px;rotate:8deg">`
+      : `<img class="sticker" src="${esc(j.img)}" alt="">`;
+    return `<article class="card glass gen" style="rotate:${TILT[i % TILT.length]}deg">
+      <span class="num">${String(i + 1).padStart(2, '0')}</span>
+      <div class="pic" style="background:radial-gradient(closest-side,${GLOW[j.glow] || GLOW.pink},rgba(200,170,255,.35) 65%,transparent)">${pic}${j.bowOver ? '<img class="sticker" src="img/bow.png" alt="" style="position:absolute;right:30px;top:36px;width:72px;rotate:-12deg">' : ''}</div>
+      <h3${j.tiny ? ' style="font-size:20px;white-space:nowrap"' : j.small ? ' style="font-size:25px"' : ''}>${esc(L(j.title).toUpperCase())}</h3>
+      ${j.note ? `<p class="muted">${esc(L(j.note))}</p>` : ''}
+      ${j.links ? `<span class="jl-cap">${esc(L(j.cap) || t('order.minsk'))}</span><div class="jlinks">${j.links.map((l, k) => `<a class="jl ${k ? 'jl-2' : 'jl-1'}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(L(l.label))}${OUT}</a>`).join('')}</div>` : ''}
+      ${j.bow ? '<img class="sticker" src="img/bow.png" alt="" style="position:absolute;right:-40px;top:-46px;width:120px;rotate:18deg">' : ''}
+    </article>`;
+  }).join(''));
+}
+
+// ---------- shopping list ----------
+const STR = ['M4 88C4 50 34 36 44 2', 'M56 88C56 54 20 40 14 2', 'M4 88C4 56 40 44 30 2', 'M56 88C56 50 26 46 20 2'];
+function renderShop() {
+  $('shopRail').innerHTML = DATA.shopping.map((s, i) => s.type === 'more' ? `<article class="ptag ptag-more" style="rotate:${i % 2 ? 2 : -2}deg"><p class="hand">${esc(L(s.note))}</p></article>` : `<article class="ptag c-${esc(s.color)}${s.bought ? ' bought' : ''}" style="rotate:${[-2, 2, -1.4, 2.4, -2.2, 1.8][i % 6]}deg">
+    <svg class="string" viewBox="0 0 60 90" aria-hidden="true" style="margin-left:${i % 2 === 0 ? -4 : -56}px"><path d="${STR[i % 4]}"/></svg>
+    <span class="hole"></span>
+    <div class="pic${s.tall ? ' tall' : ''}"><img class="sticker" src="${esc(s.img)}" alt=""></div>
+    ${s.bought ? `<span class="stampbought">${esc(t('bought'))}</span>` : ''}
+    <h3>${esc(L(s.title))}</h3>
+    ${s.note ? `<div class="hand">${esc(L(s.note))}</div>` : ''}
+    ${s.links || (!s.bought && s.url) ? `<div class="pbot">${s.links ? `<span class="jl-cap">${esc(L(s.cap))}</span>` : ''}<div class="jlinks">${(s.links || [{ label: t('link'), url: s.url }]).map((l, k) => `<a class="jl ${k ? 'jl-2' : 'jl-1'}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(L(l.label))}${OUT}</a>`).join('')}</div></div>` : ''}
+  </article>`).join('');
+}
+
+// ---------- online ----------
+let openIdx = 0;
+function renderOnline() {
+  const none = !DATA.online.length;
+  $('online').hidden = none;
+  const ol = document.querySelector('a[href="#online"]'); if (ol) ol.closest('li').hidden = none;
+  $('onlineList').innerHTML = DATA.online.map((o, i) => `<div class="item">
+    <button type="button" class="row" aria-expanded="${i === openIdx}" aria-controls="det${i}" data-i="${i}">
+      <img src="${esc(o.img)}" alt="">
+      <span style="flex:1;min-width:0"><span class="t">${esc(L(o.title))}</span><span class="s2">${esc(L(o.sub))}</span></span>
+      <span class="tag prac">${esc(L(o.price))}</span>
+      <span class="chev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="det" id="det${i}"${i === openIdx ? '' : ' hidden'}>
+      ${o.why ? `<p class="hand" style="font-size:26px;margin:0 0 16px">${esc(L(o.why))}</p>` : ''}
+      <dl class="facts">
+        <div><dt>${esc(t('f.what'))}</dt><dd>${esc(L(o.what))}</dd></div>
+        <div><dt>${esc(t('f.cost'))}</dt><dd>${esc(L(o.cost))}</dd></div>
+        <div><dt>${esc(t('f.who'))}</dt><dd>${esc(o.who ? L(o.who) : L(DATA.name) + ', ' + L(DATA.email))}</dd></div>
+      </dl>
+      <ol>${(L(o.steps) || t('steps')).map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+      <div class="acts">
+        ${o.url ? `<a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">${esc(L(o.cta) || t('pay'))}${OUT}</a>` : `<span class="btn off">${esc(t('pay.soon'))}</span>`}
+        ${o.noCopy ? '' : `<button type="button" class="ghost" data-copy="email"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><span>${esc(t('copy.email'))}</span></button>`}
+      </div>
+    </div>
+  </div>`).join('');
+}
+$('onlineList').addEventListener('click', e => {
+  const b = e.target.closest('.row');
+  if (!b) return;
+  const i = +b.dataset.i;
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  openIdx = open ? i : -1;
+  document.querySelectorAll('#onlineList .row').forEach(r => {
+    const on = r === b && open;
+    r.setAttribute('aria-expanded', on);
+    $(r.getAttribute('aria-controls')).hidden = !on;
+  });
+});
+
+// ---------- address ----------
+$('showAddr').addEventListener('click', () => { $('addrHidden').hidden = true; $('addrShown').hidden = false; $('hideAddr').focus(); });
+$('hideAddr').addEventListener('click', () => { $('addrShown').hidden = true; $('addrHidden').hidden = false; $('showAddr').focus(); });
+
+// ---------- copy ----------
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  const val = L(DATA[b.dataset.copy]);
+  const label = b.querySelector('span') || b;
+  const was = label.textContent;
+  try { await navigator.clipboard.writeText(val); label.textContent = t('copied'); }
+  catch (err) { label.textContent = val; }
+  setTimeout(() => { label.textContent = was; }, 2200);
+});
+
+// ---------- rails ----------
+function step(rail) {
+  const c = rail.children[0];
+  return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 0) : 300;
+}
+function go(rail, dir) { rail.scrollBy({ left: dir * step(rail), behavior: reduce ? 'auto' : 'smooth' }); }
+function buildDots(rail) {
+  const dots = document.querySelector(`.dots[data-for="${rail.id}"]`);
+  const n = rail.children.length;
+  const cur = Math.min(n - 1, Math.round(rail.scrollLeft / step(rail)) || 0);
+  dots.innerHTML = Array.from({ length: n }, (_, i) => `<button type="button" aria-label="${esc(t('card.of')(i + 1, n))}"${i === cur ? ' aria-current="true"' : ''}></button>`).join('');
+}
+document.querySelectorAll('.arrow[data-rail]').forEach(b => b.addEventListener('click', () => go($(b.dataset.rail), +b.dataset.dir)));
+document.querySelectorAll('.rail').forEach(rail => {
+  rail.addEventListener('keydown', e => {
+    if (e.target !== rail) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(rail, 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(rail, -1); }
+  });
+  const dots = document.querySelector(`.dots[data-for="${rail.id}"]`);
+  dots.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    rail.scrollTo({ left: [...dots.children].indexOf(b) * step(rail), behavior: reduce ? 'auto' : 'smooth' });
+  });
+  let tm;
+  rail.addEventListener('scroll', () => {
+    clearTimeout(tm);
+    tm = setTimeout(() => {
+      const n = rail.children.length, max = rail.scrollWidth - rail.clientWidth;
+      const i = rail.scrollLeft >= max - 4 ? n - 1 : Math.round(rail.scrollLeft / step(rail));
+      [...dots.children].forEach((d, k) => { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    }, 80);
+  }, { passive: true });
+});
+
+// ---------- dreams ----------
+const CAR_I = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15V11l2-4h9l3 4h3a1 1 0 0 1 1 1v3"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><path d="M9 16h6"/></svg>';
+const WAVE_I = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M4 11c0-4 4-7 8-6-2 1-3 3-2 5 1 1 3 1 4 0"/><path d="M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg>';
+const CAR = '<svg class="car" viewBox="0 0 34 20" aria-hidden="true"><rect x="9" y="1" width="15" height="3" rx="1.5" fill="#FF8CBF"/><path d="M3 15V10l3-5h15l5 5h4a1 1 0 0 1 1 1v4Z" fill="#fff" stroke="#3A2350" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6h5v4H6zM15 6h5l3 4h-8z" fill="#BFE6F5"/><path d="M3 12h28" stroke="#F17AA8" stroke-width="1.6"/><circle cx="9" cy="16" r="3" fill="#3A2350"/><circle cx="25" cy="16" r="3" fill="#3A2350"/></svg>';
+const SURFER = '<svg class="car surfer" viewBox="0 0 34 30" aria-hidden="true"><path d="M2 25c8-3 22-3 30 0-8 3-22 3-30 0z" fill="#FFD45C" stroke="#3A2350" stroke-width="1.4"/><path d="M4 25h26" stroke="#F17AA8" stroke-width="1.3"/><circle cx="18" cy="5" r="3.2" fill="#3A2350"/><path d="M17 9l-2 7M15 16l-5 8M15 16l6 8M16 11l-7-2M16 11l8-4" stroke="#3A2350" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M20 4c4-1 6 1 8 0" stroke="#8a4a2c" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
+
+// random order on every page load (kept when switching language)
+const DREAM_ORDER = DATA.dreams.map((_, i) => i);
+for (let i = DREAM_ORDER.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [DREAM_ORDER[i], DREAM_ORDER[j]] = [DREAM_ORDER[j], DREAM_ORDER[i]]; }
+const DT = [-1.6, 2.2, -2.4, 1.8, -1.2, 2.6, -2, 1.4, -2.8, 1.2];
+const ARROW = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const STAR = '<img class="sticker" src="img/chrome-star.png" alt="" style="position:absolute;right:-18px;top:-24px;width:64px;rotate:12deg">';
+function tile(d, i) {
+  const r = `rotate:${DT[i % DT.length]}deg`;
+  const T = esc(L(d.title)), N = d.note ? esc(L(d.note)) : '';
+  switch (d.type) {
+    case 'cover': return `<article class="dt-cover${d.fit ? ' fit' : ''}${d.big ? ' big' : ''}${d.wrap ? ' bwrap' : ''}${d.sq ? ' sq' : ''}" style="${r}"><img src="${esc(d.img)}" alt=""><div class="ov">${d.tag ? `<span class="tag love">${esc(L(d.tag))}</span>` : ''}<h3>${T}</h3>${N ? `<p>${N}</p>` : ''}</div>${d.star ? STAR : ''}</article>`;
+    case 'note': return `<article class="dt-note n-${esc(d.color || 'pink')}${d.one ? ' one' : ''}" style="${r}"><span class="tape" style="left:34%;top:-15px;rotate:-5deg"></span><p class="hand" style="margin:0">${T}${d.small ? `<small>${esc(L(d.small))}</small>` : ''}</p></article>`;
+    case 'ticket': return `<div class="dt-tw" style="${r}"><article class="dt-ticket v2"><div class="tk-top"><span>${esc(d.kind || 'TICKET')}</span>${d.mover === 'surf' ? WAVE_I : CAR_I}</div><div class="tk-pic"><img src="${esc(d.img)}" alt=""${d.pos ? ` style="object-position:${esc(d.pos)}"` : ''}>${d.stamp ? `<span class="stamp">${esc(L(d.stamp))}</span>` : ''}</div><div class="perf"></div><div class="tk"><div class="route">${T}</div><svg class="map" viewBox="0 0 240 44" preserveAspectRatio="none" aria-hidden="true"><path d="M8 30C40 6 70 40 104 24S160 4 196 20 226 30 232 18" fill="none" stroke="#C9B6E8" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="8" cy="30" r="4" fill="#6E4EE8"/><path d="M232 6c-5 0-8 4-8 8 0 6 8 12 8 12s8-6 8-12c0-4-3-8-8-8z" fill="#C2407A"/><circle cx="232" cy="14" r="2.6" fill="#fff"/></svg>${d.mover === 'surf' ? SURFER : CAR}</div></article></div>`;
+    case 'polaroid': return `<article class="dt-pol" style="${r}"><span class="tape" style="left:30%;top:-14px;rotate:4deg;width:100px"></span><img src="${esc(d.img)}" alt=""><h3>${T}</h3>${d.sticker ? `<img class="sticker" src="${esc(d.sticker)}" alt="" style="position:absolute;right:-34px;bottom:-30px;width:110px;aspect-ratio:1;rotate:-8deg">` : ''}</article>`;
+    case 'circle': return `<article class="dt-circle glass" style="${r}"><img src="${esc(d.img)}" alt=""><h3>${T}</h3>${N ? `<p>${N}</p>` : ''}${d.star ? STAR : ''}</article>`;
+    case 'object': return `<article class="dt-obj" style="${r}"><img class="sticker" src="${esc(d.img)}" alt=""><h3>${T}</h3></article>`;
+    case 'objlight': return `<article class="dt-objl glass" style="${r}"><img class="sticker" src="${esc(d.img)}" alt=""><h3>${T}</h3></article>`;
+    case 'arch': return `<article class="dt-arch" style="${r}"><img src="${esc(d.img)}" alt=""><div class="script">${T}</div></article>`;
+    case 'chip': return `<div class="dt-chip" style="${r}">${T}</div>`;
+    case 'home': return `<article class="dt-home" style="${r}"><svg class="i hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg><h3>${T}</h3><div class="big">${esc(L(d.big))}</div></article>`;
+    default: return '';
+  }
+}
+const tpl = document.createElement('template');
+let dreamEls = [];
+function buildDreams() {
+  dreamEls = DREAM_ORDER.map((k, i) => { tpl.innerHTML = tile(DATA.dreams[k], i).trim(); return tpl.content.firstElementChild; });
+  $('board').dataset.n = '';
+  layoutBoard();
+}
+function layoutBoard() {
+  const board = $('board');
+  if (!board.offsetParent) return;
+  const w = board.clientWidth;
+  const n = w >= 1100 ? 4 : w >= 760 ? 3 : 2;
+  if (+board.dataset.n === n && board.children.length) return;
+  board.dataset.n = n;
+  board.innerHTML = '';
+  const cols = Array.from({ length: n }, () => board.appendChild(Object.assign(document.createElement('div'), { className: 'bcol' })));
+  dreamEls.forEach(el => cols.reduce((a, b) => (b.offsetHeight < a.offsetHeight ? b : a)).appendChild(el));
+}
+let rz;
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layoutBoard, 120); });
+
+// ---------- online dates ----------
+const SURPRISE = () => `<div class="surprise-wrap in-grid"><a class="surprise" href="#advent"><span class="sp-gift" aria-hidden="true"></span><span>${esc(t('sur.btn'))}</span></a></div>`;
+const DZONES = [0, 1, 2, 3];
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+function renderDates() {
+  $('dates').innerHTML = DATA.dates.map((d, i) => (i === 4 ? SURPRISE() : '') + `<article class="dcard c-${esc(d.color)}" style="rotate:${[-1.2, 1.4, -0.8, 1.1, -1.5, 0.9][i % 6]}deg">
+    <span class="num">${String(i + 1).padStart(2, '0')}</span>
+    <h3>${esc(L(d.title))}</h3>
+    <p class="dnote">${esc(L(d.note))}</p>
+    ${shuffle(DZONES).slice(0, d.imgs.length).map((z, k) => `<img class="sticker dp dz-${z}" src="${esc(d.imgs[k])}" alt="" data-px="${(0.04 + Math.random() * 0.06).toFixed(3)}" style="rotate:${Math.round(Math.random() * 30 - 15)}deg;margin-bottom:${Math.round(Math.random() * 26)}px">`).join('')}
+  </article>`).join('');
+}
+
+// ---------- language ----------
+function renderGoals() {
+  $('goalsLead').textContent = L(DATA.goals.lead);
+  $('goalsList').innerHTML = DATA.goals.items.map((g, i) => `<li class="glass" style="rotate:${[-1.2, 1, -0.6, 1.4][i % 4]}deg;--bg:url('${esc(g.img)}')">${esc(L(g))}</li>`).join('');
+}
+function renderAll() {
+  applyStatic();
+  renderJoys();
+  renderShop();
+  renderOnline();
+  renderDates();
+  document.querySelectorAll('.rail').forEach(buildDots);
+  buildDreams();
+  renderGoals();
+  renderAdvent();
+}
+document.querySelectorAll('.lb').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.lang === lang) return;
+  lang = b.dataset.lang;
+  try { localStorage.setItem('wl-lang', lang); } catch (e) {}
+  renderAll();
+}));
+
+
+// ---------- parallax for background stickers ----------
+const PXMAP = [['.orb', 0.45], ['.hero .s-blob', 0.16], ['.hero .s-vinyl', 0.16], ['.hero .s-lotus', 0.1], ['.hero .s-star1', 0.32], ['.hero .s-star2', 0.4],
+  ['.hero .s-star3', 0.28], ['.hero .spark', 0.36], ['.hero .deco', 0.26], ['.ttl-deco', 0.1], ['.online .peek', 0.06], ['footer .deco', 0.22]];
+PXMAP.forEach(([sel, d]) => document.querySelectorAll(sel).forEach(el => { el.dataset.px = d; }));
+const PX = [...document.querySelectorAll('[data-px]')];
+let pxTick = false, mx = 0, my = 0;
+function parallax() {
+  pxTick = false;
+  if (reduce) return;
+  const vh = innerHeight;
+  for (const el of document.querySelectorAll('[data-px]')) {
+    if (!el.offsetParent) continue;
+    const prev = el._py || 0;
+    const r = el.getBoundingClientRect();
+    const c = r.top - prev + r.height / 2;
+    const y = Math.max(-140, Math.min(140, (c - vh / 2) * -el.dataset.px));
+    el._py = y;
+    const k = el.hasAttribute('data-mouse') ? el.dataset.px * 70 : 0;
+    el.style.translate = `${(mx * k).toFixed(1)}px ${(y + my * k).toFixed(1)}px`;
+  }
+}
+if (!reduce) {
+  addEventListener('scroll', () => { if (!pxTick) { pxTick = true; requestAnimationFrame(parallax); } }, { passive: true });
+  addEventListener('resize', () => requestAnimationFrame(parallax));
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; if (!pxTick) { pxTick = true; requestAnimationFrame(parallax); } }, { passive: true });
+}
+
+// ---------- tabs ----------
+let lastView = 'wishlist';
+// ---------- notifications (ntfy.sh push to the owner's phone) ----------
+const NTFY_TOPIC = 'tom-wishlist-8aa9f59831';
+const isOwner = (() => { try { if (/[?&]owner\b/.test(location.search)) localStorage.setItem('wl-owner', '1'); if (/[?&]notme-off\b/.test(location.search)) localStorage.removeItem('wl-owner'); return localStorage.getItem('wl-owner') === '1'; } catch (e) { return false; } })();
+const VIEW_NAMES = { wishlist: 'Мой виш-лист', dreams: 'Мои мечты', date: 'Наше свидание', advent: 'адвент-календарь' };
+function notify(msg, tags) {
+  if (isOwner || !NTFY_TOPIC) return;
+  try { fetch('https://ntfy.sh/' + NTFY_TOPIC, { method: 'POST', body: msg, headers: { Title: 'Wishlist', Tags: tags || 'gift' }, keepalive: true }).catch(() => {}); } catch (e) {}
+}
+document.addEventListener('click', e => { const b = e.target.closest('.surprise'); if (b) notify('Том нажал «кнопку сюрприз» на вкладке «' + (VIEW_NAMES[lastView] || lastView) + '»', 'tada'); });
+notify('Том открыл виш-лист', 'eyes');
+// ---------- advent ----------
+const ADV_COLORS = ['pink', 'lilac', 'mint', 'butter', 'sky', 'peach'];
+const ADV_SIZES = ['m', 's', 'l', 's', 'm', 'l', 'm', 's', 'l', 'm', 's', 'm', 'l', 's', 'm', 'l', 'm'];
+const advYear = (() => { const n = new Date(); return n.getMonth() === 11 || n.getMonth() >= 10 ? n.getFullYear() : n.getFullYear(); })();
+const dayDate = d => new Date(advYear, 11, d);
+function renderAdvent() {
+  const now = new Date();
+  $('gifts').innerHTML = Array.from({ length: 17 }, (_, k) => {
+    const d = 15 + k, open = now >= dayDate(d);
+    return `<button type="button" class="gift g-${ADV_SIZES[k]} c-${ADV_COLORS[k % 6]}${open ? ' ready' : ''}" data-day="${d}" style="rotate:${[-4, 3, -2, 5, -3, 2][k % 6]}deg" aria-label="${esc(t('adv.day')(d))}"><span class="lid"><span class="bow"></span></span><span class="box"><span class="num">${d}</span></span></button>`;
+  }).join('');
+  tick();
+}
+function tick() {
+  const now = new Date();
+  const start = dayDate(15);
+  let target = start, label = t('adv.until');
+  if (now >= start) {
+    const next = Array.from({ length: 17 }, (_, k) => dayDate(15 + k)).find(x => x > now);
+    target = next; label = next ? t('adv.next') : t('adv.done');
+  }
+  $('advLabel').textContent = label;
+  $('advFirst').hidden = now >= start;
+  let ms = target ? Math.max(0, target - now) : 0;
+  const D = Math.floor(ms / 864e5); ms -= D * 864e5;
+  const H = Math.floor(ms / 36e5); ms -= H * 36e5;
+  const M = Math.floor(ms / 6e4); ms -= M * 6e4;
+  const S = Math.floor(ms / 1e3);
+  $('tD').textContent = D; $('tH').textContent = String(H).padStart(2, '0'); $('tM').textContent = String(M).padStart(2, '0'); $('tS').textContent = String(S).padStart(2, '0');
+}
+setInterval(() => { if (!$('view-advent').hidden) tick(); }, 1000);
+let shakeT;
+$('gifts').addEventListener('click', e => {
+  const g = e.target.closest('.gift'); if (!g) return;
+  notify('Том нажал на окошко ' + g.dataset.day + ' декабря в адвент-календаре', 'gift');
+  if (new Date() >= dayDate(+g.dataset.day)) { g.classList.toggle('opened'); return; }
+  const tm = $('advTimer');
+  tm.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  tm.classList.remove('shake'); void tm.offsetWidth; tm.classList.add('shake', 'warn');
+  clearTimeout(shakeT); shakeT = setTimeout(() => tm.classList.remove('warn'), 3200);
+});
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const v = h === 'dreams' || h === 'date' || h === 'advent' ? h : 'wishlist';
+  if (v !== 'advent') lastView = v;
+  else notify('Том перешёл на страницу Christmas адвент-календаря', 'christmas_tree');
+  $('view-advent').hidden = v !== 'advent';
+  document.querySelector('footer').hidden = v === 'advent';
+  $('advBack').setAttribute('href', '#' + lastView);
+  $('view-wishlist').hidden = v !== 'wishlist';
+  $('view-dreams').hidden = v !== 'dreams';
+  $('view-date').hidden = v !== 'date';
+  document.querySelectorAll('.tab').forEach(tb => { if (tb.dataset.view === v) tb.setAttribute('aria-current', 'page'); else tb.removeAttribute('aria-current'); });
+  const target = v === 'wishlist' && h && h !== 'wishlist' ? $(h) : null;
+  if (target) target.scrollIntoView();
+  else if (h === 'dreams' || h === 'wishlist' || h === 'date' || h === 'advent') window.scrollTo({ top: 0 });
+  if (v === 'dreams') layoutBoard();
+  requestAnimationFrame(parallax);
+}
+addEventListener('hashchange', route);
+renderAll();
+route();
+}
+</script>
+</body>
+</html>
