@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -746,7 +746,7 @@ const UI = {
 
 let lang = (() => {
   try { const s = localStorage.getItem('wl-lang'); if (s === 'ru' || s === 'en') return s; } catch (e) {}
-  return (navigator.language || 'ru').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+  return 'en';
 })();
 const L = v => (v && typeof v === 'object' && !Array.isArray(v)) ? (v[lang] ?? v.ru) : v;
 const t = k => UI[lang][k] ?? UI.ru[k];
