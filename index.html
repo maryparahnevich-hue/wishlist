@@ -1012,11 +1012,14 @@ if (!reduce) {
 let lastView = 'wishlist';
 // ---------- notifications (ntfy.sh push to the owner's phone) ----------
 const NTFY_TOPIC = 'tom-wishlist-8aa9f59831';
+const NTFY_EMAIL = 'mashaparahnevich@gmail.com';
 const isOwner = (() => { try { if (/[?&]owner\b/.test(location.search)) localStorage.setItem('wl-owner', '1'); if (/[?&]notme-off\b/.test(location.search)) localStorage.removeItem('wl-owner'); return localStorage.getItem('wl-owner') === '1'; } catch (e) { return false; } })();
 const VIEW_NAMES = { wishlist: 'Мой виш-лист', dreams: 'Мои мечты', date: 'Наше свидание', advent: 'адвент-календарь' };
-function notify(msg, tags) {
+function notify(msg, tags, email) {
   if (isOwner || !NTFY_TOPIC) return;
-  try { fetch('https://ntfy.sh/' + NTFY_TOPIC, { method: 'POST', body: msg, headers: { Title: 'Wishlist', Tags: tags || 'gift' }, keepalive: true }).catch(() => {}); } catch (e) {}
+  const q = new URLSearchParams({ title: 'Wishlist', tags: tags || 'gift' });
+  if (email) q.set('email', NTFY_EMAIL);
+  try { fetch('https://ntfy.sh/' + NTFY_TOPIC + '?' + q, { method: 'POST', body: msg, keepalive: true }).catch(() => {}); } catch (e) {}
 }
 document.addEventListener('click', e => { const b = e.target.closest('.surprise'); if (b) notify('Том нажал «кнопку сюрприз» на вкладке «' + (VIEW_NAMES[lastView] || lastView) + '»', 'tada'); });
 notify('Том открыл виш-лист', 'eyes');
@@ -1065,7 +1068,7 @@ function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   const v = h === 'dreams' || h === 'date' || h === 'advent' ? h : 'wishlist';
   if (v !== 'advent') lastView = v;
-  else notify('Том перешёл на страницу Christmas адвент-календаря', 'christmas_tree');
+  else notify('Том перешёл на страницу Christmas адвент-календаря', 'christmas_tree', true);
   $('view-advent').hidden = v !== 'advent';
   document.querySelector('footer').hidden = v === 'advent';
   $('advBack').setAttribute('href', '#' + lastView);
