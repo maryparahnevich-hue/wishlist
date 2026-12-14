@@ -430,6 +430,39 @@ footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-s
 .adv-head .xmas{display:block;font:700 clamp(72px,14vw,200px)/.9 'Mountains of Christmas',cursive;letter-spacing:.01em;background:linear-gradient(180deg,#ff7eb8 0%,#e0457a 55%,#b8285e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.85);filter:drop-shadow(0 4px 0 #f6c453) drop-shadow(0 14px 18px rgba(150,40,90,.35));rotate:-4deg;margin:0 0 .02em}
 .adv-title{font-size:clamp(26px,5vw,72px) !important}
 @media(max-width:600px){.adv-head .xmas{font-size:clamp(64px,19vw,90px)}}
+
+/* live (available) gift */
+.gift.live{filter:saturate(1.35) brightness(1.06) drop-shadow(0 0 18px rgba(255,205,90,.75));animation:giftWiggle 2.2s ease-in-out infinite}
+.gift.live:hover{animation-play-state:paused;transform:translateY(-6px) scale(1.04)}
+@keyframes giftWiggle{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(-6deg) scale(1.04)}70%{transform:rotate(6deg) scale(1.04)}74%{transform:rotate(-5deg)}78%{transform:rotate(4deg)}82%{transform:rotate(-2deg)}86%{transform:rotate(0)}}
+.gift.live::after{content:"";position:absolute;inset:-18% -16% -8%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,110,.55),rgba(255,214,110,0));animation:glowPulse 1.6s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.6;transform:scale(.95)}50%{opacity:1;transform:scale(1.06)}}
+.gift .spark{position:absolute;z-index:3;width:18px;height:18px;background:linear-gradient(135deg,#FFF6C8,#F6C453 55%,#E09A1C);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.8 6.5 5 11 12 12-7 1-11.2 5.5-12 12-.8-6.5-5-11-12-12 7-1 11.2-5.5 12-12z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.8 6.5 5 11 12 12-7 1-11.2 5.5-12 12-.8-6.5-5-11-12-12 7-1 11.2-5.5 12-12z'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 4px rgba(255,200,80,.9));animation:twk 1.4s ease-in-out infinite}
+.gift .s1{left:-14%;top:4%;width:22px;height:22px}.gift .s2{right:-16%;top:18%;animation-delay:-.4s}.gift .s3{left:-8%;bottom:6%;width:14px;height:14px;animation-delay:-.8s}.gift .s4{right:-10%;bottom:-4%;width:20px;height:20px;animation-delay:-1.1s}.gift .s5{left:42%;top:-30%;width:16px;height:16px;animation-delay:-.2s}
+@keyframes twk{0%,100%{transform:scale(.6) rotate(0);opacity:.6}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+/* sticker reveal */
+.gift-ov{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(58,35,80,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:ovIn .3s ease both}
+.gift-ov.out{animation:ovOut .3s ease both}
+@keyframes ovIn{from{opacity:0}}@keyframes ovOut{to{opacity:0}}
+.gift-ov .fly{position:fixed;z-index:101;width:clamp(84px,11vw,140px);margin:-60px 0 0 -60px;pointer-events:none;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 10px 14px rgba(40,10,60,.35));animation:flyOut .9s cubic-bezier(.2,1.4,.4,1) both}
+.gift-ov .fly{outline:0}
+@keyframes flyOut{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:0}15%{opacity:1}70%{transform:translate(var(--tx),var(--ty)) scale(1.15) rotate(var(--r))}85%{transform:translate(var(--tx),var(--ty)) scale(.94) rotate(var(--r))}100%{transform:translate(var(--tx),var(--ty)) scale(1) rotate(var(--r))}}
+.sheet{position:relative;z-index:102;width:min(440px,100%);padding:30px 26px 26px;border-radius:28px;text-align:center;background:#FFFDF8;box-shadow:0 30px 60px -20px rgba(40,10,60,.55);outline:2px dashed rgba(194,64,122,.35);outline-offset:-12px;animation:sheetIn .6s .35s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes sheetIn{from{transform:translateY(40px) scale(.85) rotate(-3deg);opacity:0}}
+.sheet-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:#F4ECF8;color:#3A2350;font:700 24px/1 'Manrope',sans-serif;cursor:pointer}
+.sheet-tag{display:inline-block;padding:6px 12px;border-radius:999px;background:#FFE9A8;color:#8A5A10;font:800 12px/1 'Manrope',sans-serif}
+.sheet h3{margin:12px 0 6px;font:800 clamp(22px,3vw,28px)/1.15 'Unbounded',sans-serif;color:#3A2350;letter-spacing:-.02em;text-wrap:balance}
+.sheet p{margin:0 auto;max-width:32ch;font:500 16px/1.5 'Manrope',sans-serif;color:#5A3A72}
+.sheet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 20px}
+.sheet-grid span{aspect-ratio:1;display:grid;place-items:center;border-radius:18px;background:#fff;border:2px dashed #E9DDF2;padding:8px}
+.sheet-grid img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(90,50,130,.25))}
+.tg-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:999px;background:linear-gradient(180deg,#3BB2F6,#229ED9);color:#fff;font:800 16px/1 'Unbounded',sans-serif;text-decoration:none;box-shadow:0 14px 26px -12px rgba(34,158,217,.9);overflow:hidden}
+.tg-btn svg{width:22px;height:22px}
+.tg-btn::after{content:"";position:absolute;right:0;top:0;width:22px;height:22px;background:linear-gradient(225deg,#FFFDF8 50%,#cfe9f8 50%);border-bottom-left-radius:8px;box-shadow:-2px 2px 4px rgba(0,0,0,.15);transition:width .2s,height .2s}
+.tg-btn:hover::after{width:30px;height:30px}
+.tg-btn:hover{color:#fff;transform:translateY(-1px)}
+.tg-btn:focus-visible{outline:3px solid #6E4EE8;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.gift.live,.gift.live::after,.gift .spark{animation:none}.gift-ov .fly{animation:none;transform:translate(var(--tx),var(--ty)) rotate(var(--r))}.sheet{animation:none}}
 </style>
 </head>
 <body>
@@ -722,7 +755,7 @@ const UI = {
     'steps': ['Нажми «Перейти к оплате»', 'Выбери подарочный сертификат или тариф', 'В поле получателя вставь мой email', 'Пришли мне скрин — и я счастлива'],
     'd.my': 'МОИ', 'd.dreams': 'мечты', 'd.band': 'БОЛЬШИЕ И СМЕЛЫЕ', 'd.hand1': 'мечтать не вредно —', 'd.hand2': 'вредно', 'd.hand3': 'НЕ МЕЧТАТЬ!',
     'd.lead': 'коллекционирую мечты, чтобы однажды поставить галочку на каждой', 'd.board': 'Доска мечт', 't.when': 'Когда', 't.seat': 'Место',
-    'foot.thanks': 'спасибо, что ты рядом<br>и понимаешь мой язык любви', 'sur.btn': 'Это кнопка сюрприз', 'adv.back': 'назад', 'adv.script': 'адвент', 'adv.title': 'АДВЕНТ-КАЛЕНДАРЬ', 'adv.first': 'Первое окошко будет доступно 15 декабря', 'adv.d': 'дней', 'adv.h': 'часов', 'adv.m': 'минут', 'adv.s': 'секунд', 'adv.wait': 'Ещё не время, жди', 'adv.until': 'до открытия календаря', 'adv.next': 'до следующего окошка', 'adv.done': 'все окошки уже открыты', 'adv.day': d => `${d} декабря`, 'foot.wl': 'виш-лист 2026', 'card.of': (i, n) => `Карточка ${i} из ${n}`
+    'foot.thanks': 'спасибо, что ты рядом<br>и понимаешь мой язык любви', 'sur.btn': 'Это кнопка сюрприз', 'adv.back': 'назад', 'adv.script': 'адвент', 'adv.title': 'АДВЕНТ-КАЛЕНДАРЬ', 'adv.first': 'Первое окошко будет доступно 15 декабря', 'gift.day': 'День 1 · 15 декабря', 'gift.title': 'Стикер-пак из нас двоих', 'gift.text': 'Нажми на кнопку — и они прыгнут прямо в твой Telegram.', 'gift.btn': 'Добавить в Telegram', 'gift.close': 'Закрыть', 'adv.d': 'дней', 'adv.h': 'часов', 'adv.m': 'минут', 'adv.s': 'секунд', 'adv.wait': 'Ещё не время, жди', 'adv.until': 'до открытия календаря', 'adv.next': 'до следующего окошка', 'adv.done': 'все окошки уже открыты', 'adv.day': d => `${d} декабря`, 'foot.wl': 'виш-лист 2026', 'card.of': (i, n) => `Карточка ${i} из ${n}`
   },
   en: {
     'doc.title': 'My wishlist', 'aria.sections': 'Sections', 'aria.lang': 'Language', 'tab.wish': 'My wishlist', 'tab.dreams': 'My dreams', 'tab.date': 'Our date', 'tab.wish.s': 'Wishlist', 'tab.dreams.s': 'Dreams', 'tab.date.s': 'Our date',
@@ -739,7 +772,7 @@ const UI = {
     'steps': ['Tap “Go to payment”', 'Choose a gift card or a plan', 'Paste my email as the recipient', 'Send me a screenshot — and I’ll be over the moon'],
     'd.my': 'MY', 'd.dreams': 'dreams', 'd.band': 'BIG & BOLD', 'd.hand1': 'dream big —', 'd.hand2': 'life’s too short', 'd.hand3': 'TO DREAM SMALL!',
     'd.lead': 'collecting dreams so I can tick off every single one', 'd.board': 'Dream board', 't.when': 'When', 't.seat': 'Seat',
-    'foot.thanks': 'thank you for being here<br>and for speaking my love language', 'sur.btn': 'This is the surprise button', 'adv.back': 'back', 'adv.script': 'advent', 'adv.title': 'ADVENT CALENDAR', 'adv.first': 'The first window opens on December 15', 'adv.d': 'days', 'adv.h': 'hours', 'adv.m': 'minutes', 'adv.s': 'seconds', 'adv.wait': 'Not yet — wait for it', 'adv.until': 'until the calendar opens', 'adv.next': 'until the next window', 'adv.done': 'all windows are open', 'adv.day': d => `December ${d}`, 'foot.wl': 'wishlist 2026', 'card.of': (i, n) => `Card ${i} of ${n}`
+    'foot.thanks': 'thank you for being here<br>and for speaking my love language', 'sur.btn': 'This is the surprise button', 'adv.back': 'back', 'adv.script': 'advent', 'adv.title': 'ADVENT CALENDAR', 'adv.first': 'The first window opens on December 15', 'gift.day': 'Day 1 · December 15', 'gift.title': 'A sticker pack made of us', 'gift.text': 'Tap the button and they’ll jump right into your Telegram.', 'gift.btn': 'Add to Telegram', 'gift.close': 'Close', 'adv.d': 'days', 'adv.h': 'hours', 'adv.m': 'minutes', 'adv.s': 'seconds', 'adv.wait': 'Not yet — wait for it', 'adv.until': 'until the calendar opens', 'adv.next': 'until the next window', 'adv.done': 'all windows are open', 'adv.day': d => `December ${d}`, 'foot.wl': 'wishlist 2026', 'card.of': (i, n) => `Card ${i} of ${n}`
   }
 };
 // ================================================
@@ -1025,19 +1058,28 @@ document.addEventListener('click', e => { const b = e.target.closest('.surprise'
 notify('Том открыл виш-лист', 'eyes');
 // ---------- advent ----------
 const ADV_COLORS = ['pink', 'lilac', 'mint', 'butter', 'sky', 'peach'];
+// gifts behind each window (add more days here)
+const ADV_GIFTS = {
+  15: { kind: 'stickers', url: 'https://t.me/addstickers/ToMasha7',
+        imgs: ['img/penguin-us.png', 'img/st-heart.png', 'img/x-ginger.png', 'img/d-duck.png', 'img/x-ballp.png', 'img/x-star.png'] }
+};
 const ADV_SIZES = ['m', 's', 'l', 's', 'm', 'l', 'm', 's', 'l', 'm', 's', 'm', 'l', 's', 'm', 'l', 'm'];
 const advYear = (() => { const n = new Date(); return n.getMonth() === 11 || n.getMonth() >= 10 ? n.getFullYear() : n.getFullYear(); })();
 const dayDate = d => new Date(advYear, 11, d);
 function renderAdvent() {
   const now = new Date();
   $('gifts').innerHTML = Array.from({ length: 17 }, (_, k) => {
-    const d = 15 + k, open = now >= dayDate(d);
-    return `<button type="button" class="gift g-${ADV_SIZES[k]} c-${ADV_COLORS[k % 6]}${open ? ' ready' : ''}" data-day="${d}" style="rotate:${[-4, 3, -2, 5, -3, 2][k % 6]}deg" aria-label="${esc(t('adv.day')(d))}"><span class="lid"><span class="bow"></span></span><span class="box"><span class="num">${d}</span></span></button>`;
+    const d = 15 + k, open = now >= dayDate(d), live = open && ADV_GIFTS[d];
+    return `<button type="button" class="gift g-${ADV_SIZES[k]} c-${ADV_COLORS[k % 6]}${open ? ' ready' : ''}${live ? ' live' : ''}" data-day="${d}" style="rotate:${[-4, 3, -2, 5, -3, 2][k % 6]}deg" aria-label="${esc(t('adv.day')(d))}"><span class="lid"><span class="bow"></span></span><span class="box"><span class="num">${d}</span></span>${live ? '<span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span>' : ''}</button>`;
   }).join('');
+  advReady = Object.keys(ADV_GIFTS).filter(d => now >= dayDate(+d)).length + '|' + Array.from({ length: 17 }, (_, k) => now >= dayDate(15 + k) ? 1 : 0).join('');
   tick();
 }
+let advReady = '';
 function tick() {
   const now = new Date();
+  const rs = Object.keys(ADV_GIFTS).filter(d => now >= dayDate(+d)).length + '|' + Array.from({ length: 17 }, (_, k) => now >= dayDate(15 + k) ? 1 : 0).join('');
+  if (advReady && rs !== advReady) { renderAdvent(); return; }
   const start = dayDate(15);
   let target = start, label = t('adv.until');
   if (now >= start) {
@@ -1058,12 +1100,40 @@ let shakeT;
 $('gifts').addEventListener('click', e => {
   const g = e.target.closest('.gift'); if (!g) return;
   notify('Том нажал на окошко ' + g.dataset.day + ' декабря в адвент-календаре', 'gift');
-  if (new Date() >= dayDate(+g.dataset.day)) { g.classList.toggle('opened'); return; }
+  if (new Date() >= dayDate(+g.dataset.day)) { const gift = ADV_GIFTS[g.dataset.day]; if (gift) { g.classList.add('opened'); openGift(+g.dataset.day, gift, g); } else g.classList.toggle('opened'); return; }
   const tm = $('advTimer');
   tm.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   tm.classList.remove('shake'); void tm.offsetWidth; tm.classList.add('shake', 'warn');
   clearTimeout(shakeT); shakeT = setTimeout(() => tm.classList.remove('warn'), 3200);
 });
+function openGift(day, gift, from) {
+  const r = from.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const ov = document.createElement('div');
+  ov.className = 'gift-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', t('gift.title'));
+  const W = innerWidth, H = innerHeight;
+  const spots = [[.12, .2], [.85, .16], [.08, .68], [.9, .62], [.22, .9], [.78, .9], [.5, .08]];
+  const flyers = gift.imgs.map((src, i) => {
+    const [x, y] = spots[i % spots.length];
+    const tx = x * W - cx, ty = y * H - cy, rot = Math.round(Math.random() * 40 - 20);
+    return `<img class="fly" src="${esc(src)}" alt="" style="left:${cx}px;top:${cy}px;--tx:${tx}px;--ty:${ty}px;--r:${rot}deg;animation-delay:${i * 90}ms">`;
+  }).join('');
+  ov.innerHTML = `${flyers}<div class="sheet" tabindex="-1">
+    <button type="button" class="sheet-x" aria-label="${esc(t('gift.close'))}">×</button>
+    <div class="sheet-tag">${esc(t('gift.day'))}</div>
+    <h3>${esc(t('gift.title'))}</h3>
+    <p>${esc(t('gift.text'))}</p>
+    <div class="sheet-grid">${gift.imgs.map((src, i) => `<span style="rotate:${[-6, 4, -3, 7, -5, 3][i % 6]}deg"><img src="${esc(src)}" alt=""></span>`).join('')}</div>
+    <a class="tg-btn" href="${esc(gift.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.4zM9.2 14.2l8.6-5.4c.4-.2.8-.1.5.2l-7.1 6.4-.3 3.2z" fill="currentColor"/></svg>${esc(t('gift.btn'))}</a>
+  </div>`;
+  document.body.appendChild(ov);
+  document.body.style.overflow = 'hidden';
+  const close = () => { ov.classList.add('out'); document.body.style.overflow = ''; setTimeout(() => ov.remove(), 300); document.removeEventListener('keydown', esc_); };
+  const esc_ = e => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', esc_);
+  ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.sheet-x')) close(); });
+  ov.querySelector('.tg-btn').addEventListener('click', () => notify('Том нажал «Add to Telegram» и забирает стикер-пак (окошко ' + day + ' декабря)', 'tada', true));
+  setTimeout(() => ov.querySelector('.sheet').focus(), 50);
+}
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   const v = h === 'dreams' || h === 'date' || h === 'advent' ? h : 'wishlist';
