@@ -414,7 +414,7 @@ footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-s
 #view-advent{position:relative}
 .adv .xd{position:absolute;z-index:0;pointer-events:none}
 .adv-head,.adv-timer,.gifts,.adv-back{position:relative;z-index:2}
-.garland{position:absolute;left:-2%;right:-2%;top:84px;width:104%;height:70px;z-index:1;filter:drop-shadow(0 6px 8px rgba(90,50,130,.25))}
+.garland{position:absolute;left:-2%;right:-2%;top:18px;width:104%;height:70px;z-index:1;filter:drop-shadow(0 6px 8px rgba(90,50,130,.25))}
 .garland circle{animation:twinkle 2.4s ease-in-out infinite}.garland circle:nth-of-type(2n){animation-delay:-1.2s}.garland circle:nth-of-type(3n){animation-delay:-.6s}
 @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.45}}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(4px 4px at 20px 30px,#fff,#0000),radial-gradient(3px 3px at 120px 80px,#fff,#0000),radial-gradient(5px 5px at 200px 160px,#fff,#0000),radial-gradient(3px 3px at 60px 210px,#fff,#0000),radial-gradient(4px 4px at 260px 260px,#fff,#0000),radial-gradient(2px 2px at 160px 300px,#fff,#0000);background-size:300px 320px;opacity:.9;animation:snow 14s linear infinite}
@@ -424,7 +424,7 @@ footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-s
 .adv-title{white-space:normal;text-wrap:balance;font-size:clamp(34px,7vw,104px) !important}
 .adv-first{font:800 clamp(16px,2vw,22px)/1.25 'Unbounded',sans-serif;color:#C2407A;margin-bottom:10px}
 .adv-timer{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,240,246,.6)) !important;border:2px dashed rgba(241,122,168,.5)}
-@media(max-width:600px){.adv .xd{display:block !important;max-width:54px;z-index:1}.garland{top:66px}.adv-head{margin-top:34px}.adv-head .script{margin-bottom:-.12em}}
+@media(max-width:600px){.adv .xd{display:block !important;max-width:54px;z-index:1}.garland{top:8px}.adv-head{margin-top:34px}.adv-head .script{margin-bottom:-.12em}}
 @media(prefers-reduced-motion:reduce){.snow,.snow::after,.garland circle{animation:none}}
 
 .adv-head .xmas{display:block;font:700 clamp(72px,14vw,200px)/.9 'Mountains of Christmas',cursive;letter-spacing:.01em;background:linear-gradient(180deg,#ff7eb8 0%,#e0457a 55%,#b8285e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.85);filter:drop-shadow(0 4px 0 #f6c453) drop-shadow(0 14px 18px rgba(150,40,90,.35));rotate:-4deg;margin:0 0 .02em}
@@ -676,7 +676,6 @@ footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-s
   <img class="deco sticker bob xd" src="img/x-candy.png" alt="" data-px="0.45" data-mouse style="left:70%;top:9%;width:50px;rotate:11deg;animation-delay:-1.6s">
   <img class="deco sticker bob xd" src="img/x-balll.png" alt="" data-px="0.37" data-mouse style="left:8%;top:96%;width:66px;rotate:0deg;animation-delay:-2.7s">
   <img class="deco sticker bob xd" src="img/x-flake.png" alt="" data-px="0.57" data-mouse style="left:94%;top:96%;width:60px;rotate:3deg;animation-delay:-3.5s">
-  <a class="adv-back" href="#wishlist" id="advBack"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span data-i18n="adv.back">назад</span></a>
   <div class="adv-head">
     <span class="xmas" aria-hidden="true">Christmas</span>
     <h1 id="advTitle" class="adv-title" data-i18n="adv.title">АДВЕНТ-КАЛЕНДАРЬ</h1>
@@ -1185,7 +1184,6 @@ function route() {
   else notify('Том перешёл на страницу Christmas адвент-календаря', 'christmas_tree', true);
   $('view-advent').hidden = v !== 'advent';
   document.querySelector('footer').hidden = v === 'advent';
-  $('advBack').setAttribute('href', '#' + lastView);
   $('view-wishlist').hidden = v !== 'wishlist';
   $('view-dreams').hidden = v !== 'dreams';
   $('view-date').hidden = v !== 'date';
