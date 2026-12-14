@@ -444,8 +444,8 @@ footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-s
 .gift-ov{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(58,35,80,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:ovIn .3s ease both}
 .gift-ov.out{animation:ovOut .3s ease both}
 @keyframes ovIn{from{opacity:0}}@keyframes ovOut{to{opacity:0}}
-.gift-ov .fly{position:fixed;z-index:101;width:clamp(84px,11vw,140px);margin:-60px 0 0 -60px;pointer-events:none;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 10px 14px rgba(40,10,60,.35));animation:flyOut .9s cubic-bezier(.2,1.4,.4,1) both}
-.gift-ov .fly{outline:0}
+.gift-ov .fly{position:fixed;z-index:101;width:clamp(70px,9vw,120px);margin:-55px 0 0 -55px;pointer-events:none;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 10px 14px rgba(40,10,60,.35));animation:flyOut .9s cubic-bezier(.2,1.4,.4,1) both}
+.gift-ov .fly{outline:0;aspect-ratio:1;object-fit:contain}
 @keyframes flyOut{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:0}15%{opacity:1}70%{transform:translate(var(--tx),var(--ty)) scale(1.15) rotate(var(--r))}85%{transform:translate(var(--tx),var(--ty)) scale(.94) rotate(var(--r))}100%{transform:translate(var(--tx),var(--ty)) scale(1) rotate(var(--r))}}
 .sheet{position:relative;z-index:102;width:min(440px,100%);padding:30px 26px 26px;border-radius:28px;text-align:center;background:#FFFDF8;box-shadow:0 30px 60px -20px rgba(40,10,60,.55);outline:2px dashed rgba(194,64,122,.35);outline-offset:-12px;animation:sheetIn .6s .35s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes sheetIn{from{transform:translateY(40px) scale(.85) rotate(-3deg);opacity:0}}
@@ -455,7 +455,7 @@ footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-s
 .sheet p{margin:0 auto;max-width:32ch;font:500 16px/1.5 'Manrope',sans-serif;color:#5A3A72}
 .sheet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 20px}
 .sheet-grid span{aspect-ratio:1;display:grid;place-items:center;border-radius:18px;background:#fff;border:2px dashed #E9DDF2;padding:8px}
-.sheet-grid img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(90,50,130,.25))}
+.sheet-grid img,.sheet-grid video{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(90,50,130,.25))}
 .tg-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:999px;background:linear-gradient(180deg,#3BB2F6,#229ED9);color:#fff;font:800 16px/1 'Unbounded',sans-serif;text-decoration:none;box-shadow:0 14px 26px -12px rgba(34,158,217,.9);overflow:hidden}
 .tg-btn svg{width:22px;height:22px}
 .tg-btn::after{content:"";position:absolute;right:0;top:0;width:22px;height:22px;background:linear-gradient(225deg,#FFFDF8 50%,#cfe9f8 50%);border-bottom-left-radius:8px;box-shadow:-2px 2px 4px rgba(0,0,0,.15);transition:width .2s,height .2s}
@@ -463,6 +463,47 @@ footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-s
 .tg-btn:hover{color:#fff;transform:translateY(-1px)}
 .tg-btn:focus-visible{outline:3px solid #6E4EE8;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.gift.live,.gift.live::after,.gift .spark{animation:none}.gift-ov .fly{animation:none;transform:translate(var(--tx),var(--ty)) rotate(var(--r))}.sheet{animation:none}}
+
+/* live gift: extra emphasis */
+.gift.live{--w:178px !important;z-index:3;margin:0 8px}
+.gift.live .box{background:linear-gradient(160deg,#FFD0E4 0%,#FF8CBF 45%,#E0457A 100%);box-shadow:inset -14px -16px 0 rgba(120,20,60,.18),inset 10px 10px 0 rgba(255,255,255,.45),0 10px 0 #B8285E,0 30px 40px -14px rgba(150,40,90,.7);overflow:hidden}
+.gift.live .lid{background:linear-gradient(160deg,#FFE0EE,#FF9CC8 55%,#E9578C);box-shadow:inset 0 -8px 0 rgba(120,20,60,.18),inset 6px 6px 0 rgba(255,255,255,.5),0 6px 0 #C2407A,0 10px 14px -6px rgba(150,40,90,.6)}
+.gift.live .box::before,.gift.live .lid::before{background:linear-gradient(90deg,#B8862A,#FFE9A0 35%,#F6C453 55%,#C9902C);box-shadow:none}
+.gift.live .bow::before,.gift.live .bow::after{border-color:#F6C453;filter:drop-shadow(0 2px 0 #B8862A)}
+.gift.live .bow{height:calc(var(--w) * .3)}
+.gift.live .box::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:skewX(-18deg);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}85%,100%{left:130%}}
+.gift.live .box{background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.55) 0 3px,transparent 4px),radial-gradient(circle at 75% 65%,rgba(255,255,255,.5) 0 3px,transparent 4px),radial-gradient(circle at 45% 80%,rgba(255,255,255,.45) 0 2px,transparent 3px),radial-gradient(circle at 85% 25%,rgba(255,255,255,.5) 0 2px,transparent 3px),linear-gradient(160deg,#FFD0E4 0%,#FF8CBF 45%,#E0457A 100%)}
+.gift.live .num{background:linear-gradient(180deg,#FFF8DC,#FFE7A0);color:#8A3A10;box-shadow:0 0 0 3px #F6C453,0 6px 12px -4px rgba(150,90,20,.6)}
+.gift .rays{position:absolute;left:50%;top:48%;width:230%;aspect-ratio:1;translate:-50% -50%;z-index:-2;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,214,110,.55) 0 8deg,rgba(255,214,110,0) 8deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent 100%);mask:radial-gradient(closest-side,#000 25%,transparent 100%);animation:spin 14s linear infinite;pointer-events:none}
+@keyframes spin{to{rotate:360deg}}
+.gift .open-me{position:absolute;left:50%;bottom:calc(100% + var(--w) * .34);translate:-50% 0;z-index:4;white-space:nowrap;padding:8px 14px;border-radius:999px;background:linear-gradient(180deg,#FFE9A0,#F6C453);color:#5A2A08;font:800 14px/1 'Unbounded',sans-serif;box-shadow:0 8px 16px -6px rgba(150,90,20,.7),inset 0 1px 0 #fff;animation:tagBob 1.6s ease-in-out infinite}
+.gift .open-me::after{content:"";position:absolute;left:50%;top:100%;translate:-50% -2px;border:7px solid transparent;border-top-color:#F6C453}
+@keyframes tagBob{0%,100%{translate:-50% 0}50%{translate:-50% -6px}}
+.gift.live .spark{width:26px;height:26px}.gift.live .s3{width:18px;height:18px}.gift.live .s5{width:20px;height:20px}
+@media(max-width:600px){.gift.live{--w:132px !important}.gift .open-me{font-size:11px;padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){.gift .rays,.gift.live .box::after,.gift .open-me{animation:none}}
+
+/* live gift: number on a hanging gift tag */
+.gift.live .num{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;min-width:calc(var(--w) * .58);min-height:calc(var(--w) * .34);justify-content:center;white-space:nowrap;padding:14px 20px 14px 34px;border-radius:8px;top:56%;translate:-50% -50%;rotate:-8deg;transform-origin:12px 50%;color:#7A3A10;font:800 calc(var(--w) * .23)/1 'Unbounded',sans-serif;background:radial-gradient(circle at 12px 50%,#E0457A 0 4px,#C9902C 4px 5.5px,transparent 6px),linear-gradient(180deg,#FFFBEE,#FFEFC4);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);box-shadow:none;filter:drop-shadow(0 4px 6px rgba(120,60,10,.45));animation:tagSwing 2.6s ease-in-out infinite}
+.gift.live .num small{font:700 calc(var(--w) * .07)/1 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#C2407A}
+.gift.live .num::before{content:"";position:absolute;inset:3px 3px 3px 15px;border:1.5px dashed rgba(201,144,44,.8);border-radius:4px;pointer-events:none}
+@keyframes tagSwing{0%,100%{rotate:-10deg}50%{rotate:-2deg}}
+@media(max-width:600px){.gifts{margin-top:64px}}
+@media(prefers-reduced-motion:reduce){.gift.live .num{animation:none}}
+
+/* festive advent tab */
+.tab.tab-xmas{position:relative;gap:8px;color:#fff;background:linear-gradient(135deg,#F0578E,#C2285E 60%,#9A1E4E);box-shadow:inset 0 0 0 2px rgba(255,214,110,.85),inset 0 1px 1px rgba(255,255,255,.5),0 8px 18px -8px rgba(194,40,94,.8);overflow:hidden}
+.tab.tab-xmas::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 12% 30%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 38% 80%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 70% 25%,#fff 0 1.3px,transparent 2px),radial-gradient(circle at 88% 70%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 55% 55%,#FFE9A0 0 1px,transparent 1.8px);opacity:.85;animation:tabSnow 3s linear infinite;pointer-events:none}
+@keyframes tabSnow{from{background-position:0 -12px}to{background-position:0 12px}}
+.tab.tab-xmas::after{content:"";position:absolute;inset:-40% auto -40% -40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:tabShine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes tabShine{0%,60%{left:-40%}90%,100%{left:130%}}
+.tab.tab-xmas .xi{position:relative;z-index:1;width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.tab.tab-xmas span{position:relative;z-index:1}
+.tab.tab-xmas:hover{color:#fff;filter:brightness(1.06)}
+.tab.tab-xmas[aria-current=page]{background:linear-gradient(135deg,#FFD66E,#F2A93A);color:#5A2A08;box-shadow:inset 0 0 0 2px #fff,0 0 18px rgba(255,200,80,.8)}
+@media(max-width:600px){.tab.tab-xmas{flex:0 0 auto;padding:10px 12px}.tab.tab-xmas .ts{display:none}.tab.tab-xmas .xi{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){.tab.tab-xmas::before,.tab.tab-xmas::after{animation:none}}
 </style>
 </head>
 <body>
@@ -478,6 +519,7 @@ footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-s
   <a class="tab" href="#wishlist" data-view="wishlist"><span class="tl" data-i18n="tab.wish">Мой виш-лист</span><span class="ts" data-i18n="tab.wish.s">Виш-лист</span></a>
   <a class="tab" href="#dreams" data-view="dreams"><span class="tl" data-i18n="tab.dreams">Мои мечты</span><span class="ts" data-i18n="tab.dreams.s">Мечты</span></a>
   <a class="tab" href="#date" data-view="date"><span class="tl" data-i18n="tab.date">Наше свидание</span><span class="ts" data-i18n="tab.date.s">Свидание</span></a>
+  <a class="tab tab-xmas" href="#advent" data-view="advent" aria-label="Адвент-календарь" data-i18n-aria="tab.adv"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.6 3.4 3.7.5-2.7 2.6.7 3.7L12 10.4l-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z" fill="#FFE9A0"/><path d="M12 11l5 6h-2.5l3 4h-11l3-4H7z" fill="#9FE0B4"/><rect x="11" y="21" width="2" height="2" rx=".5" fill="#FFE9A0"/></svg><span class="tl" data-i18n="tab.adv">Адвент-календарь</span><span class="ts" data-i18n="tab.adv.s">Адвент</span></a>
 </nav>
 <div class="lang glass" role="group" aria-label="Язык" data-i18n-aria="aria.lang">
   <button type="button" class="lb" data-lang="ru" aria-pressed="true" lang="ru">RU</button>
@@ -535,7 +577,6 @@ footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-s
   <div class="dots" data-for="joysRail"></div>
 </section>
 
-<div class="surprise-wrap"><a class="surprise" href="#advent"><span class="sp-gift" aria-hidden="true"></span><span data-i18n="sur.btn">Это кнопка сюрприз</span></a></div>
 <section class="sec" id="shopping" aria-labelledby="shopTitle">
   <div class="head">
     <div class="ttl"><span class="script" aria-hidden="true" data-i18n="shop.script">руки не дошли</span><h2 id="shopTitle" data-i18n-html="shop.title">СПИСОК<br>ПОКУПОК</h2><img class="deco sticker keep ttl-deco" src="img/st-starfish.png" alt="" style="width:110px;rotate:14deg"></div>
@@ -580,8 +621,7 @@ footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-s
 <section aria-label="Доска мечт" data-i18n-aria="d.board">
   <div class="board" id="board"></div>
 </section>
-  <div class="surprise-wrap"><a class="surprise" href="#advent"><span class="sp-gift" aria-hidden="true"></span><span data-i18n="sur.btn">Это кнопка сюрприз</span></a></div>
-  <section class="goals dgoals" aria-labelledby="goalsLead">
+    <section class="goals dgoals" aria-labelledby="goalsLead">
     <div class="hand goals-lead" id="goalsLead"></div>
     <ul id="goalsList"></ul>
   </section>
@@ -741,7 +781,7 @@ const DATA = {
 
 const UI = {
   ru: {
-    'doc.title': 'Мой виш-лист', 'aria.sections': 'Разделы', 'aria.lang': 'Язык', 'tab.wish': 'Мой виш-лист', 'tab.dreams': 'Мои мечты', 'tab.date': 'Наше свидание', 'tab.wish.s': 'Виш-лист', 'tab.dreams.s': 'Мечты', 'tab.date.s': 'Свидание',
+    'doc.title': 'Мой виш-лист', 'aria.sections': 'Разделы', 'aria.lang': 'Язык', 'tab.wish': 'Мой виш-лист', 'tab.dreams': 'Мои мечты', 'tab.date': 'Наше свидание', 'tab.adv': 'Адвент-календарь', 'tab.adv.s': 'Адвент', 'tab.wish.s': 'Виш-лист', 'tab.dreams.s': 'Мечты', 'tab.date.s': 'Свидание',
     'date.script': 'наше', 'date.title': 'СВИДАНИЕ', 'date.band': 'ОНЛАЙН', 'date.note': 'шесть идей, как побыть вместе на расстоянии', 'date.status': 'скоро добавлю ещё', 'dates.script': 'идеи для', 'dates.title': 'ОНЛАЙН-СВИДАНИЙ',
     'h.my': 'МОЙ', 'h.wishlist': 'виш-лист', 'h.band': 'ЧТО МЕНЯ ПОРАДУЕТ', 'link.joys': 'Приятные мелочи', 'link.shop': 'Список покупок', 'link.online': 'Полезное онлайн',
     'h.hand1': 'маленькие мелочи', 'h.hand2': 'приносят', 'h.hand3': 'БОЛЬШУЮ РАДОСТЬ!',
@@ -755,10 +795,10 @@ const UI = {
     'steps': ['Нажми «Перейти к оплате»', 'Выбери подарочный сертификат или тариф', 'В поле получателя вставь мой email', 'Пришли мне скрин — и я счастлива'],
     'd.my': 'МОИ', 'd.dreams': 'мечты', 'd.band': 'БОЛЬШИЕ И СМЕЛЫЕ', 'd.hand1': 'мечтать не вредно —', 'd.hand2': 'вредно', 'd.hand3': 'НЕ МЕЧТАТЬ!',
     'd.lead': 'коллекционирую мечты, чтобы однажды поставить галочку на каждой', 'd.board': 'Доска мечт', 't.when': 'Когда', 't.seat': 'Место',
-    'foot.thanks': 'спасибо, что ты рядом<br>и понимаешь мой язык любви', 'sur.btn': 'Это кнопка сюрприз', 'adv.back': 'назад', 'adv.script': 'адвент', 'adv.title': 'АДВЕНТ-КАЛЕНДАРЬ', 'adv.first': 'Первое окошко будет доступно 15 декабря', 'gift.day': 'День 1 · 15 декабря', 'gift.title': 'Стикер-пак из нас двоих', 'gift.text': 'Нажми на кнопку — и они прыгнут прямо в твой Telegram.', 'gift.btn': 'Добавить в Telegram', 'gift.close': 'Закрыть', 'adv.d': 'дней', 'adv.h': 'часов', 'adv.m': 'минут', 'adv.s': 'секунд', 'adv.wait': 'Ещё не время, жди', 'adv.until': 'до открытия календаря', 'adv.next': 'до следующего окошка', 'adv.done': 'все окошки уже открыты', 'adv.day': d => `${d} декабря`, 'foot.wl': 'виш-лист 2026', 'card.of': (i, n) => `Карточка ${i} из ${n}`
+    'foot.thanks': 'спасибо, что ты рядом<br>и понимаешь мой язык любви', 'sur.btn': 'Это кнопка сюрприз', 'adv.back': 'назад', 'adv.script': 'адвент', 'adv.title': 'АДВЕНТ-КАЛЕНДАРЬ', 'adv.first': 'Первое окошко будет доступно 15 декабря', 'gift.day': 'День 1 · 15 декабря', 'gift.title': 'Стикер-пак из нас двоих', 'gift.text': 'Нажми на кнопку — и они прыгнут прямо в твой Telegram.', 'gift.btn': 'Добавить в Telegram', 'gift.close': 'Закрыть', 'gift.open': 'Я готов стать подарком!', 'gift.mon': 'дек', 'adv.d': 'дней', 'adv.h': 'часов', 'adv.m': 'минут', 'adv.s': 'секунд', 'adv.wait': 'Ещё не время, жди', 'adv.until': 'до открытия календаря', 'adv.next': 'до следующего окошка', 'adv.done': 'все окошки уже открыты', 'adv.day': d => `${d} декабря`, 'foot.wl': 'виш-лист 2026', 'card.of': (i, n) => `Карточка ${i} из ${n}`
   },
   en: {
-    'doc.title': 'My wishlist', 'aria.sections': 'Sections', 'aria.lang': 'Language', 'tab.wish': 'My wishlist', 'tab.dreams': 'My dreams', 'tab.date': 'Our date', 'tab.wish.s': 'Wishlist', 'tab.dreams.s': 'Dreams', 'tab.date.s': 'Our date',
+    'doc.title': 'My wishlist', 'aria.sections': 'Sections', 'aria.lang': 'Language', 'tab.wish': 'My wishlist', 'tab.dreams': 'My dreams', 'tab.date': 'Our date', 'tab.adv': 'Advent calendar', 'tab.adv.s': 'Advent', 'tab.wish.s': 'Wishlist', 'tab.dreams.s': 'Dreams', 'tab.date.s': 'Our date',
     'date.script': 'our', 'date.title': 'DATE', 'date.band': 'ONLINE', 'date.note': 'six ways to be together from afar', 'date.status': 'more coming soon', 'dates.script': 'ideas for', 'dates.title': 'ONLINE DATES',
     'h.my': 'MY', 'h.wishlist': 'wishlist', 'h.band': 'THINGS THAT MAKE ME HAPPY', 'link.joys': 'Little joys', 'link.shop': 'Shopping list', 'link.online': 'Online goodies',
     'h.hand1': 'it’s the little things', 'h.hand2': 'that bring', 'h.hand3': 'THE BIGGEST JOY!',
@@ -772,7 +812,7 @@ const UI = {
     'steps': ['Tap “Go to payment”', 'Choose a gift card or a plan', 'Paste my email as the recipient', 'Send me a screenshot — and I’ll be over the moon'],
     'd.my': 'MY', 'd.dreams': 'dreams', 'd.band': 'BIG & BOLD', 'd.hand1': 'dream big —', 'd.hand2': 'life’s too short', 'd.hand3': 'TO DREAM SMALL!',
     'd.lead': 'collecting dreams so I can tick off every single one', 'd.board': 'Dream board', 't.when': 'When', 't.seat': 'Seat',
-    'foot.thanks': 'thank you for being here<br>and for speaking my love language', 'sur.btn': 'This is the surprise button', 'adv.back': 'back', 'adv.script': 'advent', 'adv.title': 'ADVENT CALENDAR', 'adv.first': 'The first window opens on December 15', 'gift.day': 'Day 1 · December 15', 'gift.title': 'A sticker pack made of us', 'gift.text': 'Tap the button and they’ll jump right into your Telegram.', 'gift.btn': 'Add to Telegram', 'gift.close': 'Close', 'adv.d': 'days', 'adv.h': 'hours', 'adv.m': 'minutes', 'adv.s': 'seconds', 'adv.wait': 'Not yet — wait for it', 'adv.until': 'until the calendar opens', 'adv.next': 'until the next window', 'adv.done': 'all windows are open', 'adv.day': d => `December ${d}`, 'foot.wl': 'wishlist 2026', 'card.of': (i, n) => `Card ${i} of ${n}`
+    'foot.thanks': 'thank you for being here<br>and for speaking my love language', 'sur.btn': 'This is the surprise button', 'adv.back': 'back', 'adv.script': 'advent', 'adv.title': 'ADVENT CALENDAR', 'adv.first': 'The first window opens on December 15', 'gift.day': 'Day 1 · December 15', 'gift.title': 'A sticker pack made of us', 'gift.text': 'Tap the button and they’ll jump right into your Telegram.', 'gift.btn': 'Add to Telegram', 'gift.close': 'Close', 'gift.open': 'I’m ready to be gifted!', 'gift.mon': 'Dec', 'adv.d': 'days', 'adv.h': 'hours', 'adv.m': 'minutes', 'adv.s': 'seconds', 'adv.wait': 'Not yet — wait for it', 'adv.until': 'until the calendar opens', 'adv.next': 'until the next window', 'adv.done': 'all windows are open', 'adv.day': d => `December ${d}`, 'foot.wl': 'wishlist 2026', 'card.of': (i, n) => `Card ${i} of ${n}`
   }
 };
 // ================================================
@@ -978,11 +1018,10 @@ let rz;
 addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layoutBoard, 120); });
 
 // ---------- online dates ----------
-const SURPRISE = () => `<div class="surprise-wrap in-grid"><a class="surprise" href="#advent"><span class="sp-gift" aria-hidden="true"></span><span>${esc(t('sur.btn'))}</span></a></div>`;
 const DZONES = [0, 1, 2, 3];
 const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 function renderDates() {
-  $('dates').innerHTML = DATA.dates.map((d, i) => (i === 4 ? SURPRISE() : '') + `<article class="dcard c-${esc(d.color)}" style="rotate:${[-1.2, 1.4, -0.8, 1.1, -1.5, 0.9][i % 6]}deg">
+  $('dates').innerHTML = DATA.dates.map((d, i) => `<article class="dcard c-${esc(d.color)}" style="rotate:${[-1.2, 1.4, -0.8, 1.1, -1.5, 0.9][i % 6]}deg">
     <span class="num">${String(i + 1).padStart(2, '0')}</span>
     <h3>${esc(L(d.title))}</h3>
     <p class="dnote">${esc(L(d.note))}</p>
@@ -1054,14 +1093,13 @@ function notify(msg, tags, email) {
   if (email) q.set('email', NTFY_EMAIL);
   try { fetch('https://ntfy.sh/' + NTFY_TOPIC + '?' + q, { method: 'POST', body: msg, keepalive: true }).catch(() => {}); } catch (e) {}
 }
-document.addEventListener('click', e => { const b = e.target.closest('.surprise'); if (b) notify('Том нажал «кнопку сюрприз» на вкладке «' + (VIEW_NAMES[lastView] || lastView) + '»', 'tada'); });
 notify('Том открыл виш-лист', 'eyes');
 // ---------- advent ----------
 const ADV_COLORS = ['pink', 'lilac', 'mint', 'butter', 'sky', 'peach'];
 // gifts behind each window (add more days here)
 const ADV_GIFTS = {
   15: { kind: 'stickers', url: 'https://t.me/addstickers/ToMasha7',
-        imgs: ['img/penguin-us.png', 'img/st-heart.png', 'img/x-ginger.png', 'img/d-duck.png', 'img/x-ballp.png', 'img/x-star.png'] }
+        stickers: ['i_love_you_bolshe', 'surf_therapy', 'ceo_mode', 'pooped', 'potato_mode', 'love_kisses_cuddles'] }
 };
 const ADV_SIZES = ['m', 's', 'l', 's', 'm', 'l', 'm', 's', 'l', 'm', 's', 'm', 'l', 's', 'm', 'l', 'm'];
 const advYear = (() => { const n = new Date(); return n.getMonth() === 11 || n.getMonth() >= 10 ? n.getFullYear() : n.getFullYear(); })();
@@ -1070,7 +1108,7 @@ function renderAdvent() {
   const now = new Date();
   $('gifts').innerHTML = Array.from({ length: 17 }, (_, k) => {
     const d = 15 + k, open = now >= dayDate(d), live = open && ADV_GIFTS[d];
-    return `<button type="button" class="gift g-${ADV_SIZES[k]} c-${ADV_COLORS[k % 6]}${open ? ' ready' : ''}${live ? ' live' : ''}" data-day="${d}" style="rotate:${[-4, 3, -2, 5, -3, 2][k % 6]}deg" aria-label="${esc(t('adv.day')(d))}"><span class="lid"><span class="bow"></span></span><span class="box"><span class="num">${d}</span></span>${live ? '<span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span>' : ''}</button>`;
+    return `<button type="button" class="gift g-${ADV_SIZES[k]} c-${ADV_COLORS[k % 6]}${open ? ' ready' : ''}${live ? ' live' : ''}" data-day="${d}" style="rotate:${[-4, 3, -2, 5, -3, 2][k % 6]}deg" aria-label="${esc(t('adv.day')(d))}"><span class="lid"><span class="bow"></span></span><span class="box"><span class="num">${d}</span></span>${live ? `<span class="open-me">${esc(t('gift.open'))}</span><span class="rays"></span>` : ''}${live ? '<span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span>' : ''}</button>`;
   }).join('');
   advReady = Object.keys(ADV_GIFTS).filter(d => now >= dayDate(+d)).length + '|' + Array.from({ length: 17 }, (_, k) => now >= dayDate(15 + k) ? 1 : 0).join('');
   tick();
@@ -1106,23 +1144,29 @@ $('gifts').addEventListener('click', e => {
   tm.classList.remove('shake'); void tm.offsetWidth; tm.classList.add('shake', 'warn');
   clearTimeout(shakeT); shakeT = setTimeout(() => tm.classList.remove('warn'), 3200);
 });
+// animated stickers: WebM (with transparency) where supported, animated WebP on Safari / iOS
+const USE_WEBP = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent));
+const stickerEl = (name, cls, style) => USE_WEBP
+  ? `<img class="${cls}" src="img/stk/${esc(name)}.webp" alt="" style="${style || ''}">`
+  : `<video class="${cls}" src="img/stk/${esc(name)}.webm" autoplay loop muted playsinline aria-hidden="true" style="${style || ''}"></video>`;
 function openGift(day, gift, from) {
   const r = from.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   const ov = document.createElement('div');
   ov.className = 'gift-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', t('gift.title'));
   const W = innerWidth, H = innerHeight;
-  const spots = [[.12, .2], [.85, .16], [.08, .68], [.9, .62], [.22, .9], [.78, .9], [.5, .08]];
-  const flyers = gift.imgs.map((src, i) => {
+  const spots = [[.1, .18], [.88, .14], [.06, .55], [.93, .5], [.16, .88], [.84, .88], [.5, .06], [.5, .95]];
+  const XMAS = ['img/x-tree.png', 'img/x-ginger.png', 'img/x-stocking.png', 'img/x-ballp.png', 'img/x-flake.png', 'img/x-balll.png', 'img/x-star.png', 'img/x-candy.png'];
+  const flyers = XMAS.map((src, i) => {
     const [x, y] = spots[i % spots.length];
-    const tx = x * W - cx, ty = y * H - cy, rot = Math.round(Math.random() * 40 - 20);
-    return `<img class="fly" src="${esc(src)}" alt="" style="left:${cx}px;top:${cy}px;--tx:${tx}px;--ty:${ty}px;--r:${rot}deg;animation-delay:${i * 90}ms">`;
+    const tx = x * W - cx + (i >= spots.length ? 60 : 0), ty = y * H - cy, rot = Math.round(Math.random() * 40 - 20);
+    return `<img class="fly" src="${src}" alt="" style="left:${cx}px;top:${cy}px;--tx:${tx}px;--ty:${ty}px;--r:${rot}deg;animation-delay:${i * 80}ms">`;
   }).join('');
   ov.innerHTML = `${flyers}<div class="sheet" tabindex="-1">
     <button type="button" class="sheet-x" aria-label="${esc(t('gift.close'))}">×</button>
     <div class="sheet-tag">${esc(t('gift.day'))}</div>
     <h3>${esc(t('gift.title'))}</h3>
     <p>${esc(t('gift.text'))}</p>
-    <div class="sheet-grid">${gift.imgs.map((src, i) => `<span style="rotate:${[-6, 4, -3, 7, -5, 3][i % 6]}deg"><img src="${esc(src)}" alt=""></span>`).join('')}</div>
+    <div class="sheet-grid">${gift.stickers.map((name, i) => `<span style="rotate:${[-6, 4, -3, 7, -5, 3][i % 6]}deg">${stickerEl(name, 'cell')}</span>`).join('')}</div>
     <a class="tg-btn" href="${esc(gift.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.4zM9.2 14.2l8.6-5.4c.4-.2.8-.1.5.2l-7.1 6.4-.3 3.2z" fill="currentColor"/></svg>${esc(t('gift.btn'))}</a>
   </div>`;
   document.body.appendChild(ov);
