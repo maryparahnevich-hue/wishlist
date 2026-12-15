@@ -504,6 +504,28 @@ footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-s
 .tab.tab-xmas[aria-current=page]{background:linear-gradient(135deg,#FFD66E,#F2A93A);color:#5A2A08;box-shadow:inset 0 0 0 2px #fff,0 0 18px rgba(255,200,80,.8)}
 @media(max-width:600px){.tab.tab-xmas{flex:0 0 auto;padding:10px 12px}.tab.tab-xmas .ts{display:none}.tab.tab-xmas .xi{width:22px;height:22px}}
 @media(prefers-reduced-motion:reduce){.tab.tab-xmas::before,.tab.tab-xmas::after{animation:none}}
+
+/* day 16 delivery note */
+.door-art{display:block;width:min(240px,70%);margin:10px auto 2px;filter:drop-shadow(0 12px 16px rgba(150,40,90,.25))}
+.sheet p.g16p{margin:8px auto 0;max-width:34ch}
+.sheet p.g16p:last-of-type{font-weight:700;color:#C2407A}
+.deliv{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 16px;border-radius:999px;background:linear-gradient(180deg,#FFF3C4,#FFE08A);color:#7A3A10;font:800 14px/1 'Unbounded',sans-serif;box-shadow:0 8px 16px -8px rgba(150,90,20,.6),inset 0 1px 0 #fff;rotate:-2deg}
+.deliv svg{width:24px;height:24px}
+.sheet{max-height:calc(100dvh - 40px);overflow:auto}
+
+/* earlier (already gifted) windows: normal size, still glowing, no wiggle */
+.gift.live:not(.today){--w:124px !important;animation:none;margin:0}
+.gift.live:not(.today).g-s{--w:110px !important}
+.gift.live:not(.today) .rays{width:190%;opacity:.7}
+.gift.live:not(.today) .spark{width:16px;height:16px}
+@media(max-width:600px){.gift.live:not(.today){--w:96px !important}}
+.door-art{width:min(300px,86%)}
+
+/* already gifted (opened) windows: different colour, lid lifted off and leaning beside the box */
+.gift.live:not(.today) .box{background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.5) 0 3px,transparent 4px),radial-gradient(circle at 75% 65%,rgba(255,255,255,.45) 0 3px,transparent 4px),linear-gradient(160deg,#E6DAFF 0%,#A98AF0 50%,#6E4EE8 100%);box-shadow:inset 0 14px 0 rgba(40,15,90,.55),inset -12px -14px 0 rgba(40,15,90,.18),inset 10px 10px 0 rgba(255,255,255,.35),0 9px 0 #4F34B8,0 26px 34px -14px rgba(80,50,180,.7)}
+.gift.live:not(.today) .lid{background:linear-gradient(160deg,#EFE6FF,#B49AF0 55%,#7A5AE0);box-shadow:inset 0 -7px 0 rgba(40,15,90,.2),inset 5px 5px 0 rgba(255,255,255,.5),0 5px 0 #5A3FC8;transform:translate(-46%,62%) rotate(-24deg);z-index:0}
+.gift.live:not(.today).opened .lid{transform:translate(-46%,62%) rotate(-24deg)}
+.gift.live:not(.today) .box::before{background:linear-gradient(90deg,#B8862A,#FFE9A0 35%,#F6C453 55%,#C9902C)}
 </style>
 </head>
 <body>
@@ -794,7 +816,7 @@ const UI = {
     'steps': ['Нажми «Перейти к оплате»', 'Выбери подарочный сертификат или тариф', 'В поле получателя вставь мой email', 'Пришли мне скрин — и я счастлива'],
     'd.my': 'МОИ', 'd.dreams': 'мечты', 'd.band': 'БОЛЬШИЕ И СМЕЛЫЕ', 'd.hand1': 'мечтать не вредно —', 'd.hand2': 'вредно', 'd.hand3': 'НЕ МЕЧТАТЬ!',
     'd.lead': 'коллекционирую мечты, чтобы однажды поставить галочку на каждой', 'd.board': 'Доска мечт', 't.when': 'Когда', 't.seat': 'Место',
-    'foot.thanks': 'спасибо, что ты рядом<br>и понимаешь мой язык любви', 'sur.btn': 'Это кнопка сюрприз', 'adv.back': 'назад', 'adv.script': 'адвент', 'adv.title': 'АДВЕНТ-КАЛЕНДАРЬ', 'adv.first': 'Первое окошко будет доступно 15 декабря', 'gift.day': 'День 1 · 15 декабря', 'gift.title': 'Стикер-пак из нас двоих', 'gift.text': 'Нажми на кнопку — и они прыгнут прямо в твой Telegram.', 'gift.btn': 'Добавить в Telegram', 'gift.close': 'Закрыть', 'gift.open': 'Я готов стать подарком!', 'gift.mon': 'дек', 'adv.d': 'дней', 'adv.h': 'часов', 'adv.m': 'минут', 'adv.s': 'секунд', 'adv.wait': 'Ещё не время, жди', 'adv.until': 'до открытия календаря', 'adv.next': 'до следующего окошка', 'adv.done': 'все окошки уже открыты', 'adv.day': d => `${d} декабря`, 'foot.wl': 'виш-лист 2026', 'card.of': (i, n) => `Карточка ${i} из ${n}`
+    'foot.thanks': 'спасибо, что ты рядом<br>и понимаешь мой язык любви', 'sur.btn': 'Это кнопка сюрприз', 'adv.back': 'назад', 'adv.script': 'адвент', 'adv.title': 'АДВЕНТ-КАЛЕНДАРЬ', 'adv.first': 'Первое окошко будет доступно 15 декабря', 'gift.day': 'День 1 · 15 декабря', 'gift.title': 'Стикер-пак из нас двоих', 'gift.text': 'Нажми на кнопку — и они прыгнут прямо в твой Telegram.', 'gift.btn': 'Добавить в Telegram', 'gift.close': 'Закрыть', 'g16.day': 'День 2 · 16 декабря', 'g16.title': 'Рождество уже в пути', 'g16.text': ['Рождественское настроение не приходит само — мы его создаём.', 'И мне очень хочется создать немного Рождества для тебя и твоего дома.', 'Поэтому сегодня рождественское настроение доставят прямо к твоей двери.'], 'g16.badge': 'Доставка: сегодня', 'gift.open': 'Я готов стать подарком!', 'gift.mon': 'дек', 'adv.d': 'дней', 'adv.h': 'часов', 'adv.m': 'минут', 'adv.s': 'секунд', 'adv.wait': 'Ещё не время, жди', 'adv.until': 'до открытия календаря', 'adv.next': 'до следующего окошка', 'adv.done': 'все окошки уже открыты', 'adv.day': d => `${d} декабря`, 'foot.wl': 'виш-лист 2026', 'card.of': (i, n) => `Карточка ${i} из ${n}`
   },
   en: {
     'doc.title': 'My wishlist', 'aria.sections': 'Sections', 'aria.lang': 'Language', 'tab.wish': 'My wishlist', 'tab.dreams': 'My dreams', 'tab.date': 'Our date', 'tab.adv': 'Advent calendar', 'tab.adv.s': 'Advent', 'tab.wish.s': 'Wishlist', 'tab.dreams.s': 'Dreams', 'tab.date.s': 'Our date',
@@ -811,7 +833,7 @@ const UI = {
     'steps': ['Tap “Go to payment”', 'Choose a gift card or a plan', 'Paste my email as the recipient', 'Send me a screenshot — and I’ll be over the moon'],
     'd.my': 'MY', 'd.dreams': 'dreams', 'd.band': 'BIG & BOLD', 'd.hand1': 'dream big —', 'd.hand2': 'life’s too short', 'd.hand3': 'TO DREAM SMALL!',
     'd.lead': 'collecting dreams so I can tick off every single one', 'd.board': 'Dream board', 't.when': 'When', 't.seat': 'Seat',
-    'foot.thanks': 'thank you for being here<br>and for speaking my love language', 'sur.btn': 'This is the surprise button', 'adv.back': 'back', 'adv.script': 'advent', 'adv.title': 'ADVENT CALENDAR', 'adv.first': 'The first window opens on December 15', 'gift.day': 'Day 1 · December 15', 'gift.title': 'A sticker pack made of us', 'gift.text': 'Tap the button and they’ll jump right into your Telegram.', 'gift.btn': 'Add to Telegram', 'gift.close': 'Close', 'gift.open': 'I’m ready to be gifted!', 'gift.mon': 'Dec', 'adv.d': 'days', 'adv.h': 'hours', 'adv.m': 'minutes', 'adv.s': 'seconds', 'adv.wait': 'Not yet — wait for it', 'adv.until': 'until the calendar opens', 'adv.next': 'until the next window', 'adv.done': 'all windows are open', 'adv.day': d => `December ${d}`, 'foot.wl': 'wishlist 2026', 'card.of': (i, n) => `Card ${i} of ${n}`
+    'foot.thanks': 'thank you for being here<br>and for speaking my love language', 'sur.btn': 'This is the surprise button', 'adv.back': 'back', 'adv.script': 'advent', 'adv.title': 'ADVENT CALENDAR', 'adv.first': 'The first window opens on December 15', 'gift.day': 'Day 1 · December 15', 'gift.title': 'A sticker pack made of us', 'gift.text': 'Tap the button and they’ll jump right into your Telegram.', 'gift.btn': 'Add to Telegram', 'gift.close': 'Close', 'g16.day': 'Day 2 · December 16', 'g16.title': 'Christmas is on its way', 'g16.text': ['Christmas spirit doesn’t just show up on its own — we create it.', 'And I really want to create a little bit of Christmas for you and your home.', 'So today, Christmas will be delivered right to your door.'], 'g16.badge': 'Delivery: today', 'gift.open': 'I’m ready to be gifted!', 'gift.mon': 'Dec', 'adv.d': 'days', 'adv.h': 'hours', 'adv.m': 'minutes', 'adv.s': 'seconds', 'adv.wait': 'Not yet — wait for it', 'adv.until': 'until the calendar opens', 'adv.next': 'until the next window', 'adv.done': 'all windows are open', 'adv.day': d => `December ${d}`, 'foot.wl': 'wishlist 2026', 'card.of': (i, n) => `Card ${i} of ${n}`
   }
 };
 // ================================================
@@ -1098,16 +1120,19 @@ const ADV_COLORS = ['pink', 'lilac', 'mint', 'butter', 'sky', 'peach'];
 // gifts behind each window (add more days here)
 const ADV_GIFTS = {
   15: { kind: 'stickers', url: 'https://t.me/addstickers/ToMasha7',
-        stickers: ['i_love_you_bolshe', 'surf_therapy', 'ceo_mode', 'pooped', 'potato_mode', 'love_kisses_cuddles'] }
+        stickers: ['i_love_you_bolshe', 'surf_therapy', 'ceo_mode', 'pooped', 'potato_mode', 'love_kisses_cuddles'] },
+  16: { kind: 'delivery' }
 };
+const DOOR_SVG = `<svg class="door-art" viewBox="0 0 360 300" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9578C"/><stop offset="1" stop-color="#B8285E"/></linearGradient></defs><ellipse cx="180" cy="286" rx="170" ry="10" fill="#E9DDF2"/><rect x="112" y="40" width="136" height="242" rx="12" fill="#F4ECF8"/><rect x="122" y="50" width="116" height="232" rx="9" fill="url(#dg)"/><rect x="136" y="66" width="88" height="80" rx="44" fill="#FFE7A8" opacity=".9"/><path d="M180 66v80M136 106h88" stroke="#C2407A" stroke-width="4"/><rect x="136" y="170" width="88" height="96" rx="7" fill="#fff" opacity=".14"/><circle cx="224" cy="178" r="6" fill="#F6C453"/><g transform="translate(64 262) scale(1.0)"><path d="M0-120L44-50H22L58 10H-58L-22-50H-44z" fill="#5FB088"/><rect x="-7" y="10" width="14" height="16" rx="3" fill="#9A5A34"/><path d="M0-132l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#F6C453"/><g><circle cx="-14" cy="-60" r="5" fill="#FF8CBF"/><circle cx="16" cy="-30" r="5" fill="#FFE08A"/><circle cx="-24" cy="-6" r="5" fill="#B49AF0"/><circle cx="24" cy="0" r="5" fill="#FF8CBF"/><circle cx="4" cy="-84" r="4" fill="#7FD0FF"/></g><path d="M-30-40c20 8 40 8 54 0M-46-8c28 10 62 10 90 0" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none" opacity=".8"/></g><g transform="translate(30 276) scale(0.62)"><path d="M0-120L44-50H22L58 10H-58L-22-50H-44z" fill="#3F9A72"/><rect x="-7" y="10" width="14" height="16" rx="3" fill="#9A5A34"/><path d="M0-132l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#F6C453"/><g><circle cx="-14" cy="-60" r="5" fill="#FF8CBF"/><circle cx="16" cy="-30" r="5" fill="#FFE08A"/><circle cx="-24" cy="-6" r="5" fill="#B49AF0"/><circle cx="24" cy="0" r="5" fill="#FF8CBF"/><circle cx="4" cy="-84" r="4" fill="#7FD0FF"/></g><path d="M-30-40c20 8 40 8 54 0M-46-8c28 10 62 10 90 0" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none" opacity=".8"/></g><g transform="translate(296 262) scale(1.05)"><path d="M0-120L44-50H22L58 10H-58L-22-50H-44z" fill="#4FA67E"/><rect x="-7" y="10" width="14" height="16" rx="3" fill="#9A5A34"/><path d="M0-132l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#F6C453"/><g><circle cx="-14" cy="-60" r="5" fill="#FF8CBF"/><circle cx="16" cy="-30" r="5" fill="#FFE08A"/><circle cx="-24" cy="-6" r="5" fill="#B49AF0"/><circle cx="24" cy="0" r="5" fill="#FF8CBF"/><circle cx="4" cy="-84" r="4" fill="#7FD0FF"/></g><path d="M-30-40c20 8 40 8 54 0M-46-8c28 10 62 10 90 0" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none" opacity=".8"/></g><g transform="translate(334 278) scale(0.6)"><path d="M0-120L44-50H22L58 10H-58L-22-50H-44z" fill="#6FC49A"/><rect x="-7" y="10" width="14" height="16" rx="3" fill="#9A5A34"/><path d="M0-132l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#F6C453"/><g><circle cx="-14" cy="-60" r="5" fill="#FF8CBF"/><circle cx="16" cy="-30" r="5" fill="#FFE08A"/><circle cx="-24" cy="-6" r="5" fill="#B49AF0"/><circle cx="24" cy="0" r="5" fill="#FF8CBF"/><circle cx="4" cy="-84" r="4" fill="#7FD0FF"/></g><path d="M-30-40c20 8 40 8 54 0M-46-8c28 10 62 10 90 0" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none" opacity=".8"/></g><g transform="translate(92 286)"><rect x="-17.0" y="-26" width="34" height="26" rx="4" fill="#FF8CBF"/><rect x="-20.0" y="-33" width="40" height="9" rx="3" fill="#FF8CBF"/><rect x="-4" y="-33" width="8" height="33" fill="#F6C453"/><path d="M0 -33c-10-12-20-6-12 0zM0 -33c10-12 20-6 12 0z" fill="#F6C453"/></g><g transform="translate(58 288)"><rect x="-12.0" y="-18" width="24" height="18" rx="4" fill="#B49AF0"/><rect x="-15.0" y="-25" width="30" height="9" rx="3" fill="#B49AF0"/><rect x="-4" y="-25" width="8" height="25" fill="#FF8CBF"/><path d="M0 -25c-10-12-20-6-12 0zM0 -25c10-12 20-6 12 0z" fill="#FF8CBF"/></g><g transform="translate(124 288)"><rect x="-9.0" y="-14" width="18" height="14" rx="4" fill="#FFE08A"/><rect x="-12.0" y="-21" width="24" height="9" rx="3" fill="#FFE08A"/><rect x="-4" y="-21" width="8" height="21" fill="#C2407A"/><path d="M0 -21c-10-12-20-6-12 0zM0 -21c10-12 20-6 12 0z" fill="#C2407A"/></g><g transform="translate(268 286)"><rect x="-16.0" y="-28" width="32" height="28" rx="4" fill="#7FD0FF"/><rect x="-19.0" y="-35" width="38" height="9" rx="3" fill="#7FD0FF"/><rect x="-4" y="-35" width="8" height="35" fill="#FF8CBF"/><path d="M0 -35c-10-12-20-6-12 0zM0 -35c10-12 20-6 12 0z" fill="#FF8CBF"/></g><g transform="translate(304 288)"><rect x="-13.0" y="-18" width="26" height="18" rx="4" fill="#FF9A7A"/><rect x="-16.0" y="-25" width="32" height="9" rx="3" fill="#FF9A7A"/><rect x="-4" y="-25" width="8" height="25" fill="#FFF3C4"/><path d="M0 -25c-10-12-20-6-12 0zM0 -25c10-12 20-6 12 0z" fill="#FFF3C4"/></g><g transform="translate(240 288)"><rect x="-8.0" y="-13" width="16" height="13" rx="4" fill="#C8F2E6"/><rect x="-11.0" y="-20" width="22" height="9" rx="3" fill="#C8F2E6"/><rect x="-4" y="-20" width="8" height="20" fill="#8F6FE0"/><path d="M0 -20c-10-12-20-6-12 0zM0 -20c10-12 20-6 12 0z" fill="#8F6FE0"/></g><g fill="#fff"><path d="M180 12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M104 30l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><circle cx="260" cy="26" r="3"/><circle cx="20" cy="140" r="2.5"/><circle cx="344" cy="150" r="2.5"/></g></svg>`;
 const ADV_SIZES = ['m', 's', 'l', 's', 'm', 'l', 'm', 's', 'l', 'm', 's', 'm', 'l', 's', 'm', 'l', 'm'];
 const advYear = (() => { const n = new Date(); return n.getMonth() === 11 || n.getMonth() >= 10 ? n.getFullYear() : n.getFullYear(); })();
 const dayDate = d => new Date(advYear, 11, d);
 function renderAdvent() {
   const now = new Date();
+  const latest = Math.max(0, ...Object.keys(ADV_GIFTS).map(Number).filter(d => now >= dayDate(d)));
   $('gifts').innerHTML = Array.from({ length: 17 }, (_, k) => {
-    const d = 15 + k, open = now >= dayDate(d), live = open && ADV_GIFTS[d];
-    return `<button type="button" class="gift g-${ADV_SIZES[k]} c-${ADV_COLORS[k % 6]}${open ? ' ready' : ''}${live ? ' live' : ''}" data-day="${d}" style="rotate:${[-4, 3, -2, 5, -3, 2][k % 6]}deg" aria-label="${esc(t('adv.day')(d))}"><span class="lid"><span class="bow"></span></span><span class="box"><span class="num">${d}</span></span>${live ? `<span class="open-me">${esc(t('gift.open'))}</span><span class="rays"></span>` : ''}${live ? '<span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span>' : ''}</button>`;
+    const d = 15 + k, open = now >= dayDate(d), live = open && ADV_GIFTS[d], today = live && d === latest;
+    return `<button type="button" class="gift g-${ADV_SIZES[k]} c-${ADV_COLORS[k % 6]}${open ? ' ready' : ''}${live ? ' live' : ''}${today ? ' today' : ''}" data-day="${d}" style="rotate:${[-4, 3, -2, 5, -3, 2][k % 6]}deg" aria-label="${esc(t('adv.day')(d))}"><span class="lid"><span class="bow"></span></span><span class="box"><span class="num">${d}</span></span>${today ? `<span class="open-me">${esc(t('gift.open'))}</span>` : ''}${live ? '<span class="rays"></span>' : ''}${live ? '<span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span>' : ''}</button>`;
   }).join('');
   advReady = Object.keys(ADV_GIFTS).filter(d => now >= dayDate(+d)).length + '|' + Array.from({ length: 17 }, (_, k) => now >= dayDate(15 + k) ? 1 : 0).join('');
   tick();
@@ -1162,11 +1187,15 @@ function openGift(day, gift, from) {
   }).join('');
   ov.innerHTML = `${flyers}<div class="sheet" tabindex="-1">
     <button type="button" class="sheet-x" aria-label="${esc(t('gift.close'))}">×</button>
-    <div class="sheet-tag">${esc(t('gift.day'))}</div>
+    ${gift.kind === 'delivery' ? `<div class="sheet-tag">${esc(t('g16.day'))}</div>
+    ${DOOR_SVG}
+    <h3>${esc(t('g16.title'))}</h3>
+    ${t('g16.text').map(x => `<p class="g16p">${esc(x)}</p>`).join('')}
+    <div class="deliv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7z" fill="#FFE9A0" stroke="#7A3A10" stroke-width="1.4" stroke-linejoin="round"/><circle cx="6" cy="17" r="2" fill="#7A3A10"/><circle cx="17" cy="17" r="2" fill="#7A3A10"/></svg>${esc(t('g16.badge'))}</div>` : `<div class="sheet-tag">${esc(t('gift.day'))}</div>
     <h3>${esc(t('gift.title'))}</h3>
     <p>${esc(t('gift.text'))}</p>
     <div class="sheet-grid">${gift.stickers.map((name, i) => `<span style="rotate:${[-6, 4, -3, 7, -5, 3][i % 6]}deg">${stickerEl(name, 'cell')}</span>`).join('')}</div>
-    <a class="tg-btn" href="${esc(gift.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.4zM9.2 14.2l8.6-5.4c.4-.2.8-.1.5.2l-7.1 6.4-.3 3.2z" fill="currentColor"/></svg>${esc(t('gift.btn'))}</a>
+    <a class="tg-btn" href="${esc(gift.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.4zM9.2 14.2l8.6-5.4c.4-.2.8-.1.5.2l-7.1 6.4-.3 3.2z" fill="currentColor"/></svg>${esc(t('gift.btn'))}</a>`}
   </div>`;
   document.body.appendChild(ov);
   document.body.style.overflow = 'hidden';
@@ -1174,7 +1203,7 @@ function openGift(day, gift, from) {
   const esc_ = e => { if (e.key === 'Escape') close(); };
   document.addEventListener('keydown', esc_);
   ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.sheet-x')) close(); });
-  ov.querySelector('.tg-btn').addEventListener('click', () => notify('Том нажал «Add to Telegram» и забирает стикер-пак (окошко ' + day + ' декабря)', 'tada', true));
+  const tg = ov.querySelector('.tg-btn'); if (tg) tg.addEventListener('click', () => notify('Том нажал «Add to Telegram» и забирает стикер-пак (окошко ' + day + ' декабря)', 'tada', true));
   setTimeout(() => ov.querySelector('.sheet').focus(), 50);
 }
 function route() {
