@@ -526,6 +526,38 @@ footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-s
 .gift.live:not(.today) .lid{background:linear-gradient(160deg,#EFE6FF,#B49AF0 55%,#7A5AE0);box-shadow:inset 0 -7px 0 rgba(40,15,90,.2),inset 5px 5px 0 rgba(255,255,255,.5),0 5px 0 #5A3FC8;transform:translate(-46%,62%) rotate(-24deg);z-index:0}
 .gift.live:not(.today).opened .lid{transform:translate(-46%,62%) rotate(-24deg)}
 .gift.live:not(.today) .box::before{background:linear-gradient(90deg,#B8862A,#FFE9A0 35%,#F6C453 55%,#C9902C)}
+
+/* day 17: undress me in winter */
+.und{position:relative;margin:16px auto 0;width:min(300px,100%);aspect-ratio:9/16;max-height:62dvh;border-radius:20px;overflow:hidden;cursor:pointer;background:#EDE8EE;box-shadow:0 18px 30px -14px rgba(58,35,80,.6);-webkit-tap-highlight-color:transparent;user-select:none}
+.und video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.und:focus-visible{outline:3px solid #6E4EE8;outline-offset:4px}
+.und-hint{position:absolute;left:50%;bottom:44px;translate:-50% 0;white-space:nowrap;padding:10px 16px;border-radius:999px;background:linear-gradient(180deg,#FF8CBF,#C2407A);color:#fff;font:800 13px/1 'Unbounded',sans-serif;box-shadow:0 8px 18px -6px rgba(194,64,122,.8);animation:tagBob 1.4s ease-in-out infinite}
+.und.started .und-hint{opacity:0;transition:opacity .3s}
+.und-count{position:absolute;left:12px;top:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.85);color:#3A2350;font:700 12px/1 'Manrope',sans-serif}
+.und-count b{font:800 14px/1 'Unbounded',sans-serif;color:#C2407A}
+.und-dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:6px}
+.und-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 0 1.5px rgba(194,64,122,.5)}
+.und-dots i.on{background:#C2407A}
+.und.done .und-count,.und.done .und-dots{opacity:0;transition:opacity .4s}
+.und-chip{position:absolute;top:40%;translate:-50% 0;z-index:2;padding:8px 14px;border-radius:12px;background:#fff;color:#C2407A;font:800 18px/1 'Unbounded',sans-serif;box-shadow:0 10px 20px -8px rgba(58,35,80,.6);pointer-events:none;animation:chipFly 1.6s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes chipFly{0%{transform:translateY(20px) scale(.6) rotate(-6deg);opacity:0}15%{transform:translateY(0) scale(1.1) rotate(-6deg);opacity:1}60%{opacity:1}100%{transform:translateY(-160px) scale(.9) rotate(8deg);opacity:0}}
+.und-end{margin-top:14px;display:flex;flex-direction:column;gap:4px;align-items:center}
+.und-end b{font:800 22px/1.1 'Unbounded',sans-serif;color:#C2407A}
+.und-end span{font:500 16px/1.4 'Manrope',sans-serif;color:#5A3A72}
+
+.berry{position:absolute;right:3%;top:46%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;animation:berryBuzz 1.3s ease-in-out infinite}
+.berry img{width:78px;height:78px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(255,90,140,.8)) drop-shadow(0 6px 8px rgba(58,35,80,.45))}
+.berry span{display:flex;flex-direction:column;align-items:center;gap:3px;width:136px;padding:7px 10px 8px;border-radius:14px;background:#fff;color:#C2407A;text-align:center;box-shadow:0 6px 12px -6px rgba(58,35,80,.6)}
+.berry span b{font:800 11px/1.15 'Unbounded',sans-serif}
+.berry span small{font:600 10.5px/1.3 'Manrope',sans-serif;color:#5A3A72}
+.berry::before{content:"";position:absolute;left:50%;top:39px;width:110px;height:110px;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,120,170,.55),transparent);z-index:-1;animation:glowPulse 1.3s ease-in-out infinite}
+.berry:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:16px}
+@keyframes berryBuzz{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-12deg) scale(1.08)}65%{transform:rotate(12deg) scale(1.08)}70%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}80%{transform:rotate(-4deg)}85%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.berry,.berry::before{animation:none}}
+.berry[hidden],.und-end[hidden],.und[hidden]{display:none}
+.und-start{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 4px;min-height:54px;padding:12px 30px;border:0;border-radius:999px;background:linear-gradient(180deg,#F26A9E,#C2407A);color:#fff;font:800 16px/1 'Unbounded',sans-serif;cursor:pointer;box-shadow:0 14px 26px -12px rgba(194,64,122,.8);animation:berryBuzz 2.2s ease-in-out infinite}
+.und-start:focus-visible{outline:3px solid #5A3A72;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.und-start{animation:none}}
 </style>
 </head>
 <body>
@@ -816,7 +848,7 @@ const UI = {
     'steps': ['Нажми «Перейти к оплате»', 'Выбери подарочный сертификат или тариф', 'В поле получателя вставь мой email', 'Пришли мне скрин — и я счастлива'],
     'd.my': 'МОИ', 'd.dreams': 'мечты', 'd.band': 'БОЛЬШИЕ И СМЕЛЫЕ', 'd.hand1': 'мечтать не вредно —', 'd.hand2': 'вредно', 'd.hand3': 'НЕ МЕЧТАТЬ!',
     'd.lead': 'коллекционирую мечты, чтобы однажды поставить галочку на каждой', 'd.board': 'Доска мечт', 't.when': 'Когда', 't.seat': 'Место',
-    'foot.thanks': 'спасибо, что ты рядом<br>и понимаешь мой язык любви', 'sur.btn': 'Это кнопка сюрприз', 'adv.back': 'назад', 'adv.script': 'адвент', 'adv.title': 'АДВЕНТ-КАЛЕНДАРЬ', 'adv.first': 'Первое окошко будет доступно 15 декабря', 'gift.day': 'День 1 · 15 декабря', 'gift.title': 'Стикер-пак из нас двоих', 'gift.text': 'Нажми на кнопку — и они прыгнут прямо в твой Telegram.', 'gift.btn': 'Добавить в Telegram', 'gift.close': 'Закрыть', 'g16.day': 'День 2 · 16 декабря', 'g16.title': 'Рождество уже в пути', 'g16.text': ['Рождественское настроение не приходит само — мы его создаём.', 'И мне очень хочется создать немного Рождества для тебя и твоего дома.', 'Поэтому сегодня рождественское настроение доставят прямо к твоей двери.'], 'g16.badge': 'Доставка: сегодня', 'gift.open': 'Я готов стать подарком!', 'gift.mon': 'дек', 'adv.d': 'дней', 'adv.h': 'часов', 'adv.m': 'минут', 'adv.s': 'секунд', 'adv.wait': 'Ещё не время, жди', 'adv.until': 'до открытия календаря', 'adv.next': 'до следующего окошка', 'adv.done': 'все окошки уже открыты', 'adv.day': d => `${d} декабря`, 'foot.wl': 'виш-лист 2026', 'card.of': (i, n) => `Карточка ${i} из ${n}`
+    'foot.thanks': 'спасибо, что ты рядом<br>и понимаешь мой язык любви', 'sur.btn': 'Это кнопка сюрприз', 'adv.back': 'назад', 'adv.script': 'адвент', 'adv.title': 'АДВЕНТ-КАЛЕНДАРЬ', 'adv.first': 'Первое окошко будет доступно 15 декабря', 'gift.day': 'День 1 · 15 декабря', 'gift.title': 'Стикер-пак из нас двоих', 'gift.text': 'Нажми на кнопку — и они прыгнут прямо в твой Telegram.', 'gift.btn': 'Добавить в Telegram', 'gift.close': 'Закрыть', 'g16.day': 'День 2 · 16 декабря', 'g16.title': 'Рождество уже в пути', 'g16.text': ['Рождественское настроение не приходит само — мы его создаём.', 'И мне очень хочется создать немного Рождества для тебя и твоего дома.', 'Поэтому сегодня рождественское настроение доставят прямо к твоей двери.'], 'g16.badge': 'Доставка: сегодня', 'g17.day': 'День 3 · 17 декабря', 'g17.title': 'Раздень меня зимой', 'g17.text': ['Сегодня у нас игра «Раздень меня зимой».', 'Представь, что ты не в Африке, где жарко, а в Беларуси, где холодно. И ты хочешь меня раздеть, чтобы добраться до самого вкусного…', 'Но это зима — и на мне очень много одежды. Нажимай.'], 'g17.tap': 'Нажми, чтобы снять', 'g17.left': 'осталось', 'g17.items': ['Куртка', 'Шапка', 'Сапог', 'Второй сапог', 'Байка', 'Майка', 'Штаны'], 'g17.doneT': 'Добрался!', 'g17.berry': 'Перейти к сладкому', 'g17.start': 'Начать игру', 'g17.hint': 'Пришли клубничку в Telegram, чтобы получить свой десерт', 'g17.soon': 'Скоро…', 'g17.done': 'Стоило того, чтобы померзнуть?', 'gift.open': 'Я готов стать подарком!', 'gift.mon': 'дек', 'adv.d': 'дней', 'adv.h': 'часов', 'adv.m': 'минут', 'adv.s': 'секунд', 'adv.wait': 'Ещё не время, жди', 'adv.until': 'до открытия календаря', 'adv.next': 'до следующего окошка', 'adv.done': 'все окошки уже открыты', 'adv.day': d => `${d} декабря`, 'foot.wl': 'виш-лист 2026', 'card.of': (i, n) => `Карточка ${i} из ${n}`
   },
   en: {
     'doc.title': 'My wishlist', 'aria.sections': 'Sections', 'aria.lang': 'Language', 'tab.wish': 'My wishlist', 'tab.dreams': 'My dreams', 'tab.date': 'Our date', 'tab.adv': 'Advent calendar', 'tab.adv.s': 'Advent', 'tab.wish.s': 'Wishlist', 'tab.dreams.s': 'Dreams', 'tab.date.s': 'Our date',
@@ -833,7 +865,7 @@ const UI = {
     'steps': ['Tap “Go to payment”', 'Choose a gift card or a plan', 'Paste my email as the recipient', 'Send me a screenshot — and I’ll be over the moon'],
     'd.my': 'MY', 'd.dreams': 'dreams', 'd.band': 'BIG & BOLD', 'd.hand1': 'dream big —', 'd.hand2': 'life’s too short', 'd.hand3': 'TO DREAM SMALL!',
     'd.lead': 'collecting dreams so I can tick off every single one', 'd.board': 'Dream board', 't.when': 'When', 't.seat': 'Seat',
-    'foot.thanks': 'thank you for being here<br>and for speaking my love language', 'sur.btn': 'This is the surprise button', 'adv.back': 'back', 'adv.script': 'advent', 'adv.title': 'ADVENT CALENDAR', 'adv.first': 'The first window opens on December 15', 'gift.day': 'Day 1 · December 15', 'gift.title': 'A sticker pack made of us', 'gift.text': 'Tap the button and they’ll jump right into your Telegram.', 'gift.btn': 'Add to Telegram', 'gift.close': 'Close', 'g16.day': 'Day 2 · December 16', 'g16.title': 'Christmas is on its way', 'g16.text': ['Christmas spirit doesn’t just show up on its own — we create it.', 'And I really want to create a little bit of Christmas for you and your home.', 'So today, Christmas will be delivered right to your door.'], 'g16.badge': 'Delivery: today', 'gift.open': 'I’m ready to be gifted!', 'gift.mon': 'Dec', 'adv.d': 'days', 'adv.h': 'hours', 'adv.m': 'minutes', 'adv.s': 'seconds', 'adv.wait': 'Not yet — wait for it', 'adv.until': 'until the calendar opens', 'adv.next': 'until the next window', 'adv.done': 'all windows are open', 'adv.day': d => `December ${d}`, 'foot.wl': 'wishlist 2026', 'card.of': (i, n) => `Card ${i} of ${n}`
+    'foot.thanks': 'thank you for being here<br>and for speaking my love language', 'sur.btn': 'This is the surprise button', 'adv.back': 'back', 'adv.script': 'advent', 'adv.title': 'ADVENT CALENDAR', 'adv.first': 'The first window opens on December 15', 'gift.day': 'Day 1 · December 15', 'gift.title': 'A sticker pack made of us', 'gift.text': 'Tap the button and they’ll jump right into your Telegram.', 'gift.btn': 'Add to Telegram', 'gift.close': 'Close', 'g16.day': 'Day 2 · December 16', 'g16.title': 'Christmas is on its way', 'g16.text': ['Christmas spirit doesn’t just show up on its own — we create it.', 'And I really want to create a little bit of Christmas for you and your home.', 'So today, Christmas will be delivered right to your door.'], 'g16.badge': 'Delivery: today', 'g17.day': 'Day 3 · December 17', 'g17.title': 'Undress me in winter', 'g17.text': ['Today’s game is called “Undress me in winter”.', 'Imagine you’re not in Africa where it’s hot, but in Belarus where it’s freezing. And you want to undress me to get to the best part…', 'But it’s winter — and I’m wearing a LOT of clothes. Start tapping.'], 'g17.tap': 'Tap to take something off', 'g17.left': 'left', 'g17.items': ['Jacket', 'Hat', 'Boot', 'Other boot', 'Hoodie', 'Top', 'Pants'], 'g17.doneT': 'You made it!', 'g17.berry': 'Skip to dessert', 'g17.start': 'Start the game', 'g17.hint': 'Send me a strawberry on Telegram to get your dessert', 'g17.soon': 'Soon…', 'g17.done': 'Worth freezing for?', 'gift.open': 'I’m ready to be gifted!', 'gift.mon': 'Dec', 'adv.d': 'days', 'adv.h': 'hours', 'adv.m': 'minutes', 'adv.s': 'seconds', 'adv.wait': 'Not yet — wait for it', 'adv.until': 'until the calendar opens', 'adv.next': 'until the next window', 'adv.done': 'all windows are open', 'adv.day': d => `December ${d}`, 'foot.wl': 'wishlist 2026', 'card.of': (i, n) => `Card ${i} of ${n}`
   }
 };
 // ================================================
@@ -1121,7 +1153,10 @@ const ADV_COLORS = ['pink', 'lilac', 'mint', 'butter', 'sky', 'peach'];
 const ADV_GIFTS = {
   15: { kind: 'stickers', url: 'https://t.me/addstickers/ToMasha7',
         stickers: ['i_love_you_bolshe', 'surf_therapy', 'ceo_mode', 'pooped', 'potato_mode', 'love_kisses_cuddles'] },
-  16: { kind: 'delivery' }
+  16: { kind: 'delivery' },
+  17: { kind: 'undress', video: 'img/d17/undress.mp4', poster: 'img/d17/undress-poster.jpg',
+        stops: [1.3, 2.1, 2.9, 3.7, 4.35, 5.1, 9.1], berryAt: 6.75 /* final pose: strawberry appears here */,
+        next: '' /* Telegram link for the strawberry, e.g. https://t.me/+XXXX */ }
 };
 const DOOR_SVG = `<svg class="door-art" viewBox="0 0 360 300" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9578C"/><stop offset="1" stop-color="#B8285E"/></linearGradient></defs><ellipse cx="180" cy="286" rx="170" ry="10" fill="#E9DDF2"/><rect x="112" y="40" width="136" height="242" rx="12" fill="#F4ECF8"/><rect x="122" y="50" width="116" height="232" rx="9" fill="url(#dg)"/><rect x="136" y="66" width="88" height="80" rx="44" fill="#FFE7A8" opacity=".9"/><path d="M180 66v80M136 106h88" stroke="#C2407A" stroke-width="4"/><rect x="136" y="170" width="88" height="96" rx="7" fill="#fff" opacity=".14"/><circle cx="224" cy="178" r="6" fill="#F6C453"/><g transform="translate(64 262) scale(1.0)"><path d="M0-120L44-50H22L58 10H-58L-22-50H-44z" fill="#5FB088"/><rect x="-7" y="10" width="14" height="16" rx="3" fill="#9A5A34"/><path d="M0-132l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#F6C453"/><g><circle cx="-14" cy="-60" r="5" fill="#FF8CBF"/><circle cx="16" cy="-30" r="5" fill="#FFE08A"/><circle cx="-24" cy="-6" r="5" fill="#B49AF0"/><circle cx="24" cy="0" r="5" fill="#FF8CBF"/><circle cx="4" cy="-84" r="4" fill="#7FD0FF"/></g><path d="M-30-40c20 8 40 8 54 0M-46-8c28 10 62 10 90 0" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none" opacity=".8"/></g><g transform="translate(30 276) scale(0.62)"><path d="M0-120L44-50H22L58 10H-58L-22-50H-44z" fill="#3F9A72"/><rect x="-7" y="10" width="14" height="16" rx="3" fill="#9A5A34"/><path d="M0-132l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#F6C453"/><g><circle cx="-14" cy="-60" r="5" fill="#FF8CBF"/><circle cx="16" cy="-30" r="5" fill="#FFE08A"/><circle cx="-24" cy="-6" r="5" fill="#B49AF0"/><circle cx="24" cy="0" r="5" fill="#FF8CBF"/><circle cx="4" cy="-84" r="4" fill="#7FD0FF"/></g><path d="M-30-40c20 8 40 8 54 0M-46-8c28 10 62 10 90 0" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none" opacity=".8"/></g><g transform="translate(296 262) scale(1.05)"><path d="M0-120L44-50H22L58 10H-58L-22-50H-44z" fill="#4FA67E"/><rect x="-7" y="10" width="14" height="16" rx="3" fill="#9A5A34"/><path d="M0-132l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#F6C453"/><g><circle cx="-14" cy="-60" r="5" fill="#FF8CBF"/><circle cx="16" cy="-30" r="5" fill="#FFE08A"/><circle cx="-24" cy="-6" r="5" fill="#B49AF0"/><circle cx="24" cy="0" r="5" fill="#FF8CBF"/><circle cx="4" cy="-84" r="4" fill="#7FD0FF"/></g><path d="M-30-40c20 8 40 8 54 0M-46-8c28 10 62 10 90 0" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none" opacity=".8"/></g><g transform="translate(334 278) scale(0.6)"><path d="M0-120L44-50H22L58 10H-58L-22-50H-44z" fill="#6FC49A"/><rect x="-7" y="10" width="14" height="16" rx="3" fill="#9A5A34"/><path d="M0-132l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#F6C453"/><g><circle cx="-14" cy="-60" r="5" fill="#FF8CBF"/><circle cx="16" cy="-30" r="5" fill="#FFE08A"/><circle cx="-24" cy="-6" r="5" fill="#B49AF0"/><circle cx="24" cy="0" r="5" fill="#FF8CBF"/><circle cx="4" cy="-84" r="4" fill="#7FD0FF"/></g><path d="M-30-40c20 8 40 8 54 0M-46-8c28 10 62 10 90 0" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none" opacity=".8"/></g><g transform="translate(92 286)"><rect x="-17.0" y="-26" width="34" height="26" rx="4" fill="#FF8CBF"/><rect x="-20.0" y="-33" width="40" height="9" rx="3" fill="#FF8CBF"/><rect x="-4" y="-33" width="8" height="33" fill="#F6C453"/><path d="M0 -33c-10-12-20-6-12 0zM0 -33c10-12 20-6 12 0z" fill="#F6C453"/></g><g transform="translate(58 288)"><rect x="-12.0" y="-18" width="24" height="18" rx="4" fill="#B49AF0"/><rect x="-15.0" y="-25" width="30" height="9" rx="3" fill="#B49AF0"/><rect x="-4" y="-25" width="8" height="25" fill="#FF8CBF"/><path d="M0 -25c-10-12-20-6-12 0zM0 -25c10-12 20-6 12 0z" fill="#FF8CBF"/></g><g transform="translate(124 288)"><rect x="-9.0" y="-14" width="18" height="14" rx="4" fill="#FFE08A"/><rect x="-12.0" y="-21" width="24" height="9" rx="3" fill="#FFE08A"/><rect x="-4" y="-21" width="8" height="21" fill="#C2407A"/><path d="M0 -21c-10-12-20-6-12 0zM0 -21c10-12 20-6 12 0z" fill="#C2407A"/></g><g transform="translate(268 286)"><rect x="-16.0" y="-28" width="32" height="28" rx="4" fill="#7FD0FF"/><rect x="-19.0" y="-35" width="38" height="9" rx="3" fill="#7FD0FF"/><rect x="-4" y="-35" width="8" height="35" fill="#FF8CBF"/><path d="M0 -35c-10-12-20-6-12 0zM0 -35c10-12 20-6 12 0z" fill="#FF8CBF"/></g><g transform="translate(304 288)"><rect x="-13.0" y="-18" width="26" height="18" rx="4" fill="#FF9A7A"/><rect x="-16.0" y="-25" width="32" height="9" rx="3" fill="#FF9A7A"/><rect x="-4" y="-25" width="8" height="25" fill="#FFF3C4"/><path d="M0 -25c-10-12-20-6-12 0zM0 -25c10-12 20-6 12 0z" fill="#FFF3C4"/></g><g transform="translate(240 288)"><rect x="-8.0" y="-13" width="16" height="13" rx="4" fill="#C8F2E6"/><rect x="-11.0" y="-20" width="22" height="9" rx="3" fill="#C8F2E6"/><rect x="-4" y="-20" width="8" height="20" fill="#8F6FE0"/><path d="M0 -20c-10-12-20-6-12 0zM0 -20c10-12 20-6 12 0z" fill="#8F6FE0"/></g><g fill="#fff"><path d="M180 12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M104 30l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><circle cx="260" cy="26" r="3"/><circle cx="20" cy="140" r="2.5"/><circle cx="344" cy="150" r="2.5"/></g></svg>`;
 const ADV_SIZES = ['m', 's', 'l', 's', 'm', 'l', 'm', 's', 'l', 'm', 's', 'm', 'l', 's', 'm', 'l', 'm'];
@@ -1187,7 +1222,18 @@ function openGift(day, gift, from) {
   }).join('');
   ov.innerHTML = `${flyers}<div class="sheet" tabindex="-1">
     <button type="button" class="sheet-x" aria-label="${esc(t('gift.close'))}">×</button>
-    ${gift.kind === 'delivery' ? `<div class="sheet-tag">${esc(t('g16.day'))}</div>
+    ${gift.kind === 'undress' ? `<div class="sheet-tag">${esc(t('g17.day'))}</div>
+    <h3>${esc(t('g17.title'))}</h3>
+    ${t('g17.text').map(x => `<p class="g16p">${esc(x)}</p>`).join('')}
+    <button class="und-start" type="button">${esc(t('g17.start'))}</button>
+    <div class="und" role="button" tabindex="0" aria-label="${esc(t('g17.tap'))}" hidden>
+      <video src="${esc(gift.video)}" poster="${esc(gift.poster)}" muted playsinline preload="auto"></video>
+      <div class="und-hint">${esc(t('g17.tap'))}</div>
+      <div class="und-count"><b>7</b> ${esc(t('g17.left'))}</div>
+      <div class="und-dots">${gift.stops.map(() => '<i></i>').join('')}</div>
+      <a class="berry" href="${esc(gift.next || 'https://t.me/share/url?url=' + encodeURIComponent('🍓'))}" target="_blank" rel="noopener" hidden><img src="img/strawberries.png" alt=""><span><b>${esc(t('g17.berry'))}</b><small>${esc(t('g17.hint'))}</small></span></a>
+    </div>
+    <div class="und-end" hidden><b>${esc(t('g17.doneT'))}</b><span>${esc(t('g17.done'))}</span></div>` : gift.kind === 'delivery' ? `<div class="sheet-tag">${esc(t('g16.day'))}</div>
     ${DOOR_SVG}
     <h3>${esc(t('g16.title'))}</h3>
     ${t('g16.text').map(x => `<p class="g16p">${esc(x)}</p>`).join('')}
@@ -1203,6 +1249,32 @@ function openGift(day, gift, from) {
   const esc_ = e => { if (e.key === 'Escape') close(); };
   document.addEventListener('keydown', esc_);
   ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.sheet-x')) close(); });
+  const und = ov.querySelector('.und');
+  if (und) {
+    const startBtn = ov.querySelector('.und-start');
+    startBtn.addEventListener('click', () => { startBtn.remove(); und.hidden = false; und.focus({ preventScroll: true }); und.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    const v = und.querySelector('video'), items = t('g17.items'), dots = und.querySelectorAll('.und-dots i');
+    let step = 0, busy = false;
+    const watch = () => { if (step >= gift.stops.length && v.currentTime >= (gift.berryAt || 0)) finish(); if (v.currentTime >= gift.stops[step - 1] || v.ended) { v.pause(); if (!v.ended) v.currentTime = gift.stops[step - 1]; busy = false; if (v.ended || step >= gift.stops.length) finish(); return; } requestAnimationFrame(watch); };
+    let fin = false;
+    const berry = und.querySelector('.berry');
+    berry.addEventListener('click', e => { e.stopPropagation(); notify('Том нажал на клубничку и идёт в Telegram (окошко 17)', 'strawberry', true);  });
+    const finish = () => { if (fin) return; fin = true; berry.hidden = false; und.classList.add('done'); ov.querySelector('.und-end').hidden = false; notify('Том раздел тебя до конца в игре «Раздень меня зимой» (окошко 17)', 'fire', true); };
+    const peel = () => {
+      if (busy || step >= gift.stops.length) return;
+      busy = true; step++;
+      const chip = document.createElement('div'); chip.className = 'und-chip'; chip.textContent = '− ' + items[step - 1];
+      chip.style.left = (30 + Math.random() * 40) + '%'; und.appendChild(chip); setTimeout(() => chip.remove(), 1600);
+      dots[step - 1].classList.add('on');
+      und.querySelector('.und-count b').textContent = gift.stops.length - step;
+      und.classList.add('started');
+      const pr = v.play(); if (pr) pr.then(() => requestAnimationFrame(watch)).catch(() => { busy = false; }); else requestAnimationFrame(watch);
+      if (step === gift.stops.length) v.addEventListener('ended', () => { busy = false; finish(); }, { once: true });
+      if (step === 1) notify('Том начал игру «Раздень меня зимой» (окошко 17)', 'snowflake');
+    };
+    und.addEventListener('click', peel);
+    und.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); peel(); } });
+  }
   const tg = ov.querySelector('.tg-btn'); if (tg) tg.addEventListener('click', () => notify('Том нажал «Add to Telegram» и забирает стикер-пак (окошко ' + day + ' декабря)', 'tada', true));
   setTimeout(() => ov.querySelector('.sheet').focus(), 50);
 }
