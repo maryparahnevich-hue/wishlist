@@ -449,6 +449,9 @@ footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-s
 @keyframes flyOut{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:0}15%{opacity:1}70%{transform:translate(var(--tx),var(--ty)) scale(1.15) rotate(var(--r))}85%{transform:translate(var(--tx),var(--ty)) scale(.94) rotate(var(--r))}100%{transform:translate(var(--tx),var(--ty)) scale(1) rotate(var(--r))}}
 .sheet{position:relative;z-index:102;width:min(440px,100%);padding:30px 26px 26px;border-radius:28px;text-align:center;background:#FFFDF8;box-shadow:0 30px 60px -20px rgba(40,10,60,.55);outline:2px dashed rgba(194,64,122,.35);outline-offset:-12px;animation:sheetIn .6s .35s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes sheetIn{from{transform:translateY(40px) scale(.85) rotate(-3deg);opacity:0}}
+.sheet-music{position:absolute;left:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:#F4ECF8;color:#9A86AA;font:700 20px/1 'Manrope',sans-serif;cursor:pointer;text-decoration:line-through}
+.sheet-music.on{background:#FFE9A8;color:#C2407A;text-decoration:none;animation:mbeat .6s ease-in-out infinite alternate}
+@keyframes mbeat{to{transform:scale(1.1) rotate(-8deg)}}
 .sheet-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:#F4ECF8;color:#3A2350;font:700 24px/1 'Manrope',sans-serif;cursor:pointer}
 .sheet-tag{display:inline-block;padding:6px 12px;border-radius:999px;background:#FFE9A8;color:#8A5A10;font:800 12px/1 'Manrope',sans-serif}
 .sheet h3{margin:12px 0 6px;font:800 clamp(22px,3vw,28px)/1.15 'Unbounded',sans-serif;color:#3A2350;letter-spacing:-.02em;text-wrap:balance}
@@ -555,6 +558,62 @@ footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-s
 @keyframes berryBuzz{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-12deg) scale(1.08)}65%{transform:rotate(12deg) scale(1.08)}70%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}80%{transform:rotate(-4deg)}85%{transform:rotate(0)}}
 @media(prefers-reduced-motion:reduce){.berry,.berry::before{animation:none}}
 .berry[hidden],.und-end[hidden],.und[hidden]{display:none}
+.orn-cap{background:linear-gradient(90deg,#9A6A1E,#FFE9A0 35%,#E7B84A 60%,#9A6A1E)!important;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.3)}
+.orn-cap::before{content:"";position:absolute;left:50%;top:-55%;width:46%;aspect-ratio:1;transform:translateX(-50%);border:2px solid #E7B84A;border-radius:50%}
+.orn-bow{position:absolute;left:50%;top:-17%;width:46%;aspect-ratio:3/2;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cpath d='M30 18C22 4 6 2 4 12c-2 9 12 12 26 6zM30 18c8-14 24-16 26-6 2 9-12 12-26 6z' fill='%23D93A3A' stroke='%23A0222A' stroke-width='1.5'/%3E%3Cpath d='M28 19l-9 19 7-3 3 5 2-20zM32 19l9 19-7-3-3 5-2-20z' fill='%23E9505A' stroke='%23A0222A' stroke-width='1.2'/%3E%3Ccircle cx='30' cy='18' r='5' fill='%23F25C66' stroke='%23A0222A' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;z-index:3;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.orn-rim{position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;background:repeating-conic-gradient(from 0deg,#FFF1B8 0 4deg,transparent 4deg 18deg);-webkit-mask:radial-gradient(circle,transparent 0 80%,#000 81% 87%,transparent 88%);mask:radial-gradient(circle,transparent 0 80%,#000 81% 87%,transparent 88%);animation:orim 8s linear infinite}
+@keyframes orim{to{transform:rotate(360deg)}}
+.orn-tw{position:absolute;right:-8%;top:8%;width:26%;aspect-ratio:1;z-index:3;pointer-events:none;background:radial-gradient(circle,#fff 0 12%,transparent 14%),conic-gradient(from 45deg,transparent 0 20deg,#FFF6C8 20deg 25deg,transparent 25deg 110deg,#FFF6C8 110deg 115deg,transparent 115deg 200deg,#FFF6C8 200deg 205deg,transparent 205deg 290deg,#FFF6C8 290deg 295deg,transparent 295deg);-webkit-mask:radial-gradient(circle,#000 0 45%,transparent 50%);mask:radial-gradient(circle,#000 0 45%,transparent 50%);animation:otw 2.4s ease-in-out var(--d) infinite;opacity:0}
+@keyframes otw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.orn-ph{border-width:4px!important;box-shadow:0 0 0 2px #FFE08A,0 0 14px 2px color-mix(in srgb,var(--c) 70%,transparent),0 8px 14px -6px rgba(20,10,40,.6)!important}
+.orn.seen .orn-ph{border-color:var(--c)!important}
+.oz-ball .orn-tw{width:18%}
+.oz-ball .orn-ph{border-width:8px!important}.oz-ball .orn-bow{width:32%;top:-12%}
+.orn::before{background:linear-gradient(#FFE08A,#E7B84A)!important;width:2px!important}
+@media(prefers-reduced-motion:reduce){.orn-rim,.orn-tw{animation:none}}
+.xcard{position:relative;margin:16px -10px 0;padding:18px 6px 12px;border-radius:24px;background:radial-gradient(90% 60% at 50% 18%,#6A4AA8 0%,#3B2770 55%,#24184A 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 18px 34px -18px rgba(36,24,74,.8);overflow:hidden}
+.xcard::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 1.6px,transparent 2.2px) 7px 13px/53px 61px,radial-gradient(circle,rgba(255,255,255,.8) 1.1px,transparent 1.6px) 29px 3px/41px 47px,radial-gradient(circle,rgba(255,255,255,.6) 2.4px,transparent 3px) 17px 31px/89px 97px;opacity:.75;animation:xsnow 14s linear infinite;pointer-events:none}
+@keyframes xsnow{to{background-position:20px 623px,9px 473px,47px 613px}}
+.xtree{position:relative;width:min(400px,100%);margin:0 auto;aspect-ratio:400/520}
+.tree-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tree-art .tl{animation:tblink 1.6s ease-in-out infinite}
+@keyframes tblink{50%{opacity:.3}}
+.tree-art .tstar{transform-origin:200px 52px;animation:tstar 3s ease-in-out infinite}
+.tree-art .thalo{transform-origin:200px 52px;animation:thalo 3s ease-in-out infinite}
+@keyframes thalo{50%{transform:scale(1.25);opacity:.7}}
+@keyframes tstar{50%{transform:scale(1.12) rotate(8deg)}}
+.orn{position:absolute;width:18%;aspect-ratio:1;margin:0;padding:0;border:0;background:none;cursor:pointer;transform:translate(-50%,-30%);transform-origin:50% -18%;animation:oswing 3.2s ease-in-out var(--d) infinite;-webkit-tap-highlight-color:transparent}
+.orn::before{content:"";position:absolute;left:50%;top:-22%;width:1.5px;height:24%;background:rgba(255,230,160,.8);transform:translateX(-50%)}
+@keyframes oswing{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+.orn-cap{position:absolute;left:50%;top:-7%;width:26%;height:13%;transform:translateX(-50%);border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#B98A2E,#FFE08A 50%,#B98A2E);z-index:2}
+.orn-ph{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:3px solid var(--c);box-shadow:0 6px 12px -4px rgba(40,20,60,.5),inset 0 0 0 2px rgba(255,255,255,.35);background:var(--c)}
+.orn-ph img,.orn-ph video{width:100%;height:100%;object-fit:cover;display:block}
+.orn-play{position:absolute;right:12%;bottom:12%;width:24%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.9);z-index:1}.orn-play::after{content:"";position:absolute;left:38%;top:28%;border-left:7px solid #C2407A;border-top:5px solid transparent;border-bottom:5px solid transparent;transform:scale(.8)}
+.orn-ph::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.55) 0 5%,rgba(255,255,255,0) 15%),radial-gradient(circle at 50% 50%,transparent 70%,rgba(0,0,0,.18) 100%)}
+.orn:hover .orn-ph,.orn:focus-visible .orn-ph{transform:scale(1.1)}
+.orn .orn-ph{transition:transform .25s}
+.orn:focus-visible{outline:none}.orn:focus-visible .orn-ph{outline:3px solid #5A3A72;outline-offset:2px}
+.orn.seen .orn-ph{border-color:#fff;box-shadow:0 0 0 2px var(--c),0 6px 12px -4px rgba(40,20,60,.5)}
+.orn.seen::after{content:"❤";position:absolute;right:-6%;bottom:-4%;width:34%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#fff;color:#E9578C;font-size:10px;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.2);z-index:3}
+.xcount{position:relative;margin-top:4px;font:700 12px/1 'Manrope',sans-serif;color:rgba(255,255,255,.8)}.xcount b{color:#FFD86A}
+.sheet p.xend{margin-top:12px;font-weight:800;color:#C2407A}
+.orn-zoom{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;cursor:pointer;background:rgba(40,16,60,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:background .45s,backdrop-filter .45s,-webkit-backdrop-filter .45s}
+.orn-zoom.in{background:rgba(40,16,60,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.oz-ball{position:relative;width:min(80vw,340px);aspect-ratio:1;--c:#E9578C;transition:transform .55s cubic-bezier(.2,1.25,.35,1)}
+.oz-ball .orn-ph{border-width:7px}
+.oz-ball .orn-cap{top:-6%;width:22%;height:9%}
+.orn-zoom.in .oz-ball{animation:ozfloat 3s ease-in-out .6s infinite}
+@keyframes ozfloat{50%{translate:0 -8px;rotate:2deg}}
+.oz-sp{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;opacity:0;pointer-events:none}
+.orn-zoom.in .oz-sp{animation:ozsp .9s ease-out both}
+@keyframes ozsp{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}}
+.oz-card{max-width:320px;padding:16px 20px 14px;border-radius:20px;background:#FFFDF8;text-align:center;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);opacity:0;transform:translateY(18px) scale(.96);transition:opacity .35s .3s,transform .45s .3s cubic-bezier(.2,1.3,.4,1)}
+.orn-zoom.in .oz-card{opacity:1;transform:none}
+.orn-zoom.out .oz-card{transition-delay:0s;transition-duration:.2s}
+.oz-card small{display:block;font:800 11px/1 'Unbounded',sans-serif;letter-spacing:.04em;color:#C2407A;text-transform:uppercase}
+.oz-card p{margin:10px 0 0;font:700 17px/1.35 'Manrope',sans-serif;color:#3A2350}
+.oz-hint{display:block;margin-top:10px;font:600 11px/1 'Manrope',sans-serif;color:#9A86AA}
+@media(prefers-reduced-motion:reduce){.orn,.orn-zoom.in .oz-ball,.tree-art .tl,.tree-art .tstar,.xcard::before{animation:none}.oz-ball{transition-duration:.01s}}
 .und-start{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 4px;min-height:54px;padding:12px 30px;border:0;border-radius:999px;background:linear-gradient(180deg,#F26A9E,#C2407A);color:#fff;font:800 16px/1 'Unbounded',sans-serif;cursor:pointer;box-shadow:0 14px 26px -12px rgba(194,64,122,.8);animation:berryBuzz 2.2s ease-in-out infinite}
 .und-start:focus-visible{outline:3px solid #5A3A72;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.und-start{animation:none}}
@@ -848,7 +907,7 @@ const UI = {
     'steps': ['Нажми «Перейти к оплате»', 'Выбери подарочный сертификат или тариф', 'В поле получателя вставь мой email', 'Пришли мне скрин — и я счастлива'],
     'd.my': 'МОИ', 'd.dreams': 'мечты', 'd.band': 'БОЛЬШИЕ И СМЕЛЫЕ', 'd.hand1': 'мечтать не вредно —', 'd.hand2': 'вредно', 'd.hand3': 'НЕ МЕЧТАТЬ!',
     'd.lead': 'коллекционирую мечты, чтобы однажды поставить галочку на каждой', 'd.board': 'Доска мечт', 't.when': 'Когда', 't.seat': 'Место',
-    'foot.thanks': 'спасибо, что ты рядом<br>и понимаешь мой язык любви', 'sur.btn': 'Это кнопка сюрприз', 'adv.back': 'назад', 'adv.script': 'адвент', 'adv.title': 'АДВЕНТ-КАЛЕНДАРЬ', 'adv.first': 'Первое окошко будет доступно 15 декабря', 'gift.day': 'День 1 · 15 декабря', 'gift.title': 'Стикер-пак из нас двоих', 'gift.text': 'Нажми на кнопку — и они прыгнут прямо в твой Telegram.', 'gift.btn': 'Добавить в Telegram', 'gift.close': 'Закрыть', 'g16.day': 'День 2 · 16 декабря', 'g16.title': 'Рождество уже в пути', 'g16.text': ['Рождественское настроение не приходит само — мы его создаём.', 'И мне очень хочется создать немного Рождества для тебя и твоего дома.', 'Поэтому сегодня рождественское настроение доставят прямо к твоей двери.'], 'g16.badge': 'Доставка: сегодня', 'g17.day': 'День 3 · 17 декабря', 'g17.title': 'Раздень меня зимой', 'g17.text': ['Сегодня у нас игра «Раздень меня зимой».', 'Представь, что ты не в Африке, где жарко, а в Беларуси, где холодно. И ты хочешь меня раздеть, чтобы добраться до самого вкусного…', 'Но это зима — и на мне очень много одежды. Нажимай.'], 'g17.tap': 'Нажми, чтобы снять', 'g17.left': 'осталось', 'g17.items': ['Куртка', 'Шапка', 'Сапог', 'Второй сапог', 'Байка', 'Майка', 'Штаны'], 'g17.doneT': 'Добрался!', 'g17.berry': 'Перейти к сладкому', 'g17.start': 'Начать игру', 'g17.hint': 'Пришли клубничку в Telegram, чтобы получить свой десерт', 'g17.soon': 'Скоро…', 'g17.done': 'Стоило того, чтобы померзнуть?', 'gift.open': 'Я готов стать подарком!', 'gift.mon': 'дек', 'adv.d': 'дней', 'adv.h': 'часов', 'adv.m': 'минут', 'adv.s': 'секунд', 'adv.wait': 'Ещё не время, жди', 'adv.until': 'до открытия календаря', 'adv.next': 'до следующего окошка', 'adv.done': 'все окошки уже открыты', 'adv.day': d => `${d} декабря`, 'foot.wl': 'виш-лист 2026', 'card.of': (i, n) => `Карточка ${i} из ${n}`
+    'foot.thanks': 'спасибо, что ты рядом<br>и понимаешь мой язык любви', 'sur.btn': 'Это кнопка сюрприз', 'adv.back': 'назад', 'adv.script': 'адвент', 'adv.title': 'АДВЕНТ-КАЛЕНДАРЬ', 'adv.first': 'Первое окошко будет доступно 15 декабря', 'gift.day': 'День 1 · 15 декабря', 'gift.title': 'Стикер-пак из нас двоих', 'gift.text': 'Нажми на кнопку — и они прыгнут прямо в твой Telegram.', 'gift.btn': 'Добавить в Telegram', 'gift.close': 'Закрыть', 'g16.day': 'День 2 · 16 декабря', 'g16.title': 'Рождество уже в пути', 'g16.text': ['Рождественское настроение не приходит само — мы его создаём.', 'И мне очень хочется создать немного Рождества для тебя и твоего дома.', 'Поэтому сегодня рождественское настроение доставят прямо к твоей двери.'], 'g16.badge': 'Доставка: сегодня', 'g17.day': 'День 3 · 17 декабря', 'g17.title': 'Раздень меня зимой', 'g17.text': ['Сегодня у нас игра «Раздень меня зимой».', 'Представь, что ты не в Африке, где жарко, а в Беларуси, где холодно. И ты хочешь меня раздеть, чтобы добраться до самого вкусного…', 'Но это зима — и на мне очень много одежды. Нажимай.'], 'g17.tap': 'Нажми, чтобы снять', 'g17.left': 'осталось', 'g17.items': ['Куртка', 'Шапка', 'Сапог', 'Второй сапог', 'Байка', 'Майка', 'Штаны'], 'g17.doneT': 'Добрался!', 'g17.berry': 'Перейти к сладкому', 'g18.day': 'День 4 · 18 декабря', 'g18.title': 'Ёлка наших моментов', 'g18.text': 'На каждом шарике — мы. Нажимай на них по одному: в каждом спрятана причина, почему я тебя люблю.', 'g18.ball': 'Шарик', 'g18.music': 'Музыка', 'g18.opened': 'Открыто', 'g18.reason': 'Причина', 'g18.back': 'нажми, чтобы повесить обратно', 'g18.end': 'И это далеко не все причины ❤', 'g18.reasons': ['Я люблю тебя, когда ты терпеливо объясняешь мне теоретическую базу, а я могу бесконечно смотреть на тебя в этот момент.', 'Я люблю делить с тобой увлечения, и мне нравится, что наши гидрики сохнут рядом.', 'Я люблю тебя за поддержку во всём. Ты не говоришь «ты с ума сошла», ты говоришь «погнали».', 'Я люблю твою мужскую часть: ты можешь всё — поменять колесо посреди дороги, починить, решить. Для меня это очень много значит.', 'Я люблю тебя за то, что мы можем быть смешными друг перед другом.', 'Я люблю тебя, даже когда ты танцуешь как сумасшедший. Особенно когда.', 'Я люблю тебя за то, что ты умеешь создать уют даже посреди дикой природы.', 'Я люблю тебя за то, как ты заботишься обо мне.', 'Я люблю тебя за утренний кофе и люблю обниматься с тобой по утрам.', 'Я люблю тебя за то, что ты пробуждаешь во мне женскую энергию, и с тобой я чувствую себя сексуальной.', 'Я люблю тебя, потому что я влюбилась.'], 'g17.start': 'Начать игру', 'g17.hint': 'Пришли клубничку в Telegram, чтобы получить свой десерт', 'g17.soon': 'Скоро…', 'g17.done': 'Стоило того, чтобы померзнуть?', 'gift.open': 'Я готов стать подарком!', 'gift.mon': 'дек', 'adv.d': 'дней', 'adv.h': 'часов', 'adv.m': 'минут', 'adv.s': 'секунд', 'adv.wait': 'Ещё не время, жди', 'adv.until': 'до открытия календаря', 'adv.next': 'до следующего окошка', 'adv.done': 'все окошки уже открыты', 'adv.day': d => `${d} декабря`, 'foot.wl': 'виш-лист 2026', 'card.of': (i, n) => `Карточка ${i} из ${n}`
   },
   en: {
     'doc.title': 'My wishlist', 'aria.sections': 'Sections', 'aria.lang': 'Language', 'tab.wish': 'My wishlist', 'tab.dreams': 'My dreams', 'tab.date': 'Our date', 'tab.adv': 'Advent calendar', 'tab.adv.s': 'Advent', 'tab.wish.s': 'Wishlist', 'tab.dreams.s': 'Dreams', 'tab.date.s': 'Our date',
@@ -865,7 +924,7 @@ const UI = {
     'steps': ['Tap “Go to payment”', 'Choose a gift card or a plan', 'Paste my email as the recipient', 'Send me a screenshot — and I’ll be over the moon'],
     'd.my': 'MY', 'd.dreams': 'dreams', 'd.band': 'BIG & BOLD', 'd.hand1': 'dream big —', 'd.hand2': 'life’s too short', 'd.hand3': 'TO DREAM SMALL!',
     'd.lead': 'collecting dreams so I can tick off every single one', 'd.board': 'Dream board', 't.when': 'When', 't.seat': 'Seat',
-    'foot.thanks': 'thank you for being here<br>and for speaking my love language', 'sur.btn': 'This is the surprise button', 'adv.back': 'back', 'adv.script': 'advent', 'adv.title': 'ADVENT CALENDAR', 'adv.first': 'The first window opens on December 15', 'gift.day': 'Day 1 · December 15', 'gift.title': 'A sticker pack made of us', 'gift.text': 'Tap the button and they’ll jump right into your Telegram.', 'gift.btn': 'Add to Telegram', 'gift.close': 'Close', 'g16.day': 'Day 2 · December 16', 'g16.title': 'Christmas is on its way', 'g16.text': ['Christmas spirit doesn’t just show up on its own — we create it.', 'And I really want to create a little bit of Christmas for you and your home.', 'So today, Christmas will be delivered right to your door.'], 'g16.badge': 'Delivery: today', 'g17.day': 'Day 3 · December 17', 'g17.title': 'Undress me in winter', 'g17.text': ['Today’s game is called “Undress me in winter”.', 'Imagine you’re not in Africa where it’s hot, but in Belarus where it’s freezing. And you want to undress me to get to the best part…', 'But it’s winter — and I’m wearing a LOT of clothes. Start tapping.'], 'g17.tap': 'Tap to take something off', 'g17.left': 'left', 'g17.items': ['Jacket', 'Hat', 'Boot', 'Other boot', 'Hoodie', 'Top', 'Pants'], 'g17.doneT': 'You made it!', 'g17.berry': 'Skip to dessert', 'g17.start': 'Start the game', 'g17.hint': 'Send me a strawberry on Telegram to get your dessert', 'g17.soon': 'Soon…', 'g17.done': 'Worth freezing for?', 'gift.open': 'I’m ready to be gifted!', 'gift.mon': 'Dec', 'adv.d': 'days', 'adv.h': 'hours', 'adv.m': 'minutes', 'adv.s': 'seconds', 'adv.wait': 'Not yet — wait for it', 'adv.until': 'until the calendar opens', 'adv.next': 'until the next window', 'adv.done': 'all windows are open', 'adv.day': d => `December ${d}`, 'foot.wl': 'wishlist 2026', 'card.of': (i, n) => `Card ${i} of ${n}`
+    'foot.thanks': 'thank you for being here<br>and for speaking my love language', 'sur.btn': 'This is the surprise button', 'adv.back': 'back', 'adv.script': 'advent', 'adv.title': 'ADVENT CALENDAR', 'adv.first': 'The first window opens on December 15', 'gift.day': 'Day 1 · December 15', 'gift.title': 'A sticker pack made of us', 'gift.text': 'Tap the button and they’ll jump right into your Telegram.', 'gift.btn': 'Add to Telegram', 'gift.close': 'Close', 'g16.day': 'Day 2 · December 16', 'g16.title': 'Christmas is on its way', 'g16.text': ['Christmas spirit doesn’t just show up on its own — we create it.', 'And I really want to create a little bit of Christmas for you and your home.', 'So today, Christmas will be delivered right to your door.'], 'g16.badge': 'Delivery: today', 'g17.day': 'Day 3 · December 17', 'g17.title': 'Undress me in winter', 'g17.text': ['Today’s game is called “Undress me in winter”.', 'Imagine you’re not in Africa where it’s hot, but in Belarus where it’s freezing. And you want to undress me to get to the best part…', 'But it’s winter — and I’m wearing a LOT of clothes. Start tapping.'], 'g17.tap': 'Tap to take something off', 'g17.left': 'left', 'g17.items': ['Jacket', 'Hat', 'Boot', 'Other boot', 'Hoodie', 'Top', 'Pants'], 'g17.doneT': 'You made it!', 'g17.berry': 'Skip to dessert', 'g18.day': 'Day 4 · December 18', 'g18.title': 'Our memory tree', 'g18.text': 'Every bauble is us. Tap them one by one: each one hides a reason why I love you.', 'g18.ball': 'Bauble', 'g18.music': 'Music', 'g18.opened': 'Opened', 'g18.reason': 'Reason', 'g18.back': 'tap to hang it back', 'g18.end': 'And these are nowhere near all the reasons ❤', 'g18.reasons': ['I love you when you patiently explain the theory to me, and I could watch you forever in that moment.', 'I love sharing our passions, and I love that our wetsuits dry side by side.', 'I love you for supporting me in everything. You never say “you’re crazy”, you say “let’s go”.', 'I love the man in you: you can do anything — change a tyre in the middle of the road, fix it, sort it out. That means so much to me.', 'I love you because we can be silly in front of each other.', 'I love you even when you dance like a madman. Especially then.', 'I love you because you can make it cosy even in the middle of the wild.', 'I love you for the way you take care of me.', 'I love you for the morning coffee, and I love cuddling with you in the mornings.', 'I love you because you awaken my feminine energy, and with you I feel sexy.', 'I love you because I fell in love.'], 'g17.start': 'Start the game', 'g17.hint': 'Send me a strawberry on Telegram to get your dessert', 'g17.soon': 'Soon…', 'g17.done': 'Worth freezing for?', 'gift.open': 'I’m ready to be gifted!', 'gift.mon': 'Dec', 'adv.d': 'days', 'adv.h': 'hours', 'adv.m': 'minutes', 'adv.s': 'seconds', 'adv.wait': 'Not yet — wait for it', 'adv.until': 'until the calendar opens', 'adv.next': 'until the next window', 'adv.done': 'all windows are open', 'adv.day': d => `December ${d}`, 'foot.wl': 'wishlist 2026', 'card.of': (i, n) => `Card ${i} of ${n}`
   }
 };
 // ================================================
@@ -1156,8 +1215,76 @@ const ADV_GIFTS = {
   16: { kind: 'delivery' },
   17: { kind: 'undress', video: 'img/d17/undress.mp4', poster: 'img/d17/undress-poster.jpg',
         stops: [1.3, 2.1, 2.9, 3.7, 4.35, 5.1, 9.1], berryAt: 6.75 /* final pose: strawberry appears here */,
-        next: '' /* Telegram link for the strawberry, e.g. https://t.me/+XXXX */ }
+        next: '' /* Telegram link for the strawberry, e.g. https://t.me/+XXXX */ },
+  18: { kind: 'tree',
+        /* one entry per bauble, same order as g18.reasons; {img, video} plays a muted loop when zoomed */
+        photos: ['img/d18/01.jpg', 'img/d18/02.jpg', 'img/d18/03.jpg', 'img/d18/04.jpg', 'img/d18/05.jpg',
+                 { img: 'img/d18/06.jpg', video: 'img/d18/06.mp4' }, 'img/d18/07.jpg', 'img/d18/08.jpg',
+                 { img: 'img/d18/09.jpg', video: 'img/d18/09.mp4' }, 'img/d18/10.jpg', 'img/d18/11.jpg'] }
 };
+function jingleBells() {
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+  const ctx = new AC(), out = ctx.createGain(); out.gain.value = 0.4; out.connect(ctx.destination);
+  const B = 0.32, N = { C3: 130.8, D3: 146.8, F3: 174.6, G3: 196, C5: 523.3, D5: 587.3, E5: 659.3, F5: 698.5, G5: 784, C6: 1046.5 };
+  const A = 'E5 1 E5 1 E5 2 E5 1 E5 1 E5 2 E5 1 G5 1 C5 1.5 D5 .5 E5 4 F5 1 F5 1 F5 1.5 F5 .5 F5 1 E5 1 E5 1 E5 .5 E5 .5';
+  const mel = (A + ' E5 1 D5 1 D5 1 E5 1 D5 2 G5 2 ' + A + ' G5 1 G5 1 F5 1 D5 1 C5 4').trim().split(' ');
+  const bass = 'C3 C3 C3 C3 F3 C3 D3 G3 C3 C3 C3 C3 F3 C3 G3 C3'.split(' ');
+  // soft bell voice: sine partials with bell-like (inharmonic) ratios and long, gentle decay
+  const verb = ctx.createDelay(); verb.delayTime.value = .23; const fb = ctx.createGain(); fb.gain.value = .32; const wet = ctx.createGain(); wet.gain.value = .35;
+  verb.connect(fb).connect(verb); verb.connect(wet).connect(out);
+  const bellTone = (f, t, d, v) => [[1, 1], [2.01, .45], [3.01, .18], [4.17, .1], [5.43, .06]].forEach(([r, a]) => {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f * r;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + .004); g.gain.exponentialRampToValueAtTime(.0005, t + d / Math.sqrt(r));
+    o.connect(g); g.connect(out); g.connect(verb); o.start(t); o.stop(t + d + .1); });
+  const tinkle = t => [5274, 6272, 7040].forEach((f, k) => bellTone(f * (1 + (Math.random() - .5) * .01), t + k * .025, .35, .025));
+  const tone = (f, t, d, v) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .03); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(out); o.start(t); o.stop(t + d + .05); };
+  let next = ctx.currentTime + .15, timer = 0, on = true;
+  const loop = () => {
+    let t = next;
+    for (let i = 0; i < mel.length; i += 2) { const f = N[mel[i]], d = +mel[i + 1] * B; bellTone(f, t, 2.2, .32); bellTone(f * 2, t, 1.2, .08); t += d; }
+    bass.forEach((n, k) => { const tb = next + k * 4 * B; tone(N[n] * 2, tb, 3 * B, .1); tone(N[n] * 3, tb + 2 * B, 1.6 * B, .06); tinkle(tb + B); tinkle(tb + 3 * B); });
+    next = t + 2 * B; timer = setTimeout(loop, (next - ctx.currentTime - .3) * 1000);
+  };
+  loop();
+  return {
+    toggle() { on = !on; on ? ctx.resume() : ctx.suspend(); return on; },
+    stop() { clearTimeout(timer); ctx.close(); }
+  };
+}
+const ORN_POS = [[50, 21], [36, 35], [64, 36.5], [25, 49.5], [50, 47.5], [75, 50], [18, 64.5], [42, 62], [66, 64], [31, 77.5], [60, 78]];
+const ORN_COL = ['#E9578C', '#F2B33D', '#9B7BD6', '#D93A3A', '#F2B33D', '#E9578C', '#9B7BD6', '#D93A3A', '#F2B33D', '#E9578C', '#9B7BD6'];
+const TREE_SVG = (() => {
+  const cx = 200, tiers = [[330, 462, 100, 196, 9], [255, 388, 80, 172, 8], [185, 308, 58, 140, 7], [120, 232, 36, 104, 6], [62, 160, 0, 70, 5]];
+  const tier = ([yt, yb, wt, w, n]) => {
+    let d = `M${cx - wt} ${yt} L${cx + wt} ${yt} L${cx + w} ${yb}`, edge = `M${cx + w} ${yb}`;
+    const step = 2 * w / n;
+    for (let k = 0; k < n; k++) { const x0 = cx + w - k * step, x1 = x0 - step, seg = ` Q${x0 - step / 2} ${yb + 22} ${x1} ${yb}`; d += seg; edge += seg; }
+    return { d: d + ' Z', edge };
+  };
+  const T = tiers.map(tier);
+  const lights = [[150, 178], [196, 186], [244, 176], [122, 252], [176, 262], [232, 258], [284, 246], [100, 330], [160, 340], [222, 338], [292, 326], [82, 408], [148, 420], [214, 422], [282, 410], [322, 398]];
+  return `<svg class="tree-art" viewBox="0 0 400 520" aria-hidden="true"><defs>
+<linearGradient id="tgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BD49A"/><stop offset=".55" stop-color="#2E9E6A"/><stop offset="1" stop-color="#16704C"/></linearGradient>
+<linearGradient id="tgS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#062E22" stop-opacity="0"/><stop offset="1" stop-color="#062E22" stop-opacity=".38"/></linearGradient>
+<radialGradient id="tgH" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF3B0" stop-opacity=".95"/><stop offset=".45" stop-color="#FFE07A" stop-opacity=".35"/><stop offset="1" stop-color="#FFE07A" stop-opacity="0"/></radialGradient>
+<linearGradient id="tgStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1A6"/><stop offset=".5" stop-color="#FFC93A"/><stop offset="1" stop-color="#E39A12"/></linearGradient>
+<radialGradient id="tgG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+<linearGradient id="tgTr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A4A2A"/><stop offset=".5" stop-color="#A46A40"/><stop offset="1" stop-color="#6A3E22"/></linearGradient>
+</defs>
+<ellipse cx="200" cy="500" rx="190" ry="22" fill="#fff" opacity=".9"/>
+<ellipse cx="200" cy="496" rx="150" ry="12" fill="#DDE6FF" opacity=".8"/>
+<rect x="178" y="446" width="44" height="52" rx="8" fill="url(#tgTr)"/>
+${T.map(t => `<path d="${t.d}" fill="url(#tgA)"/><path d="${t.d}" fill="url(#tgS)"/><path d="${t.edge}" fill="none" stroke="#F4FBFF" stroke-width="5" stroke-linecap="round" opacity=".92"/>`).join('')}
+<g fill="none" stroke-linecap="round"><path d="M142 172 Q200 206 262 166" stroke="#FFD86A" stroke-width="6" stroke-dasharray=".1 10"/><path d="M110 248 Q206 292 296 236" stroke="#FFD86A" stroke-width="6" stroke-dasharray=".1 10"/><path d="M84 326 Q200 376 318 316" stroke="#FFD86A" stroke-width="6" stroke-dasharray=".1 10"/><path d="M66 404 Q206 456 338 392" stroke="#FFD86A" stroke-width="6" stroke-dasharray=".1 10"/></g>
+${lights.map(([x, y], i) => `<circle class="tl" cx="${x}" cy="${y}" r="9" fill="url(#tgG)" style="color:${['#FFE07A', '#FF8FBF', '#8FD8FF', '#C9A6FF'][i % 4]};animation-delay:${(i * .29 % 1.6).toFixed(2)}s"/>`).join('')}
+<g transform="translate(70 452)"><rect x="0" y="8" width="54" height="40" rx="5" fill="#E9578C"/><rect x="-3" y="0" width="60" height="14" rx="4" fill="#F27AA6"/><rect x="23" y="0" width="9" height="48" fill="#FFD86A"/><path d="M27 0 q-16 -16 -20 -4 q4 8 20 4 q16 -16 20 -4 q-4 8 -20 4" fill="#FFD86A"/></g>
+<g transform="translate(268 462)"><rect x="0" y="7" width="64" height="32" rx="5" fill="#9B7BD6"/><rect x="-3" y="0" width="70" height="12" rx="4" fill="#B79BEA"/><rect x="28" y="0" width="9" height="39" fill="#fff"/><path d="M32 0 q-15 -14 -19 -3 q4 7 19 3 q15 -14 19 -3 q-4 7 -19 3" fill="#fff"/></g>
+<g transform="translate(232 474)"><rect x="0" y="5" width="34" height="24" rx="4" fill="#F2B33D"/><rect x="-2" y="0" width="38" height="9" rx="3" fill="#FFCB5E"/><rect x="14" y="0" width="6" height="29" fill="#D93A3A"/></g>
+<circle cx="200" cy="52" r="60" fill="url(#tgH)" class="thalo"/>
+<path class="tstar" d="M200 14 l11.8 23.9 26.4 3.8 -19.1 18.6 4.5 26.3 -23.6-12.4 -23.6 12.4 4.5-26.3 -19.1-18.6 26.4-3.8z" fill="url(#tgStar)" stroke="#D98E0E" stroke-width="2" stroke-linejoin="round"/>
+<path d="M200 22 l6 12 -12 0z" fill="#fff" opacity=".55" class="tstar"/>
+</svg>`;
+})();
 const DOOR_SVG = `<svg class="door-art" viewBox="0 0 360 300" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9578C"/><stop offset="1" stop-color="#B8285E"/></linearGradient></defs><ellipse cx="180" cy="286" rx="170" ry="10" fill="#E9DDF2"/><rect x="112" y="40" width="136" height="242" rx="12" fill="#F4ECF8"/><rect x="122" y="50" width="116" height="232" rx="9" fill="url(#dg)"/><rect x="136" y="66" width="88" height="80" rx="44" fill="#FFE7A8" opacity=".9"/><path d="M180 66v80M136 106h88" stroke="#C2407A" stroke-width="4"/><rect x="136" y="170" width="88" height="96" rx="7" fill="#fff" opacity=".14"/><circle cx="224" cy="178" r="6" fill="#F6C453"/><g transform="translate(64 262) scale(1.0)"><path d="M0-120L44-50H22L58 10H-58L-22-50H-44z" fill="#5FB088"/><rect x="-7" y="10" width="14" height="16" rx="3" fill="#9A5A34"/><path d="M0-132l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#F6C453"/><g><circle cx="-14" cy="-60" r="5" fill="#FF8CBF"/><circle cx="16" cy="-30" r="5" fill="#FFE08A"/><circle cx="-24" cy="-6" r="5" fill="#B49AF0"/><circle cx="24" cy="0" r="5" fill="#FF8CBF"/><circle cx="4" cy="-84" r="4" fill="#7FD0FF"/></g><path d="M-30-40c20 8 40 8 54 0M-46-8c28 10 62 10 90 0" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none" opacity=".8"/></g><g transform="translate(30 276) scale(0.62)"><path d="M0-120L44-50H22L58 10H-58L-22-50H-44z" fill="#3F9A72"/><rect x="-7" y="10" width="14" height="16" rx="3" fill="#9A5A34"/><path d="M0-132l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#F6C453"/><g><circle cx="-14" cy="-60" r="5" fill="#FF8CBF"/><circle cx="16" cy="-30" r="5" fill="#FFE08A"/><circle cx="-24" cy="-6" r="5" fill="#B49AF0"/><circle cx="24" cy="0" r="5" fill="#FF8CBF"/><circle cx="4" cy="-84" r="4" fill="#7FD0FF"/></g><path d="M-30-40c20 8 40 8 54 0M-46-8c28 10 62 10 90 0" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none" opacity=".8"/></g><g transform="translate(296 262) scale(1.05)"><path d="M0-120L44-50H22L58 10H-58L-22-50H-44z" fill="#4FA67E"/><rect x="-7" y="10" width="14" height="16" rx="3" fill="#9A5A34"/><path d="M0-132l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#F6C453"/><g><circle cx="-14" cy="-60" r="5" fill="#FF8CBF"/><circle cx="16" cy="-30" r="5" fill="#FFE08A"/><circle cx="-24" cy="-6" r="5" fill="#B49AF0"/><circle cx="24" cy="0" r="5" fill="#FF8CBF"/><circle cx="4" cy="-84" r="4" fill="#7FD0FF"/></g><path d="M-30-40c20 8 40 8 54 0M-46-8c28 10 62 10 90 0" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none" opacity=".8"/></g><g transform="translate(334 278) scale(0.6)"><path d="M0-120L44-50H22L58 10H-58L-22-50H-44z" fill="#6FC49A"/><rect x="-7" y="10" width="14" height="16" rx="3" fill="#9A5A34"/><path d="M0-132l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#F6C453"/><g><circle cx="-14" cy="-60" r="5" fill="#FF8CBF"/><circle cx="16" cy="-30" r="5" fill="#FFE08A"/><circle cx="-24" cy="-6" r="5" fill="#B49AF0"/><circle cx="24" cy="0" r="5" fill="#FF8CBF"/><circle cx="4" cy="-84" r="4" fill="#7FD0FF"/></g><path d="M-30-40c20 8 40 8 54 0M-46-8c28 10 62 10 90 0" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none" opacity=".8"/></g><g transform="translate(92 286)"><rect x="-17.0" y="-26" width="34" height="26" rx="4" fill="#FF8CBF"/><rect x="-20.0" y="-33" width="40" height="9" rx="3" fill="#FF8CBF"/><rect x="-4" y="-33" width="8" height="33" fill="#F6C453"/><path d="M0 -33c-10-12-20-6-12 0zM0 -33c10-12 20-6 12 0z" fill="#F6C453"/></g><g transform="translate(58 288)"><rect x="-12.0" y="-18" width="24" height="18" rx="4" fill="#B49AF0"/><rect x="-15.0" y="-25" width="30" height="9" rx="3" fill="#B49AF0"/><rect x="-4" y="-25" width="8" height="25" fill="#FF8CBF"/><path d="M0 -25c-10-12-20-6-12 0zM0 -25c10-12 20-6 12 0z" fill="#FF8CBF"/></g><g transform="translate(124 288)"><rect x="-9.0" y="-14" width="18" height="14" rx="4" fill="#FFE08A"/><rect x="-12.0" y="-21" width="24" height="9" rx="3" fill="#FFE08A"/><rect x="-4" y="-21" width="8" height="21" fill="#C2407A"/><path d="M0 -21c-10-12-20-6-12 0zM0 -21c10-12 20-6 12 0z" fill="#C2407A"/></g><g transform="translate(268 286)"><rect x="-16.0" y="-28" width="32" height="28" rx="4" fill="#7FD0FF"/><rect x="-19.0" y="-35" width="38" height="9" rx="3" fill="#7FD0FF"/><rect x="-4" y="-35" width="8" height="35" fill="#FF8CBF"/><path d="M0 -35c-10-12-20-6-12 0zM0 -35c10-12 20-6 12 0z" fill="#FF8CBF"/></g><g transform="translate(304 288)"><rect x="-13.0" y="-18" width="26" height="18" rx="4" fill="#FF9A7A"/><rect x="-16.0" y="-25" width="32" height="9" rx="3" fill="#FF9A7A"/><rect x="-4" y="-25" width="8" height="25" fill="#FFF3C4"/><path d="M0 -25c-10-12-20-6-12 0zM0 -25c10-12 20-6 12 0z" fill="#FFF3C4"/></g><g transform="translate(240 288)"><rect x="-8.0" y="-13" width="16" height="13" rx="4" fill="#C8F2E6"/><rect x="-11.0" y="-20" width="22" height="9" rx="3" fill="#C8F2E6"/><rect x="-4" y="-20" width="8" height="20" fill="#8F6FE0"/><path d="M0 -20c-10-12-20-6-12 0zM0 -20c10-12 20-6 12 0z" fill="#8F6FE0"/></g><g fill="#fff"><path d="M180 12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M104 30l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><circle cx="260" cy="26" r="3"/><circle cx="20" cy="140" r="2.5"/><circle cx="344" cy="150" r="2.5"/></g></svg>`;
 const ADV_SIZES = ['m', 's', 'l', 's', 'm', 'l', 'm', 's', 'l', 'm', 's', 'm', 'l', 's', 'm', 'l', 'm'];
 const advYear = (() => { const n = new Date(); return n.getMonth() === 11 || n.getMonth() >= 10 ? n.getFullYear() : n.getFullYear(); })();
@@ -1222,7 +1349,16 @@ function openGift(day, gift, from) {
   }).join('');
   ov.innerHTML = `${flyers}<div class="sheet" tabindex="-1">
     <button type="button" class="sheet-x" aria-label="${esc(t('gift.close'))}">×</button>
-    ${gift.kind === 'undress' ? `<div class="sheet-tag">${esc(t('g17.day'))}</div>
+    ${gift.kind === 'tree' ? `<button type="button" class="sheet-music on" aria-label="${esc(t('g18.music'))}" aria-pressed="true">♪</button><div class="sheet-tag">${esc(t('g18.day'))}</div>
+    <h3>${esc(t('g18.title'))}</h3>
+    <p class="g16p">${esc(t('g18.text'))}</p>
+    <div class="xcard">
+      <div class="xtree">${TREE_SVG}
+        ${gift.photos.map((src, i) => `<button type="button" class="orn" data-i="${i}" style="left:${ORN_POS[i][0]}%;top:${ORN_POS[i][1]}%;--c:${ORN_COL[i]};--d:${(i * .37).toFixed(2)}s" aria-label="${esc(t('g18.ball'))} ${i + 1}"><i class="orn-cap"></i><i class="orn-bow"></i><i class="orn-rim"></i><i class="orn-tw"></i><span class="orn-ph"><img src="${esc(src.img || src)}" alt="" loading="lazy">${src.video ? '<i class="orn-play"></i>' : ''}</span></button>`).join('')}
+      </div>
+      <div class="xcount">${esc(t('g18.opened'))} <b>0</b> / ${gift.photos.length}</div>
+    </div>
+    <p class="xend" hidden>${esc(t('g18.end'))}</p>` : gift.kind === 'undress' ? `<div class="sheet-tag">${esc(t('g17.day'))}</div>
     <h3>${esc(t('g17.title'))}</h3>
     ${t('g17.text').map(x => `<p class="g16p">${esc(x)}</p>`).join('')}
     <button class="und-start" type="button">${esc(t('g17.start'))}</button>
@@ -1245,7 +1381,8 @@ function openGift(day, gift, from) {
   </div>`;
   document.body.appendChild(ov);
   document.body.style.overflow = 'hidden';
-  const close = () => { ov.classList.add('out'); document.body.style.overflow = ''; setTimeout(() => ov.remove(), 300); document.removeEventListener('keydown', esc_); };
+  let music = null;
+  const close = () => { if (music) music.stop(); ov.classList.add('out'); document.body.style.overflow = ''; setTimeout(() => ov.remove(), 300); document.removeEventListener('keydown', esc_); };
   const esc_ = e => { if (e.key === 'Escape') close(); };
   document.addEventListener('keydown', esc_);
   ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.sheet-x')) close(); });
@@ -1274,6 +1411,37 @@ function openGift(day, gift, from) {
     };
     und.addEventListener('click', peel);
     und.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); peel(); } });
+  }
+  const xtree = ov.querySelector('.xtree');
+  if (xtree) {
+    try { music = jingleBells(); } catch (e) { music = null; }
+    const mb = ov.querySelector('.sheet-music');
+    if (!music) mb.remove(); else mb.addEventListener('click', e => { e.stopPropagation(); const on = music.toggle(); mb.classList.toggle('on', on); mb.setAttribute('aria-pressed', on); });
+    const reasons = t('g18.reasons'), seen = new Set();
+    const openOrn = btn => {
+      const i = +btn.dataset.i, ph = btn.querySelector('.orn-ph'), r0 = ph.getBoundingClientRect();
+      const z = document.createElement('div'); z.className = 'orn-zoom';
+      z.innerHTML = `<div class="oz-ball" style="--c:${ORN_COL[i]}"><i class="orn-cap"></i><i class="orn-bow"></i><i class="orn-rim"></i><i class="orn-tw"></i><span class="orn-ph">${gift.photos[i].video ? `<video src="${esc(gift.photos[i].video)}" poster="${esc(gift.photos[i].img)}" autoplay muted loop playsinline></video>` : `<img src="${esc(gift.photos[i])}" alt="">`}</span></div>
+        <div class="oz-card"><small>${esc(t('g18.reason'))} №${i + 1}</small><p>${esc(reasons[i])}</p><span class="oz-hint">${esc(t('g18.back'))}</span></div>`;
+      ov.appendChild(z);
+      const ball = z.querySelector('.oz-ball'), r1 = ball.getBoundingClientRect();
+      const sc = r0.width / r1.width, dx = r0.left + r0.width / 2 - (r1.left + r1.width / 2), dy = r0.top + r0.height / 2 - (r1.top + r1.height / 2);
+      ball.style.transform = `translate(${dx}px,${dy}px) scale(${sc})`; btn.style.visibility = 'hidden';
+      for (let k = 0; k < 14; k++) { const sp = document.createElement('i'); sp.className = 'oz-sp'; const a = k / 14 * Math.PI * 2, d = 120 + Math.random() * 70; sp.style.cssText = `--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;background:${['#FFD24A', '#FF9DC4', '#fff', '#B7E4FF'][k % 4]};animation-delay:${280 + Math.random() * 120}ms`; ball.appendChild(sp); }
+      requestAnimationFrame(() => requestAnimationFrame(() => { z.classList.add('in'); ball.style.transform = ''; }));
+      const shut = e => {
+        e.stopPropagation(); z.classList.remove('in'); z.classList.add('out');
+        ball.style.transform = `translate(${dx}px,${dy}px) scale(${sc})`;
+        setTimeout(() => { z.remove(); btn.style.visibility = ''; btn.classList.add('seen'); btn.focus({ preventScroll: true }); }, 520);
+      };
+      z.addEventListener('click', shut, { once: true });
+      if (!seen.has(i)) {
+        seen.add(i); ov.querySelector('.xcount b').textContent = seen.size;
+        if (seen.size === 1) notify('Том открыл первый шарик на ёлке (окошко 18)', 'christmas_tree');
+        if (seen.size === gift.photos.length) { ov.querySelector('.xend').hidden = false; notify('Том прочитал все причины на ёлке (окошко 18)', 'heart', true); }
+      }
+    };
+    xtree.addEventListener('click', e => { const b = e.target.closest('.orn'); if (b) { e.stopPropagation(); openOrn(b); } });
   }
   const tg = ov.querySelector('.tg-btn'); if (tg) tg.addEventListener('click', () => notify('Том нажал «Add to Telegram» и забирает стикер-пак (окошко ' + day + ' декабря)', 'tada', true));
   setTimeout(() => ov.querySelector('.sheet').focus(), 50);
