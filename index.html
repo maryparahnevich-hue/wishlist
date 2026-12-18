@@ -847,7 +847,8 @@ const DATA = {
       links: [{ label: 'Flowwow', url: 'https://flowwow.by/en/minsk/' }, { label: { ru: 'розы.бел', en: 'розы.бел' }, url: 'https://xn--g1anf0c.xn--90ais/' }], imgs: ['img/tulips.png', 'img/glass-lotus.png'], glow: 'pink' },
     { title: { ru: 'Нижнее бельё', en: 'Lingerie' }, note: { ru: 'сертификат в моём любимом магазине нижнего белья Love Lace', en: 'a gift card for Love Lace, my favorite lingerie store' }, img: 'img/lingerie.png', glow: 'lilac', tiny: true, bowOver: true,
       cap: { ru: 'быстрее всего — в Telegram:', en: 'quickest via Telegram:' }, links: [{ label: { ru: 'Love Lace бот', en: 'Love Lace bot' }, url: 'https://t.me/lovelace2021_bot' }] },
-    { title: { ru: 'Массаж', en: 'Massage' }, note: { ru: 'после массажа я расслабляюсь и становлюсь заметно счастливее', en: 'after a massage I’m relaxed and so much happier' }, img: 'img/spa-stones.png', glow: 'pink', bow: true },
+    { title: { ru: 'Массаж', en: 'Massage' }, note: { ru: 'после массажа я расслабляюсь и становлюсь заметно счастливее', en: 'after a massage I’m relaxed and so much happier' }, img: 'img/spa-stones.png', glow: 'pink', bow: true,
+      cap: { ru: 'вот этот, 90 минут:', en: 'this one, 90 minutes:' }, links: [{ label: { ru: 'Yoga Place · Ритуал для тела', en: 'Yoga Place · Full Body Ritual' }, url: 'https://yogaplace.by/shop/tproduct/519113121-465059124671-ritual-dlya-tela-full-body' }] },
     { title: { ru: 'Сладенькое', en: 'Something sweet' }, note: { ru: 'сладкое спасает даже самый грустный день — особенно клубника в шоколаде', en: 'sweets can save even the gloomiest day — especially chocolate-covered strawberries' }, img: 'img/strawberries.png', glow: 'pink', small: true,
       links: [{ label: 'Flowwow', url: 'https://flowwow.by/en/minsk/chocolate-covered-strawberries/' }] },
     { title: { ru: 'Сюрприз', en: 'Surprise' }, note: { ru: 'любая милая мелочь на твой вкус', en: 'any sweet little thing you pick' }, img: 'img/gift.png', glow: 'lilac' }
@@ -1222,8 +1223,12 @@ const VIEW_NAMES = { wishlist: 'Мой виш-лист', dreams: 'Мои меч�
 function notify(msg, tags, email) {
   if (isOwner || !NTFY_TOPIC) return;
   const q = new URLSearchParams({ title: 'Wishlist', tags: tags || 'gift' });
-  if (email) q.set('email', NTFY_EMAIL);
   try { fetch('https://ntfy.sh/' + NTFY_TOPIC + '?' + q, { method: 'POST', body: msg, keepalive: true }).catch(() => {}); } catch (e) {}
+  // ntfy.sh no longer emails unverified addresses, so email goes through FormSubmit (one-time activation link sent to NTFY_EMAIL)
+  if (email) try {
+    fetch('https://formsubmit.co/ajax/' + NTFY_EMAIL, { method: 'POST', headers: { Accept: 'application/json' }, keepalive: true,
+      body: new URLSearchParams({ _subject: 'Виш-лист: ' + msg, message: msg + ' — ' + new Date().toLocaleString('ru-RU'), _template: 'box', _captcha: 'false' }) }).catch(() => {});
+  } catch (e) {}
 }
 notify('Том открыл виш-лист', 'eyes');
 // ---------- advent ----------
