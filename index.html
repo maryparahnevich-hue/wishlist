@@ -1218,16 +1218,17 @@ let lastView = 'wishlist';
 // ---------- notifications (ntfy.sh push to the owner's phone) ----------
 const NTFY_TOPIC = 'tom-wishlist-8aa9f59831';
 const NTFY_EMAIL = 'mashaparahnevich@gmail.com';
+const W3F_KEY = '03eb8419-0850-4b2a-99ea-a274c5ba1d6c';
 const isOwner = (() => { try { if (/[?&]owner\b/.test(location.search)) localStorage.setItem('wl-owner', '1'); if (/[?&]notme-off\b/.test(location.search)) localStorage.removeItem('wl-owner'); return localStorage.getItem('wl-owner') === '1'; } catch (e) { return false; } })();
 const VIEW_NAMES = { wishlist: 'Мой виш-лист', dreams: 'Мои мечты', date: 'Наше свидание', advent: 'адвент-календарь' };
 function notify(msg, tags, email) {
   if (isOwner || !NTFY_TOPIC) return;
   const q = new URLSearchParams({ title: 'Wishlist', tags: tags || 'gift' });
   try { fetch('https://ntfy.sh/' + NTFY_TOPIC + '?' + q, { method: 'POST', body: msg, keepalive: true }).catch(() => {}); } catch (e) {}
-  // ntfy.sh no longer emails unverified addresses, so email goes through FormSubmit (one-time activation link sent to NTFY_EMAIL)
+  // ntfy.sh no longer emails unverified addresses, so email goes through Web3Forms (key is public by design, mails only NTFY_EMAIL)
   if (email) try {
-    fetch('https://formsubmit.co/ajax/' + NTFY_EMAIL, { method: 'POST', headers: { Accept: 'application/json' }, keepalive: true,
-      body: new URLSearchParams({ _subject: 'Виш-лист: ' + msg, message: msg + ' — ' + new Date().toLocaleString('ru-RU'), _template: 'box', _captcha: 'false' }) }).catch(() => {});
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, keepalive: true,
+      body: new URLSearchParams({ access_key: W3F_KEY, subject: 'Виш-лист: ' + msg, from_name: 'Виш-лист для Тома', message: msg + ' — ' + new Date().toLocaleString('ru-RU') }) }).catch(() => {});
   } catch (e) {}
 }
 notify('Том открыл виш-лист', 'eyes');
