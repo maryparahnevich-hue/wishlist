@@ -1511,19 +1511,24 @@ function openGift(day, gift, from) {
   }
   const pz = ov.querySelector('.pz');
   if (pz) {
+    notify('Том открыл окошко 20 — пазл со Снегурочкой', 'jigsaw', true);
     // cells 0..8; board[cell] = tile index or -1 (empty). Tile k belongs in cell k; cell 8 (bottom-right, piece 9) is the missing one
     const M = gift.missing, tiles = [], board = Array.from({ length: 9 }, (_, c) => c === M ? -1 : c);
     pz.querySelectorAll('.pz-t').forEach(el => { tiles[+el.dataset.t] = el; });
     const nb = c => [c - 3, c + 3, c % 3 ? c - 1 : -1, c % 3 < 2 ? c + 1 : -1].filter(x => x >= 0 && x < 9);
     let empty = M, last = -1, moves = 0, done = false, started = false;
-    for (let i = 0; i < 160; i++) { const opts = nb(empty).filter(c => c !== last); const c = opts[Math.floor(Math.random() * opts.length)]; board[empty] = board[c]; board[c] = -1; last = empty; empty = c; }
+    for (let i = 0; i < 24; i++) { /* fewer random moves = easier puzzle */ const opts = nb(empty).filter(c => c !== last); const c = opts[Math.floor(Math.random() * opts.length)]; board[empty] = board[c]; board[c] = -1; last = empty; empty = c; }
     if (board.every((v, i) => i === M ? v === -1 : v === i)) { const c = nb(empty)[0]; board[empty] = board[c]; board[c] = -1; empty = c; }
     const place = () => board.forEach((tk, c) => { if (tk >= 0) { const el = tiles[tk]; el.style.left = (c % 3) * 33.3333 + '%'; el.style.top = Math.floor(c / 3) * 33.3333 + '%'; el.classList.toggle('ok', tk === c); } });
     place();
     pz.addEventListener('click', e => {
       const b = e.target.closest('.pz-t'); if (!b || done) return; e.stopPropagation();
-      const c = board.indexOf(+b.dataset.t); if (!nb(empty).includes(c)) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); return; }
-      board[empty] = board[c]; board[c] = -1; empty = c; moves++; ov.querySelector('.pz-n').textContent = moves; place();
+      const c = board.indexOf(+b.dataset.t), sameRow = Math.floor(c / 3) === Math.floor(empty / 3), sameCol = c % 3 === empty % 3;
+      if (!sameRow && !sameCol) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); return; }
+      // a tile in the empty cell's row or column slides the whole line towards the gap
+      const step = sameRow ? (c > empty ? 1 : -1) : (c > empty ? 3 : -3);
+      while (empty !== c) { const n = empty + step; board[empty] = board[n]; board[n] = -1; empty = n; moves++; }
+      ov.querySelector('.pz-n').textContent = moves; place();
       if (!started) { started = true; notify('Том начал собирать пазл (окошко 20)', 'jigsaw'); }
       if (board.every((v, i) => i === M ? v === -1 : v === i)) {
         done = true; setTimeout(() => { pz.classList.add('solved'); const end = ov.querySelector('.pz-end'); end.hidden = false; setTimeout(() => end.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 600); }, 350);
