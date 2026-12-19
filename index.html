@@ -1518,7 +1518,10 @@ function openGift(day, gift, from) {
     const nb = c => [c - 3, c + 3, c % 3 ? c - 1 : -1, c % 3 < 2 ? c + 1 : -1].filter(x => x >= 0 && x < 9);
     let empty = M, last = -1, moves = 0, done = false, started = false;
     for (let i = 0; i < 24; i++) { /* fewer random moves = easier puzzle */ const opts = nb(empty).filter(c => c !== last); const c = opts[Math.floor(Math.random() * opts.length)]; board[empty] = board[c]; board[c] = -1; last = empty; empty = c; }
-    if (board.every((v, i) => i === M ? v === -1 : v === i)) { const c = nb(empty)[0]; board[empty] = board[c]; board[c] = -1; empty = c; }
+    // the game always starts with the empty cell in the centre (cell 4); walking the gap there keeps the puzzle solvable
+    const slideTo = c => { board[empty] = board[c]; board[c] = -1; empty = c; };
+    while (empty % 3 !== 1) slideTo(empty % 3 < 1 ? empty + 1 : empty - 1);
+    while (empty !== 4) slideTo(empty < 4 ? empty + 3 : empty - 3);
     const place = () => board.forEach((tk, c) => { if (tk >= 0) { const el = tiles[tk]; el.style.left = (c % 3) * 33.3333 + '%'; el.style.top = Math.floor(c / 3) * 33.3333 + '%'; el.classList.toggle('ok', tk === c); } });
     place();
     pz.addEventListener('click', e => {
