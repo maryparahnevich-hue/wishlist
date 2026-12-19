@@ -559,13 +559,14 @@ footer p{margin:18px 0 0;font-size:clamp(11px,1vw,14px);font-weight:800;letter-s
 @media(prefers-reduced-motion:reduce){.berry,.berry::before{animation:none}}
 .berry[hidden],.und-end[hidden],.und[hidden]{display:none}
 .pz{position:relative;width:min(300px,100%);margin:16px auto 0;border-radius:16px;overflow:hidden;background:#3A2350;box-shadow:0 0 0 4px #FFE08A,0 14px 28px -14px rgba(58,35,80,.7)}
-.pz-t{position:absolute;width:33.3333%;height:33.3333%;padding:0;border:0;background-image:var(--img);background-size:300% 300%;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);transition:left .18s ease,top .18s ease,box-shadow .3s;-webkit-tap-highlight-color:transparent}
+.pz-t{position:absolute;width:33.3333%;height:33.3333%;padding:0;border:0;background-size:cover;background-position:center;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);transition:left .18s ease,top .18s ease,box-shadow .3s;-webkit-tap-highlight-color:transparent}
 .pz-t b{position:absolute;left:6px;top:6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:rgba(255,255,255,.92);color:#C2407A;font:800 12px/22px 'Unbounded',sans-serif;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:opacity .4s}
 .pz-t.ok b{background:#FFE08A;color:#7A3A10}
 .pz-t:focus-visible{outline:3px solid #FFE08A;outline-offset:-3px;z-index:2}
 .pz-t.nope{animation:pznope .3s}
 @keyframes pznope{25%{translate:-4px 0}75%{translate:4px 0}}
-.pz-full{position:absolute;inset:0;background:var(--img) center/cover;opacity:0;pointer-events:none;transition:opacity .25s}
+.pz-full{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);opacity:0;pointer-events:none;transition:opacity .25s}
+.pz-full i{background-size:cover;background-position:center}
 .pz.peek .pz-full{opacity:1}
 .pz.solved .pz-full{opacity:1;transition:opacity 1.2s .2s}
 .pz.solved .pz-t b{opacity:0}
@@ -1260,7 +1261,7 @@ const ADV_GIFTS = {
         stops: [1.3, 2.1, 2.9, 3.7, 4.35, 5.1, 9.1], berryAt: 6.75 /* final pose: strawberry appears here */,
         next: '' /* Telegram link for the strawberry, e.g. https://t.me/+XXXX */ },
   19: { kind: 'breakfast' },
-  20: { kind: 'puzzle', img: 'img/d20/puzzle.jpg', ratio: 690 / 993 /* width / height of the photo */, missing: 0 /* cell of the removed piece: 0 = top-left (№1) … 8 = bottom-right (№9) */ },
+  20: { kind: 'puzzle', dir: 'img/d20/' /* pieces: row-R-column-C.jpg (R, C = 1..3) */, fill: 'img/d20/fill-1.jpg' /* shown in the missing cell once solved */, ratio: 1206 / 1744 /* width / height of the whole photo */, missing: 0 /* cell of the removed piece: 0 = top-left (№1) … 8 = bottom-right (№9) */ },
   18: { kind: 'tree',
         /* one entry per bauble, same order as g18.reasons; {img, video} plays a muted loop when zoomed */
         photos: ['img/d18/01.jpg', 'img/d18/02.jpg', 'img/d18/03.jpg', 'img/d18/04.jpg', 'img/d18/05.jpg',
@@ -1442,9 +1443,9 @@ function openGift(day, gift, from) {
     <div class="und-end" hidden><b>${esc(t('g17.doneT'))}</b><span>${esc(t('g17.done'))}</span></div>` : gift.kind === 'puzzle' ? `<div class="sheet-tag">${esc(t('g20.day'))}</div>
     <h3>${esc(t('g20.title'))}</h3>
     <p class="g16p">${esc(t('g20.text'))}</p>
-    <div class="pz" style="--img:url('${esc(gift.img)}');aspect-ratio:${gift.ratio}">
-      ${Array.from({ length: 9 }, (_, k) => k).filter(k => k !== gift.missing).map(k => `<button type="button" class="pz-t" data-t="${k}" style="background-position:${(k % 3) * 50}% ${Math.floor(k / 3) * 50}%"><b>${k + 1}</b></button>`).join('')}
-      <div class="pz-full"></div>
+    <div class="pz" style="aspect-ratio:${gift.ratio}">
+      ${Array.from({ length: 9 }, (_, k) => k).filter(k => k !== gift.missing).map(k => `<button type="button" class="pz-t" data-t="${k}" style="background-image:url('${esc(gift.dir)}row-${Math.floor(k / 3) + 1}-column-${k % 3 + 1}.jpg')"><b>${k + 1}</b></button>`).join('')}
+      <div class="pz-full">${Array.from({ length: 9 }, (_, k) => `<i style="background-image:url('${esc(k === gift.missing ? gift.fill : `${gift.dir}row-${Math.floor(k / 3) + 1}-column-${k % 3 + 1}.jpg`)}')"></i>`).join('')}</div>
     </div>
     <div class="pz-bar"><span>${esc(t('g20.moves'))}: <b class="pz-n">0</b></span><button type="button" class="pz-peek">${esc(t('g20.peek'))}</button></div>
     <div class="pz-end" hidden><p class="g16p"><b>${esc(t('g20.doneT'))}</b></p><p class="g16p">${esc(t('g20.done'))}</p></div>` : gift.kind === 'breakfast' ? `<div class="sheet-tag">${esc(t('g19.day'))}</div>
