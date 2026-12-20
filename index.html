@@ -1577,8 +1577,10 @@ function openGift(day, gift, from) {
   }
   const t27 = ov.querySelector('.t27');
   if (t27) {
+    notify('Том открыл окошко 21 — карточки на 2027 год', 'calendar', true);
     const opened = new Set(), total = t27.children.length;
     const vEl = t27.querySelector('.t27-vid video'); vEl.addEventListener('error', () => { vEl.hidden = true; t27.querySelector('.t27-vmiss').hidden = false; });
+    let played = false; vEl.addEventListener('playing', () => { if (played) return; played = true; notify('Том включил видео «Визуализация» (окошко 21) ▶️', 'movie_camera', true); });
     t27.addEventListener('click', e => {
       const f = e.target.closest('.t27-f'); if (!f) return; e.stopPropagation();
       const card = f.closest('.t27-c'), i = [...t27.children].indexOf(card);
