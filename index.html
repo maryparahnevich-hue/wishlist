@@ -1777,12 +1777,12 @@ function openGift(day, gift, from) {
     // a dark room: the candle follows the finger; three clues stay lit once found, then the lights come on
     const cv = dk.querySelector('canvas'), cx = cv.getContext('2d'), fl = dk.querySelector('.dk-fl'), say = ov.querySelector('.dk-say'), win = ov.querySelector('.dk-win');
     const SP = [[78, 152, 94], [248, 112, 66], [160, 292, 84]], lit = [0, 0, 0], stay = [0, 0, 0], got = [false, false, false];
-    let x = 160, y = 214, gx = 160, gy = 214, moved = false, open = 0, ended = false, last = performance.now();
+    let x = 160, y = 214, gx = 160, gy = 214, moved = false, open = 0, ended = false, told = false, last = performance.now();
     const was = () => { try { return localStorage.getItem('dark25') === '1'; } catch (e) { return false; } };
     notify('Том открыл окошко 25 декабря (подарок в темноте) 🕯️', 'candle', true);
     const reveal = quick => { ended = true; dk.classList.add('on'); dk.removeAttribute('role'); dk.removeAttribute('tabindex'); say.hidden = true; ov.querySelector('.dk-lead').hidden = true; win.hidden = false; if (!quick) setTimeout(() => win.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 900); };
     const found = i => { got[i] = true; const n = got.filter(Boolean).length; say.innerHTML = '<b></b><br>' + esc(t('g25.n') + ' ' + n + ' ' + t('g25.of')); say.firstChild.textContent = t('g25.c' + i); try { navigator.vibrate && navigator.vibrate(40); } catch (e) {}
-      if (n === 3) { try { localStorage.setItem('dark25', '1'); } catch (e) {} notify('Том нашёл все подсказки и читает письмо про Гансбай ❤️', 'heart', true); setTimeout(() => ov.isConnected && reveal(), 1900); } };
+      if (n === 3) { try { localStorage.setItem('dark25', '1'); } catch (e) {} setTimeout(() => ov.isConnected && reveal(), 1900); } };
     const hole = (hx, hy, r, a) => { const g = cx.createRadialGradient(hx, hy, 0, hx, hy, r); g.addColorStop(0, 'rgba(0,0,0,' + a + ')'); g.addColorStop(.55, 'rgba(0,0,0,' + a * .85 + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = g; cx.fillRect(hx - r, hy - r, r * 2, r * 2); };
     const frame = now => {
       if (!ov.isConnected) return; const dt = Math.min(50, now - last); last = now;
@@ -1790,7 +1790,7 @@ function openGift(day, gift, from) {
       const k = cv.width / 320; cx.setTransform(k, 0, 0, k, 0, 0);
       if (!moved) { gx = 160 + Math.sin(now / 1100) * 26; gy = 214 + Math.cos(now / 900) * 7; }
       x += (gx - x) * Math.min(1, dt / 70); y += (gy - y) * Math.min(1, dt / 70);
-      if (ended) open = Math.min(1, open + dt / 1400);
+      if (ended) { open = Math.min(1, open + dt / 1400); if (open >= 1 && moved && !told) { told = true; notify('Том нашёл все 3 подсказки, зажёгся свет, и он видит наш уикенд в Гансбае ❤️', 'heart', true); } }
       SP.forEach((c, i) => { if (!got[i] && moved && Math.hypot(x - c[0], y - c[1]) < 36) { stay[i] += dt; if (stay[i] > 260) found(i); } if (got[i]) lit[i] = Math.min(1, lit[i] + dt / 600); });
       cx.globalCompositeOperation = 'source-over'; cx.clearRect(0, 0, 320, 360); cx.fillStyle = 'rgba(10,6,24,' + .988 * (1 - open) + ')'; cx.fillRect(0, 0, 320, 360);
       if (open < 1) { cx.globalCompositeOperation = 'destination-out'; const f = 1 + Math.sin(now / 90) * .02 + Math.sin(now / 213) * .03; hole(x, y, 66 * f, 1); SP.forEach((c, i) => lit[i] && hole(c[0], c[1], c[2], lit[i] * .9)); 
