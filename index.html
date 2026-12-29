@@ -1558,11 +1558,24 @@ function notify(msg, tags, email) {
   const q = new URLSearchParams({ title: 'Wishlist', tags: tags || 'gift' });
   try { fetch('https://ntfy.sh/' + NTFY_TOPIC + '?' + q, { method: 'POST', body: msg, keepalive: true }).catch(() => {}); } catch (e) {}
   // ntfy.sh no longer emails unverified addresses, so email goes through Web3Forms (key is public by design, mails only NTFY_EMAIL)
-  if (email) try {
-    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, keepalive: true,
-      body: new URLSearchParams({ access_key: W3F_KEY, subject: 'Виш-лист: ' + msg, from_name: 'Виш-лист для Тома', message: msg + ' — ' + new Date().toLocaleString('ru-RU') }) }).catch(() => {});
-  } catch (e) {}
+  if (email) { mails.push({ s: msg, t: new Date().toLocaleString('ru-RU'), n: 0 }); keepMails(); sendMails(); }
 }
+// emails go one at a time and are tried again if the service refuses them (it dislikes bursts); unsent ones wait for the next visit
+let mails = [], mailBusy = false;
+try { mails = JSON.parse(localStorage.getItem('wl-mails') || '[]'); if (!Array.isArray(mails)) mails = []; } catch (e) { mails = []; }
+function keepMails() { try { localStorage.setItem('wl-mails', JSON.stringify(mails.slice(-30))); } catch (e) {} }
+function mailOut(m) { return fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, keepalive: true,
+  body: new URLSearchParams({ access_key: W3F_KEY, subject: 'Виш-лист: ' + m.s, from_name: 'Виш-лист для Тома', message: m.s + ' — ' + m.t }) }); }
+async function sendMails() {
+  if (mailBusy || isOwner) return; mailBusy = true;
+  while (mails.length) { const m = mails.shift(); keepMails(); let ok = false;
+    try { ok = (await mailOut(m)).ok; } catch (e) {}
+    if (!ok && ++m.n < 6) { mails.unshift(m); keepMails(); }
+    await new Promise(r => setTimeout(r, ok ? 1200 : 5000 * m.n)); }
+  mailBusy = false;
+}
+addEventListener('pagehide', () => { if (isOwner) return; mails.splice(0).forEach(m => { try { mailOut(m).catch(() => {}); } catch (e) {} }); keepMails(); });
+sendMails();
 notify('Том открыл виш-лист', 'eyes');
 // ---------- advent ----------
 const ADV_COLORS = ['pink', 'lilac', 'mint', 'butter', 'sky', 'peach'];
@@ -2027,15 +2040,15 @@ function openGift(day, gift, from) {
   if (bg) {
     notify('Том открыл окошко 29 декабря (рулетка белья) 🧳', 'luggage', true);
     const S = gift.sets, N = S.length, P = 140, go = ov.querySelector('.bg-go'), ok = ov.querySelector('.bg-ok'), lead = ov.querySelector('.bg-lead'), led = bg.querySelector('.bg-m b'), belt = bg.querySelector('.bg-belt'), strips = [...bg.querySelectorAll('.bg-s')];
-    S.forEach(q => { if (q.img) new Image().src = q.img; });
+    const tries = () => { try { return +localStorage.getItem('spin29n') || 1; } catch (e) { return 1; } };
     let pos = 0, busy = false, prev = 0, plan = null;
     const place = () => { const x = -(N * P + pos % (N * P)) - 60; strips.forEach(e => { e.style.transform = 'translateX(' + x + 'px)'; }); belt.style.backgroundPositionX = -(pos % 28) + 'px'; };
-    const show = (i, live) => { const q = S[i]; if (live) notify('Том увидел комплект: ' + q.n.ru + ' 🧳', 'luggage', true); busy = true; go.hidden = true; lead.hidden = true; bg.hidden = true;
+    const show = (i, live) => { const q = S[i]; if (live) notify('Том увидел комплект: ' + q.n.ru + ' (попытка ' + tries() + ') 🧳', 'luggage', true); busy = true; go.hidden = true; lead.hidden = true; bg.hidden = true;
       ok.innerHTML = '<div class="bg-c' + (live && !reduce ? ' op' : '') + '" style="--k:' + q.k + ';--b:' + q.b + '"><div class="bg-in">' + (q.img ? '<img src="' + esc(q.img) + '" alt="' + esc(q.n[lang]) + '">' : '<svg viewBox="0 -4 120 140" aria-hidden="true">' + spinSet(q.c, q.b, q.s) + '</svg>') + '</div><div class="bg-d" aria-hidden="true"></div></div><p class="bg-t"><span>' + esc(t('g29.in')) + '</span>' + esc(q.n[lang]) + '</p><p>' + esc(t('g29.msg')) + '</p><button type="button" class="ms-chg bg-ch">' + esc(t('g29.cheat')) + '</button>';
       ok.hidden = false; const im = ok.querySelector('.bg-in img'), dr = () => { const h = im.parentNode; if (h) h.innerHTML = '<svg viewBox="0 -4 120 140" aria-hidden="true">' + spinSet(q.c, q.b, q.s) + '</svg>'; }; if (im) { if (im.complete && !im.naturalWidth) dr(); else im.onerror = dr; } };
-    ok.addEventListener('click', e => { if (!e.target.closest('.bg-ch')) return; e.stopPropagation(); notify('Том нажал «Считерить» и крутит снова 😏', 'luggage', true); try { localStorage.removeItem('spin29'); } catch (er) {} ok.hidden = true; bg.hidden = false; go.hidden = false; lead.hidden = false; bg.classList.remove('hit'); busy = false; prev = 0; pos = Math.random() * N * P; spin(); requestAnimationFrame(loop); });
+    ok.addEventListener('click', e => { if (!e.target.closest('.bg-ch')) return; e.stopPropagation(); try { localStorage.setItem('spin29n', String(tries() + 1)); localStorage.removeItem('spin29'); } catch (er) {} notify('Том нажал «Считерить» и крутит снова (попытка ' + tries() + ') 😏', 'luggage', true); ok.hidden = true; bg.hidden = false; go.hidden = false; lead.hidden = false; bg.classList.remove('hit'); busy = false; prev = 0; pos = Math.random() * N * P; spin(); requestAnimationFrame(loop); });
     const spin = () => { if (busy) return; busy = true; go.disabled = true; go.textContent = t('g29.run'); bg.classList.add('run');
-      const i = Math.floor(Math.random() * N); let k = Math.ceil(pos / P) + N * 5; while (k % N !== i) k++; plan = { i, a: pos, b: k * P, t: 0, D: reduce ? 400 : 6500 }; };
+      const i = Math.floor(Math.random() * N); if (S[i].img) new Image().src = S[i].img; let k = Math.ceil(pos / P) + N * 5; while (k % N !== i) k++; plan = { i, a: pos, b: k * P, t: 0, D: reduce ? 400 : 6500 }; };
     const loop = now => { if (!ov.isConnected || bg.hidden) return; const raw = now - (prev || now), dt = Math.min(50, raw); prev = now;
       if (plan) { plan.t += Math.min(400, raw); const k = Math.min(1, plan.t / plan.D); pos = plan.a + (plan.b - plan.a) * (1 - Math.pow(1 - k, 3));
         if (k === 1) { const i = plan.i; plan = null; place(); led.textContent = S[i].n[lang]; bg.classList.remove('run'); bg.classList.add('hit'); try { localStorage.setItem('spin29', String(i)); } catch (e) {} setTimeout(() => ov.isConnected && show(i, true), reduce ? 200 : 1500); return; } }
